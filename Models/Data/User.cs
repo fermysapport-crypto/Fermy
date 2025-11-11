@@ -1,0 +1,45 @@
+﻿using Sanad.Models.Data;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using ServiceProvider = Sanad.Models.Data.ServiceProvider;
+
+namespace Sanad.Models.Data
+{
+    public class User
+    {
+        public Guid Id { get; set; } = Guid.NewGuid();
+
+        [Required]
+        [StringLength(50, MinimumLength = 3)]
+        public string Name { get; set; }
+
+        public string? Image { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+
+        [Required]
+        public string PasswordHash { get; set; }
+
+        public bool IsEmailConfirmed { get; set; } = false;
+
+        public string? Phone { get; set; }
+        public string? Address { get; set; }
+
+        public Guid? PlanId { get; set; }
+        public virtual Plan? Plan { get; set; }
+        public Guid? CompanyId { get; set; }
+        public virtual Company? Company { get; set; }
+
+        public bool IsOwner { get; set; } = false;
+
+        [ForeignKey(nameof(Role))]
+        public Guid Role_Id { get; set; }
+        public virtual Role Role { get; set; }
+
+        public virtual ServiceProvider? ServiceProvider { get; set; }
+        public virtual List<Conversation>? Conversations { get; set; }
+
+    }
+}

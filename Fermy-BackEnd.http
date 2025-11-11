@@ -1,0 +1,6 @@
+@Fermy_BackEnd_HostAddress = http://localhost:5252
+
+GET {{Fermy_BackEnd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

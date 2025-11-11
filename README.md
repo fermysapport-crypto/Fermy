@@ -70,7 +70,6 @@
     │   ├── AuthController.cs
     │   ├── CompanyController.cs
     │   ├── ContactController.cs
-    │   ├── Controllers.rar
     │   ├── ConversationsController.cs
     │   ├── HomeController.cs
     │   ├── LawController.cs
@@ -529,6 +528,10 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Release/net8.0/PublishOutputs.d059aaf323.txt'>PublishOutputs.d059aaf323.txt</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Release/net8.0/Fermy-BackEnd.sourcelink.json'>Fermy-BackEnd.sourcelink.json</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
@@ -781,10 +784,6 @@
 				</tr>
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Controllers/Controllers.rar'>Controllers.rar</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Controllers/LawController.cs'>LawController.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
@@ -968,6 +967,10 @@
 									<td style='padding: 8px;'><b><a href='/bin/Debug/net8.0/Fermy-BackEnd.staticwebassets.endpoints.json'>Fermy-BackEnd.staticwebassets.endpoints.json</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/bin/Debug/net8.0/appsettings.json'>appsettings.json</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
 							</table>
 							<!-- publish Submodule -->
 							<details>
@@ -1000,6 +1003,10 @@
 										</tr>
 										<tr style='border-bottom: 1px solid #eee;'>
 											<td style='padding: 8px;'><b><a href='/bin/Debug/net8.0/publish/Fermy-BackEnd.staticwebassets.endpoints.json'>Fermy-BackEnd.staticwebassets.endpoints.json</a></b></td>
+											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+										</tr>
+										<tr style='border-bottom: 1px solid #eee;'>
+											<td style='padding: 8px;'><b><a href='/bin/Debug/net8.0/publish/appsettings.json'>appsettings.json</a></b></td>
 											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 										</tr>
 									</table>

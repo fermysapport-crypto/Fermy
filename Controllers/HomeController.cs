@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace SanadAPI.Controllers
+namespace Fermy_BackEnd.Controllers
 {
     [ApiController]
     [Route("/")]

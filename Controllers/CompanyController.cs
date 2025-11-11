@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Sanad.Models.Data;
+using  Fermy_BackEnd.Models.Data;
 
 [Route("api/[controller]")]
 [ApiController]

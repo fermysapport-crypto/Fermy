@@ -2,9 +2,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Sanad.Models.Data;
+using Fermy_BackEnd.Models.Data;
 
-namespace Sanad.Services
+namespace Fermy_BackEnd.Services
 {
     public class CleanupExpiredTokensService : BackgroundService
     {

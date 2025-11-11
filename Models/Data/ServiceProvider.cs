@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Sanad.Models.Data
+namespace Fermy_BackEnd.Models.Data
 {
     public class ServiceProvider
     {

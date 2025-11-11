@@ -2,12 +2,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Sanad.Middleware;
-using Sanad.Models.Data;
-using Sanad.Services;
+using Fermy_BackEnd.Middleware;
+using Fermy_BackEnd.Models.Data;
+using Fermy_BackEnd.Services;
 using System.Text;
 
-namespace Sanad
+namespace Fermy_BackEnd
 {
     public class Program
     {
@@ -60,7 +60,7 @@ namespace Sanad
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    Title = "Sanad API",
+                    Title = "Fermy_BackEnd API",
                     Version = "v1"
                 });
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -93,7 +93,7 @@ namespace Sanad
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Sanad API v1");
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Fermy_BackEnd API v1");
             });
             app.UseCors("AllowAll");
             app.UseHttpsRedirection();

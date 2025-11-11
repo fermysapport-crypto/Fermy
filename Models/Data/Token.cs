@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Sanad.Models.Data
+namespace Fermy_BackEnd.Models.Data
 {
     public class Token
     {

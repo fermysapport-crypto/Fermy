@@ -1,4 +1,4 @@
-﻿namespace Sanad.DTOs
+﻿namespace  Fermy_BackEnd.DTOs
 {
     public class ServiceProviderDto
     {

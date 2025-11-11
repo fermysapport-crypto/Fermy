@@ -1,9 +1,9 @@
-﻿using Sanad.Models.Data;
+﻿using Fermy_BackEnd.Models.Data;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using ServiceProvider = Sanad.Models.Data.ServiceProvider;
+using ServiceProvider = Fermy_BackEnd.Models.Data.ServiceProvider;
 
-namespace Sanad.Models.Data
+namespace Fermy_BackEnd.Models.Data
 {
     public class User
     {

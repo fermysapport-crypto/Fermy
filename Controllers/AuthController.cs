@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using Sanad.DTOs;
-using Sanad.Models.Data;
+using  Fermy_BackEnd.DTOs;
+using  Fermy_BackEnd.Models.Data;
 using SendGrid;
 using SendGrid.Helpers.Mail;
 using System.IdentityModel.Tokens.Jwt;
@@ -12,7 +12,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace SanadAPI.Controllers
+namespace Fermy_BackEnd.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -178,7 +178,7 @@ namespace SanadAPI.Controllers
             });
             await _context.SaveChangesAsync();
 
-            var resetLink = $"https://sanad-legal-ai.netlify.app/#/reset_password?userId={user.Id}&token={Uri.EscapeDataString(resetToken)}";
+            var resetLink = $"https:// Fermy_BackEnd-legal-ai.netlify.app/#/reset_password?userId={user.Id}&token={Uri.EscapeDataString(resetToken)}";
             await SendEmailAsync(user.Email, "Reset your password",
                 $"Click <a href='{resetLink}'>here</a> to reset your password. This link expires in 30 minutes.");
 
@@ -253,7 +253,7 @@ namespace SanadAPI.Controllers
             });
             await _context.SaveChangesAsync();
 
-            var link = $"https://sanad-legal-ai.netlify.app/#/verify_email?userId={user.Id}&token={Uri.EscapeDataString(token)}";
+            var link = $"https:// Fermy_BackEnd-legal-ai.netlify.app/#/verify_email?userId={user.Id}&token={Uri.EscapeDataString(token)}";
             await SendEmailAsync(user.Email, "Verify your Fermy account",
                 $"Please verify your email by clicking <a href='{link}'>here</a>. This link expires in 24 hours.");
         }

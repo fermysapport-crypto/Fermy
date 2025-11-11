@@ -1,13 +1,14 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Sanad.DTOs;
-using Sanad.Models;
-using Sanad.Models.Data;
+using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Models;
+using Fermy_BackEnd.Models.Data;
 using System.Security.Claims;
 using System.Text.Json;
+using Sanad.Models;
 
-namespace SanadAPI.Controllers
+namespace Fermy_BackEndnadAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

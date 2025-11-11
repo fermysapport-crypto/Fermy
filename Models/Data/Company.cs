@@ -1,4 +1,4 @@
-﻿namespace Sanad.Models.Data
+﻿namespace Fermy_BackEnd.Models.Data
 {
     public class Company
     {

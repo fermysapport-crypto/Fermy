@@ -1,6 +1,6 @@
-﻿using Sanad.Models.Data;
+﻿using Fermy_BackEnd.Models.Data;
 
-namespace Sanad.DTOs
+namespace Fermy_BackEnd.DTOs
 {
     public class CompanyDto
     {

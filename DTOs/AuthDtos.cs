@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Sanad.DTOs
+namespace Fermy_BackEnd.DTOs
 {
     public class LogInDto
     {

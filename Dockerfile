@@ -3,15 +3,15 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
 # Copy solution file
-COPY Sanad.sln .
+COPY Fermy-BackEnd.sln .
 
 # Copy project files
-COPY Sanad/*.csproj ./Sanad/
+COPY Fermy-BackEnd/*.csproj ./Fermy-BackEnd/
 RUN dotnet restore
 
 # Copy everything else
-COPY Sanad/. ./Sanad/
-WORKDIR /app/Sanad
+COPY Fermy-BackEnd/. Fermy-BackEnd
+WORKDIR /app/Fermy-BackEnd
 RUN dotnet publish -c Release -o /app/publish
 
 # Stage 2: Runtime
@@ -23,4 +23,4 @@ ENV ASPNETCORE_URLS=http://+:${PORT}
 
 COPY --from=build /app/publish .
 EXPOSE 80
-ENTRYPOINT ["dotnet", "Sanad.dll"]
+ENTRYPOINT ["dotnet", "Fermy-BackEnd.dll"]

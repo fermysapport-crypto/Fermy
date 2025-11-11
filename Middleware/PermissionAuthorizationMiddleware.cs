@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Sanad.Models.Data;
+using Fermy_BackEnd.Models.Data;
 using System.Security.Claims;
 using System.Text.Json;
 
-namespace Sanad.Middleware
+namespace Fermy_BackEnd.Middleware
 {
     public class PermissionAuthorizationMiddleware
     {

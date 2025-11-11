@@ -1,11 +1,11 @@
 ﻿using Microsoft.IdentityModel.Tokens;
-using Sanad.Models;
-using Sanad.Models.Data;
+using Fermy_BackEnd.Models;
+using Fermy_BackEnd.Models.Data;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace Sanad.Services
+namespace Fermy_BackEnd.Services
 {
     public class TokenService : ITokenService
     {

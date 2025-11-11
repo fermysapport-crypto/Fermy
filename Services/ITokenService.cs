@@ -1,6 +1,6 @@
-﻿using Sanad.Models.Data;
+﻿using Fermy_BackEnd.Models.Data;
 
-namespace Sanad.Services
+namespace Fermy_BackEnd.Services
 {
     public interface ITokenService
     {

@@ -2,25 +2,28 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
-# Copy solution file
-COPY Fermy-BackEnd.sln .
+# Copy solution and project files
+COPY *.sln .
+COPY *.csproj ./ 
 
-# Copy project files
-COPY Fermy-BackEnd/*.csproj ./Fermy-BackEnd/
+# Restore packages
 RUN dotnet restore
 
-# Copy everything else
-COPY Fermy-BackEnd/. Fermy-BackEnd
-WORKDIR /app/Fermy-BackEnd
+# Copy all project files
+COPY . .
+
+# Publish
 RUN dotnet publish -c Release -o /app/publish
 
 # Stage 2: Runtime
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 
-# Add this line to bind Kestrel to Railway's dynamic port
+# Bind Kestrel to Railway's dynamic port
 ENV ASPNETCORE_URLS=http://+:${PORT}
 
+# Copy published output
 COPY --from=build /app/publish .
+
 EXPOSE 80
 ENTRYPOINT ["dotnet", "Fermy-BackEnd.dll"]

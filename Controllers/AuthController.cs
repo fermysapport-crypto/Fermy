@@ -43,7 +43,7 @@ namespace Fermy_BackEnd.Controllers
             if (await _context.Users.AnyAsync(u => u.Email == dto.Email))
                 return Conflict(new { message = "Email already registered" });
 
-            var defaultRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "User");
+            var defaultRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "Admin");
             if (defaultRole == null)
                 return BadRequest(new { message = "Default user role not found" });
 

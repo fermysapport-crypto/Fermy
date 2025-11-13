@@ -107,6 +107,29 @@
     ├── Properties
     │   └── launchSettings.json
     ├── README.md
+    ├── Resources
+    │   ├── ArticleController.ar.resx
+    │   ├── ArticleController.en.resx
+    │   ├── AuthController.ar.resx
+    │   ├── AuthController.en.resx
+    │   ├── CompanyController.ar.resx
+    │   ├── CompanyController.en.resx
+    │   ├── ContactController.ar.resx
+    │   ├── ContactController.en.resx
+    │   ├── ConversationController.ar.resx
+    │   ├── ConversationController.en.resx
+    │   ├── LawController.ar.resx
+    │   ├── LawController.en.resx
+    │   ├── MessagesController.ar.resx
+    │   ├── MessagesController.en.resx
+    │   ├── PermissionsController.ar.resx
+    │   ├── PermissionsController.en.resx
+    │   ├── PlanController.ar.resx
+    │   ├── PlanController.en.resx
+    │   ├── RolesController.ar.resx
+    │   ├── RolesController.en.resx
+    │   ├── UsersController.ar.resx
+    │   └── UsersController.en.resx
     ├── Services
     │   ├── CleanupExpiredTokensService.cs
     │   ├── ITokenService.cs
@@ -304,6 +327,10 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy-BackEnd.csproj.BuildWithSkipAnalyzers'>Fermy-BackEnd.csproj.BuildWithSkipAnalyzers</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy-BackEnd.csproj.FileListAbsolute.txt'>Fermy-BackEnd.csproj.FileListAbsolute.txt</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
@@ -312,7 +339,19 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ConversationController.en.resources'>Fermy_BackEnd.Resources.ConversationController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.CompanyController.en.resources'>Fermy_BackEnd.Resources.CompanyController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy-BackEnd.AssemblyInfo.cs'>Fermy-BackEnd.AssemblyInfo.cs</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.MessagesController.ar.resources'>Fermy_BackEnd.Resources.MessagesController.ar.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -324,7 +363,23 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.AuthController.ar.resources'>Fermy_BackEnd.Resources.AuthController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.RolesController.ar.resources'>Fermy_BackEnd.Resources.RolesController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.PermissionsController.en.resources'>Fermy_BackEnd.Resources.PermissionsController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs'>.NETCoreApp,Version=v8.0.AssemblyAttributes.cs</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ContactController.en.resources'>Fermy_BackEnd.Resources.ContactController.en.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -332,11 +387,27 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.LawController.ar.resources'>Fermy_BackEnd.Resources.LawController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Sanad.sourcelink.json'>Sanad.sourcelink.json</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.AuthController.en.resources'>Fermy_BackEnd.Resources.AuthController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json'>rjsmcshtml.dswa.cache.json</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.RolesController.en.resources'>Fermy_BackEnd.Resources.RolesController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ArticleController.ar.resources'>Fermy_BackEnd.Resources.ArticleController.ar.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -345,6 +416,10 @@
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Sanad.csproj.Up2Date'>Sanad.csproj.Up2Date</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ArticleController.en.resources'>Fermy_BackEnd.Resources.ArticleController.en.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -372,11 +447,23 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ConversationController.ar.resources'>Fermy_BackEnd.Resources.ConversationController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/rjsmrazor.dswa.cache.json'>rjsmrazor.dswa.cache.json</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.CompanyController.ar.resources'>Fermy_BackEnd.Resources.CompanyController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy-BackEnd.pdb'>Fermy-BackEnd.pdb</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.ContactController.ar.resources'>Fermy_BackEnd.Resources.ContactController.ar.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -388,6 +475,10 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.PlanController.ar.resources'>Fermy_BackEnd.Resources.PlanController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/staticwebassets.removed.txt'>staticwebassets.removed.txt</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
@@ -396,7 +487,23 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.MessagesController.en.resources'>Fermy_BackEnd.Resources.MessagesController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.UsersController.ar.resources'>Fermy_BackEnd.Resources.UsersController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Sanad.csproj.FileListAbsolute.txt'>Sanad.csproj.FileListAbsolute.txt</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.PlanController.en.resources'>Fermy_BackEnd.Resources.PlanController.en.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.LawController.en.resources'>Fermy_BackEnd.Resources.LawController.en.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
@@ -404,7 +511,15 @@
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.PermissionsController.ar.resources'>Fermy_BackEnd.Resources.PermissionsController.ar.resources</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
 									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Sanad.pdb'>Sanad.pdb</a></b></td>
+									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+								</tr>
+								<tr style='border-bottom: 1px solid #eee;'>
+									<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/Fermy_BackEnd.Resources.UsersController.en.resources'>Fermy_BackEnd.Resources.UsersController.en.resources</a></b></td>
 									<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 								</tr>
 							</table>
@@ -423,6 +538,10 @@
 									</thead>
 										<tr style='border-bottom: 1px solid #eee;'>
 											<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/EndpointInfo/Sanad.json'>Sanad.json</a></b></td>
+											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+										</tr>
+										<tr style='border-bottom: 1px solid #eee;'>
+											<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/EndpointInfo/Fermy-BackEnd.json'>Fermy-BackEnd.json</a></b></td>
 											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 										</tr>
 									</table>
@@ -1124,6 +1243,110 @@
 					</details>
 				</blockquote>
 			</details>
+		</blockquote>
+	</details>
+	<!-- Resources Submodule -->
+	<details>
+		<summary><b>Resources</b></summary>
+		<blockquote>
+			<div class='directory-path' style='padding: 8px 0; color: #666;'>
+				<code><b>⦿ Resources</b></code>
+			<table style='width: 100%; border-collapse: collapse;'>
+			<thead>
+				<tr style='background-color: #f8f9fa;'>
+					<th style='width: 30%; text-align: left; padding: 8px;'>File Name</th>
+					<th style='text-align: left; padding: 8px;'>Summary</th>
+				</tr>
+			</thead>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ArticleController.en.resx'>ArticleController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/CompanyController.en.resx'>CompanyController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/LawController.ar.resx'>LawController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/PlanController.ar.resx'>PlanController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/LawController.en.resx'>LawController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ConversationController.ar.resx'>ConversationController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ContactController.ar.resx'>ContactController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/MessagesController.ar.resx'>MessagesController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/UsersController.ar.resx'>UsersController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/UsersController.en.resx'>UsersController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/AuthController.en.resx'>AuthController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/CompanyController.ar.resx'>CompanyController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/PermissionsController.ar.resx'>PermissionsController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/PlanController.en.resx'>PlanController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/RolesController.ar.resx'>RolesController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/RolesController.en.resx'>RolesController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ContactController.en.resx'>ContactController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/AuthController.ar.resx'>AuthController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/PermissionsController.en.resx'>PermissionsController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ConversationController.en.resx'>ConversationController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/MessagesController.en.resx'>MessagesController.en.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Resources/ArticleController.ar.resx'>ArticleController.ar.resx</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+			</table>
 		</blockquote>
 	</details>
 	<!-- DTOs Submodule -->

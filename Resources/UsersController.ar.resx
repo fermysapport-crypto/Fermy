@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>المستخدم غير موجود</value>
+  </data>
+  <data name="UserCreated" xml:space="preserve">
+    <value>تم إنشاء المستخدم بنجاح</value>
+  </data>
+  <data name="UserUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات المستخدم بنجاح</value>
+  </data>
+  <data name="UserDeleted" xml:space="preserve">
+    <value>تم حذف المستخدم والمحادثات والرسائل بنجاح</value>
+  </data>
+  <data name="Unauthorized" xml:space="preserve">
+    <value>المستخدم غير مصرح له</value>
+  </data>
+  <data name="AlreadyRequested" xml:space="preserve">
+    <value>لديك طلب قيد الانتظار بالفعل</value>
+  </data>
+</root>

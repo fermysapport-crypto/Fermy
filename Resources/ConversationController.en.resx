@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ConversationNotFound" xml:space="preserve">
+    <value>Conversation not found</value>
+  </data>
+  <data name="MessageAdded" xml:space="preserve">
+    <value>Message added successfully</value>
+  </data>
+  <data name="MessageDeleted" xml:space="preserve">
+    <value>Message deleted successfully</value>
+  </data>
+  <data name="UnauthorizedUser" xml:space="preserve">
+    <value>Invalid user</value>
+  </data>
+</root>

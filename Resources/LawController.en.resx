@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="LawNotFound" xml:space="preserve">
+    <value>Law not found</value>
+  </data>
+  <data name="LawCreated" xml:space="preserve">
+    <value>Law created successfully</value>
+  </data>
+  <data name="LawUpdated" xml:space="preserve">
+    <value>Law updated successfully</value>
+  </data>
+  <data name="LawDeleted" xml:space="preserve">
+    <value>Law deleted successfully</value>
+  </data>
+</root>

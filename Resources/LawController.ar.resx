@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="LawNotFound" xml:space="preserve">
+    <value>لم يتم العثور على القانون</value>
+  </data>
+  <data name="LawCreated" xml:space="preserve">
+    <value>تم إنشاء القانون بنجاح</value>
+  </data>
+  <data name="LawUpdated" xml:space="preserve">
+    <value>تم تحديث القانون بنجاح</value>
+  </data>
+  <data name="LawDeleted" xml:space="preserve">
+    <value>تم حذف القانون بنجاح</value>
+  </data>
+</root>

@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using  Fermy_BackEnd.DTOs;
-using  Fermy_BackEnd.Models.Data;
+using Microsoft.Extensions.Localization;
+using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Models.Data;
 using System.Security.Claims;
 
 namespace Fermy_BackEnd.Controllers
@@ -14,24 +15,28 @@ namespace Fermy_BackEnd.Controllers
     {
         private readonly DbEntity _context;
         private readonly ILogger<ConversationsController> _logger;
+        private readonly IStringLocalizer<ConversationsController> _localizer;
 
-        public ConversationsController(DbEntity context, ILogger<ConversationsController> logger)
+        public ConversationsController(DbEntity context, ILogger<ConversationsController> logger, IStringLocalizer<ConversationsController> localizer)
         {
             _context = context;
             _logger = logger;
+            _localizer = localizer;
         }
 
         [HttpPost("add-conversation")]
-        public async Task<ActionResult<ConversationDto>> CreateConversation([FromBody] CreateConversationDto dto)
+        public async Task<IActionResult> CreateConversation([FromBody] CreateConversationDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return BadRequest(new { signal = false, data = (object?)null, message = _localizer["InvalidData"] });
 
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { success = false, message = "Invalid user." });
+            if (userId == Guid.Empty)
+                return Unauthorized(new { signal = false, data = (object?)null, message = _localizer["InvalidUser"] });
 
             var conversation = new Conversation
             {
-                Title = dto.Title?.Trim() ?? "New Conversation",
+                Title = dto.Title?.Trim() ?? _localizer["NewConversationTitle"],
                 User_Id = userId,
                 CreatedAt = DateTime.UtcNow
             };
@@ -47,21 +52,26 @@ namespace Fermy_BackEnd.Controllers
                 Messages = new List<MessageDto>()
             };
 
-            return CreatedAtAction(nameof(GetConversation), new { id = conversation.Id }, new { success = true, data = result });
+            return CreatedAtAction(nameof(GetConversation), new { id = conversation.Id },
+                new { signal = true, data = result, message = _localizer["ConversationCreated"] });
         }
 
         [HttpGet("get-conversation-by-id/{id:int}")]
-        public async Task<ActionResult<ConversationDto>> GetConversation(int id)
+        public async Task<IActionResult> GetConversation(int id)
         {
             var conv = await _context.Conversations
                 .Include(c => c.Messages)
                 .FirstOrDefaultAsync(c => c.Id == id);
 
-            if (conv == null) return NotFound(new { success = false, message = "Conversation not found" });
+            if (conv == null)
+                return NotFound(new { signal = false, data = (object?)null, message = _localizer["ConversationNotFound"] });
 
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { success = false, message = "Invalid user." });
-            if (conv.User_Id != userId) return Forbid();
+            if (userId == Guid.Empty)
+                return Unauthorized(new { signal = false, data = (object?)null, message = _localizer["InvalidUser"] });
+
+            if (conv.User_Id != userId)
+                return Forbid();
 
             var dto = new ConversationDto
             {
@@ -78,15 +88,18 @@ namespace Fermy_BackEnd.Controllers
                 }).ToList()
             };
 
-            return Ok(new { success = true, data = dto });
+            return Ok(new { signal = true, data = dto, message = _localizer["ConversationFetched"] });
         }
 
         [HttpGet("get-user-conversations/{userId:guid}")]
-        public async Task<ActionResult<IEnumerable<ConversationDto>>> GetUserConversations(Guid userId)
+        public async Task<IActionResult> GetUserConversations(Guid userId)
         {
             var currentUser = GetCurrentUserId();
-            if (currentUser == Guid.Empty) return Unauthorized(new { success = false, message = "Invalid user." });
-            if (currentUser != userId) return Forbid();
+            if (currentUser == Guid.Empty)
+                return Unauthorized(new { signal = false, data = (object?)null, message = _localizer["InvalidUser"] });
+
+            if (currentUser != userId)
+                return Forbid();
 
             var conversations = await _context.Conversations
                 .Where(c => c.User_Id == userId)
@@ -107,7 +120,12 @@ namespace Fermy_BackEnd.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(new { success = true, data = conversations });
+            return Ok(new
+            {
+                signal = true,
+                data = conversations,
+                message = conversations.Any() ? _localizer["ConversationsFetched"] : _localizer["NoConversationsFound"]
+            });
         }
 
         [HttpDelete("delete-conversation/{id:int}")]
@@ -117,17 +135,21 @@ namespace Fermy_BackEnd.Controllers
                 .Include(c => c.Messages)
                 .FirstOrDefaultAsync(c => c.Id == id);
 
-            if (conv == null) return NotFound(new { success = false, message = "Conversation not found" });
+            if (conv == null)
+                return NotFound(new { signal = false, data = (object?)null, message = _localizer["ConversationNotFound"] });
 
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { success = false, message = "Invalid user." });
-            if (conv.User_Id != userId) return Forbid();
+            if (userId == Guid.Empty)
+                return Unauthorized(new { signal = false, data = (object?)null, message = _localizer["InvalidUser"] });
+
+            if (conv.User_Id != userId)
+                return Forbid();
 
             _context.Messages.RemoveRange(conv.Messages);
             _context.Conversations.Remove(conv);
             await _context.SaveChangesAsync();
 
-            return Ok(new { success = true, message = "Conversation deleted successfully" });
+            return Ok(new { signal = true, data = (object?)null, message = _localizer["ConversationDeleted"] });
         }
 
         private Guid GetCurrentUserId()

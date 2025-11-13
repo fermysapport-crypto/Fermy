@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ConversationNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المحادثة</value>
+  </data>
+  <data name="MessageAdded" xml:space="preserve">
+    <value>تمت إضافة الرسالة بنجاح</value>
+  </data>
+  <data name="MessageDeleted" xml:space="preserve">
+    <value>تم حذف الرسالة بنجاح</value>
+  </data>
+  <data name="UnauthorizedUser" xml:space="preserve">
+    <value>المستخدم غير صالح</value>
+  </data>
+</root>

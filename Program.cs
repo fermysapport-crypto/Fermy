@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Fermy_BackEnd.Middleware;
 using Fermy_BackEnd.Models.Data;
 using Fermy_BackEnd.Services;
+using System.Globalization;
 using System.Text;
 
 namespace Fermy_BackEnd
@@ -15,14 +17,18 @@ namespace Fermy_BackEnd
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Port
             var port = Environment.GetEnvironmentVariable("PORT") ?? "5000";
             builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
+            // DbContext
             builder.Services.AddDbContext<DbEntity>(options =>
                 options.UseNpgsql(builder.Configuration.GetConnectionString("cs")));
 
-
+            // Memory cache
             builder.Services.AddMemoryCache();
+
+            // JWT Authentication
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
@@ -36,33 +42,49 @@ namespace Fermy_BackEnd
                         ValidIssuer = builder.Configuration["Jwt:Issuer"],
                         ValidAudience = builder.Configuration["Jwt:Audience"],
                         IssuerSigningKey = new SymmetricSecurityKey(key),
-                        ClockSkew = TimeSpan.Zero 
+                        ClockSkew = TimeSpan.Zero
                     };
                 });
+
+            // Email settings
             builder.Services.Configure<EmailSettings>(
                 builder.Configuration.GetSection("SendGrid"));
-            builder.Services.AddControllers();
+
+            // Localization
+            builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+            builder.Services.AddControllers()
+                .AddDataAnnotationsLocalization()
+                .AddViewLocalization();
+
+            // Authorization
             builder.Services.AddAuthorization();
+
+            // HttpClient & Hosted services
             builder.Services.AddHttpClient();
             builder.Services.AddHostedService<CleanupExpiredTokensService>();
+
+            // CORS
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll", policy =>
                 {
-                    policy
-                        .AllowAnyOrigin()
-                        .AllowAnyHeader()
-                        .AllowAnyMethod();
+                    policy.AllowAnyOrigin()
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
                 });
             });
+
+            // Swagger/OpenAPI
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Title = "Fermy_BackEnd API",
-                    Version = "v1"
+                    Version = "v1",
+                    Description = "API documentation for Fermy_BackEnd"
                 });
+
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Name = "Authorization",
@@ -87,20 +109,41 @@ namespace Fermy_BackEnd
                         Array.Empty<string>()
                     }
                 });
+
+                c.CustomSchemaIds(type => type.FullName);
             });
 
             var app = builder.Build();
+
+            // Swagger UI
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "Fermy_BackEnd API v1");
             });
+
             app.UseCors("AllowAll");
             app.UseHttpsRedirection();
+
+            // Auth & Permission middleware
             app.UseAuthentication();
             app.UsePermissionAuthorization();
             app.UseAuthorization();
 
+            // Localization
+            var supportedCultures = new[]
+            {
+                new CultureInfo("en"),
+                new CultureInfo("ar")
+            };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures
+            });
+
+            // Map controllers
             app.MapControllers();
 
             app.Run();

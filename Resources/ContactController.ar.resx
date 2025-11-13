@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ContactNotFound" xml:space="preserve">
+    <value>لم يتم العثور على جهة الاتصال</value>
+  </data>
+  <data name="ContactCreated" xml:space="preserve">
+    <value>تم إنشاء جهة الاتصال بنجاح</value>
+  </data>
+  <data name="ContactUpdated" xml:space="preserve">
+    <value>تم تحديث جهة الاتصال بنجاح</value>
+  </data>
+  <data name="ContactDeleted" xml:space="preserve">
+    <value>تم حذف جهة الاتصال بنجاح</value>
+  </data>
+</root>

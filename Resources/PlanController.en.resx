@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PlanNotFound" xml:space="preserve">
+    <value>Plan not found</value>
+  </data>
+  <data name="PlanCreated" xml:space="preserve">
+    <value>Plan created successfully</value>
+  </data>
+  <data name="PlanUpdated" xml:space="preserve">
+    <value>Plan updated successfully</value>
+  </data>
+  <data name="PlanDeleted" xml:space="preserve">
+    <value>Plan deleted successfully</value>
+  </data>
+</root>

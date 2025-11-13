@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PermissionNotFound" xml:space="preserve">
+    <value>الصلاحية غير موجودة</value>
+  </data>
+  <data name="PermissionAdded" xml:space="preserve">
+    <value>تم إضافة الصلاحية بنجاح</value>
+  </data>
+  <data name="PermissionUpdated" xml:space="preserve">
+    <value>تم تحديث الصلاحية بنجاح</value>
+  </data>
+  <data name="PermissionDeleted" xml:space="preserve">
+    <value>تم حذف الصلاحية بنجاح</value>
+  </data>
+  <data name="PermissionAssignedToRoles" xml:space="preserve">
+    <value>لا يمكن حذف الصلاحية المرتبطة بالأدوار</value>
+  </data>
+</root>

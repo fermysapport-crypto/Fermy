@@ -1,72 +1,132 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using  Fermy_BackEnd.Models.Data;
+using Microsoft.Extensions.Localization;
+using Fermy_BackEnd.Models.Data;
+using System;
+using System.Threading.Tasks;
+using System.Linq;
 
-[Route("api/[controller]")]
-[ApiController]
-public class CompanieController : ControllerBase
+namespace Fermy_BackEnd.Controllers
 {
-    private readonly DbEntity _context;
-
-    public CompanieController(DbEntity context)
+    [Route("api/[controller]")]
+    [ApiController]
+    public class CompanieController : ControllerBase
     {
-        _context = context;
-    }
+        private readonly DbEntity _context;
+        private readonly IStringLocalizer<CompanieController> _localizer;
 
-    [HttpGet("get-all-companies")]
-    public async Task<IActionResult> GetAll()
-    {
-        var companies = await _context.Companies
-            .Include(c => c.Plan)
-            .ToListAsync();
+        public CompanieController(DbEntity context, IStringLocalizer<CompanieController> localizer)
+        {
+            _context = context;
+            _localizer = localizer;
+        }
 
-        return Ok(companies);
-    }
+        [HttpGet("get-all-companies")]
+        public async Task<IActionResult> GetAll()
+        {
+            var companies = await _context.Companies
+                .Include(c => c.Plan)
+                .ToListAsync();
 
-    [HttpGet("get-company-by-id/{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id)
-    {
-        var company = await _context.Companies
-            .Include(c => c.Plan)
-            .FirstOrDefaultAsync(c => c.Id == id);
+            return Ok(new
+            {
+                signal = true,
+                data = companies,
+                message = _localizer["CompaniesRetrieved"]
+            });
+        }
 
-        if (company == null)
-            return NotFound();
+        [HttpGet("get-company-by-id/{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var company = await _context.Companies
+                .Include(c => c.Plan)
+                .FirstOrDefaultAsync(c => c.Id == id);
 
-        return Ok(company);
-    }
+            if (company == null)
+            {
+                return NotFound(new
+                {
+                    signal = false,
+                    data = (object?)null,
+                    message = _localizer["CompanyNotFound"]
+                });
+            }
 
-    [HttpPost("creat-new-company")]
-    public async Task<IActionResult> Create(Company dto)
-    {
-        _context.Companies.Add(dto);
-        await _context.SaveChangesAsync();
-        return Ok(dto);
-    }
+            return Ok(new
+            {
+                signal = true,
+                data = company,
+                message = _localizer["CompanyRetrieved"]
+            });
+        }
 
-    [HttpPut("edit-company-by-id/{id:guid}")]
-    public async Task<IActionResult> Update(Guid id, Company dto)
-    {
-        var company = await _context.Companies.FindAsync(id);
-        if (company == null) return NotFound();
+        [HttpPost("create-new-company")]
+        public async Task<IActionResult> Create(Company dto)
+        {
+            _context.Companies.Add(dto);
+            await _context.SaveChangesAsync();
 
-        company.Name = dto.Name;
-        company.Logo = dto.Logo;
-        company.Address = dto.Address;
-        company.PlanId = dto.PlanId;
+            return Ok(new
+            {
+                signal = true,
+                data = dto,
+                message = _localizer["CompanyCreated"]
+            });
+        }
 
-        await _context.SaveChangesAsync();
-        return Ok(company);
-    }
+        [HttpPut("edit-company-by-id/{id:guid}")]
+        public async Task<IActionResult> Update(Guid id, Company dto)
+        {
+            var company = await _context.Companies.FindAsync(id);
+            if (company == null)
+            {
+                return NotFound(new
+                {
+                    signal = false,
+                    data = (object?)null,
+                    message = _localizer["CompanyNotFound"]
+                });
+            }
 
-    [HttpDelete("delete-company-by-id/{id}")]
-    public async Task<IActionResult> Delete(Guid id)
-    {
-        var company = await _context.Companies.FindAsync(id);
-        if (company == null) return NotFound();
+            company.Name = dto.Name;
+            company.Logo = dto.Logo;
+            company.Address = dto.Address;
+            company.PlanId = dto.PlanId;
 
-        _context.Companies.Remove(company);
-        await _context.SaveChangesAsync();
-        return Ok();
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                signal = true,
+                data = company,
+                message = _localizer["CompanyUpdated"]
+            });
+        }
+
+        [HttpDelete("delete-company-by-id/{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var company = await _context.Companies.FindAsync(id);
+            if (company == null)
+            {
+                return NotFound(new
+                {
+                    signal = false,
+                    data = (object?)null,
+                    message = _localizer["CompanyNotFound"]
+                });
+            }
+
+            _context.Companies.Remove(company);
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                signal = true,
+                data = (object?)null,
+                message = _localizer["CompanyDeleted"]
+            });
+        }
     }
 }

@@ -23,24 +23,23 @@ namespace Fermy_BackEnd.Controllers
         public async Task<IActionResult> AddRole(RoleInputDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { Signal = false, Message = "Invalid input data", Data = (object)null });
 
-            var exists = await _context.Roles.AnyAsync(r => r.Name == dto.Name);
-            if (exists)
-                return Conflict(new { success = false, message = "Role name already exists" });
+            if (await _context.Roles.AnyAsync(r => r.Name == dto.Name))
+                return Conflict(new { Signal = false, Message = "Role name already exists", Data = (object)null });
 
             var role = new Role
             {
                 Id = Guid.NewGuid(),
                 Name = dto.Name,
                 Description = dto.Description,
-                CreatedAt = DateTime.Now
+                CreatedAt = DateTime.UtcNow
             };
 
             _context.Roles.Add(role);
             await _context.SaveChangesAsync();
 
-            return Ok(new { success = true, message = "Role added successfully", data = role });
+            return Ok(new { Signal = true, Message = "Role added successfully", Data = role });
         }
 
         // Get all Roles with Permissions
@@ -48,7 +47,7 @@ namespace Fermy_BackEnd.Controllers
         public async Task<IActionResult> GetRoles()
         {
             var roles = await _context.Roles
-                .Include(r => r.Permissions) // استخدام Permissions مباشرة
+                .Include(r => r.Permissions)
                 .ToListAsync();
 
             var result = roles.Select(r => new
@@ -67,7 +66,7 @@ namespace Fermy_BackEnd.Controllers
                 }).ToList()
             });
 
-            return Ok(new { success = true, data = result });
+            return Ok(new { Signal = true, Message = "Roles fetched successfully", Data = result });
         }
 
         // Get Role by Id with Permissions
@@ -79,7 +78,7 @@ namespace Fermy_BackEnd.Controllers
                 .FirstOrDefaultAsync(r => r.Id == id);
 
             if (role == null)
-                return NotFound(new { success = false, message = "Role not found" });
+                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
 
             var result = new
             {
@@ -97,7 +96,7 @@ namespace Fermy_BackEnd.Controllers
                 }).ToList()
             };
 
-            return Ok(new { success = true, data = result });
+            return Ok(new { Signal = true, Message = "Role fetched successfully", Data = result });
         }
 
         // Update Role
@@ -106,13 +105,13 @@ namespace Fermy_BackEnd.Controllers
         {
             var role = await _context.Roles.FindAsync(id);
             if (role == null)
-                return NotFound(new { success = false, message = "Role not found" });
+                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
 
             role.Name = dto.Name;
             role.Description = dto.Description;
             await _context.SaveChangesAsync();
 
-            return Ok(new { success = true, message = "Role updated successfully", data = role });
+            return Ok(new { Signal = true, Message = "Role updated successfully", Data = role });
         }
 
         // Delete Role
@@ -120,25 +119,21 @@ namespace Fermy_BackEnd.Controllers
         public async Task<IActionResult> DeleteRole(Guid id)
         {
             var role = await _context.Roles
-                .Include(r => r.Permissions) // استخدام Permissions بدلاً من RolePermissions
+                .Include(r => r.Permissions)
                 .Include(r => r.Users)
                 .FirstOrDefaultAsync(r => r.Id == id);
 
             if (role == null)
-                return NotFound(new { success = false, message = "Role not found" });
+                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
 
-            if (role.Users == null || role.Users.Count == 0)
-            {
-                role.Permissions.Clear(); // فصل Permissions قبل الحذف
-                _context.Roles.Remove(role);
-            }
-            else
-            {
-                return BadRequest(new { success = false, message = "Cannot delete role assigned to users" });
-            }
+            if (role.Users != null && role.Users.Count > 0)
+                return BadRequest(new { Signal = false, Message = "Cannot delete role assigned to users", Data = (object)null });
 
+            role.Permissions.Clear();
+            _context.Roles.Remove(role);
             await _context.SaveChangesAsync();
-            return Ok(new { success = true, message = "Role deleted successfully" });
+
+            return Ok(new { Signal = true, Message = "Role deleted successfully", Data = (object)null });
         }
 
         // Manage Role Permissions
@@ -150,9 +145,8 @@ namespace Fermy_BackEnd.Controllers
                 .FirstOrDefaultAsync(r => r.Id == roleId);
 
             if (role == null)
-                return NotFound(new { success = false, message = "Role not found" });
+                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
 
-            // إزالة كل Permissions الحالية
             role.Permissions.Clear();
 
             if (permissionIds != null && permissionIds.Any())
@@ -162,13 +156,11 @@ namespace Fermy_BackEnd.Controllers
                     .ToListAsync();
 
                 foreach (var p in permissions)
-                {
                     role.Permissions.Add(p);
-                }
             }
 
             await _context.SaveChangesAsync();
-            return Ok(new { success = true, message = "Role permissions updated" });
+            return Ok(new { Signal = true, Message = "Role permissions updated successfully", Data = (object)null });
         }
     }
 }

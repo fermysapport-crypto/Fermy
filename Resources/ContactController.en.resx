@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ContactNotFound" xml:space="preserve">
+    <value>Contact not found</value>
+  </data>
+  <data name="ContactCreated" xml:space="preserve">
+    <value>Contact created successfully</value>
+  </data>
+  <data name="ContactUpdated" xml:space="preserve">
+    <value>Contact updated successfully</value>
+  </data>
+  <data name="ContactDeleted" xml:space="preserve">
+    <value>Contact deleted successfully</value>
+  </data>
+</root>

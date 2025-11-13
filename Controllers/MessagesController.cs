@@ -4,11 +4,12 @@ using Microsoft.EntityFrameworkCore;
 using Fermy_BackEnd.DTOs;
 using Fermy_BackEnd.Models;
 using Fermy_BackEnd.Models.Data;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using System.Text.Json;
 using Sanad.Models;
 
-namespace Fermy_BackEndnadAPI.Controllers
+namespace Fermy_BackEnd.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -18,34 +19,46 @@ namespace Fermy_BackEndnadAPI.Controllers
         private readonly DbEntity _context;
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly ILogger<MessagesController> _logger;
+        private readonly IStringLocalizer<MessagesController> _localizer;
 
-        public MessagesController(DbEntity context, IHttpClientFactory httpClientFactory, ILogger<MessagesController> logger)
+        public MessagesController(
+            DbEntity context,
+            IHttpClientFactory httpClientFactory,
+            ILogger<MessagesController> logger,
+            IStringLocalizer<MessagesController> localizer)
         {
             _context = context;
             _httpClientFactory = httpClientFactory;
             _logger = logger;
+            _localizer = localizer;
         }
 
-        // Add a message to a conversation (user -> AI)
+        // Add message to a conversation (User -> AI)
         [HttpPost("add-message-to-conversation")]
-        public async Task<ActionResult> CreateMessage([FromBody] CreateMessageDto dto)
+        public async Task<IActionResult> CreateMessage([FromBody] CreateMessageDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
-            if (dto.ConversationId <= 0) return BadRequest(new { message = "ConversationId is required" });
+            if (!ModelState.IsValid)
+                return BadRequest(new { Signal = false, Message = _localizer["InvalidData"], Data = (object)null });
+
+            if (dto.ConversationId <= 0)
+                return BadRequest(new { Signal = false, Message = _localizer["ConversationIdRequired"], Data = (object)null });
 
             var conv = await _context.Conversations
                 .Include(c => c.Messages)
                 .FirstOrDefaultAsync(c => c.Id == dto.ConversationId);
 
-            if (conv == null) return NotFound(new { message = "Conversation not found" });
+            if (conv == null)
+                return NotFound(new { Signal = false, Message = _localizer["ConversationNotFound"], Data = (object)null });
 
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { message = "Invalid user" });
+            if (userId == Guid.Empty)
+                return Unauthorized(new { Signal = false, Message = _localizer["InvalidUser"], Data = (object)null });
 
-            // ✅ Only conversation owner can add message
-            if (conv.User_Id != userId) return Forbid();
+            if (conv.User_Id != userId)
+                return Forbid();
 
-            if (string.IsNullOrWhiteSpace(dto.Content)) return BadRequest(new { message = "Content is required" });
+            if (string.IsNullOrWhiteSpace(dto.Content))
+                return BadRequest(new { Signal = false, Message = _localizer["ContentRequired"], Data = (object)null });
 
             var userMessage = new Message
             {
@@ -58,7 +71,7 @@ namespace Fermy_BackEndnadAPI.Controllers
             _context.Messages.Add(userMessage);
             await _context.SaveChangesAsync();
 
-            // Call AI service
+            // Call AI
             AiApiResponse? aiResponse = null;
             try
             {
@@ -69,7 +82,7 @@ namespace Fermy_BackEndnadAPI.Controllers
                 _logger.LogError(ex, "AI call failed");
             }
 
-            var aiText = aiResponse?.response ?? aiResponse?.answer ?? "No response from AI.";
+            var aiText = aiResponse?.response ?? aiResponse?.answer ?? _localizer["NoAIResponse"];
             var sourceDocs = aiResponse?.source_docs;
 
             var aiMessage = new Message
@@ -92,20 +105,29 @@ namespace Fermy_BackEndnadAPI.Controllers
                 CreatedAt = aiMessage.CreatedAt,
                 SourceDocs = aiMessage.SourceDocs
             };
-            return Ok(new { success = true, data = resultDto });
+
+            return Ok(new
+            {
+                Signal = true,
+                Message = _localizer["MessageAdded"],
+                Data = resultDto
+            });
         }
 
         // Get messages for a conversation
         [HttpGet("get-message-by-conversationId/{conversationId:int}")]
-        public async Task<ActionResult<IEnumerable<MessageDto>>> GetConversationMessages(int conversationId)
+        public async Task<IActionResult> GetConversationMessages(int conversationId)
         {
             var conv = await _context.Conversations.FindAsync(conversationId);
-            if (conv == null) return NotFound(new { message = "Conversation not found" });
+            if (conv == null)
+                return NotFound(new { Signal = false, Message = _localizer["ConversationNotFound"], Data = (object)null });
 
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { message = "Invalid user" });
+            if (userId == Guid.Empty)
+                return Unauthorized(new { Signal = false, Message = _localizer["InvalidUser"], Data = (object)null });
 
-            if (conv.User_Id != userId) return Forbid();
+            if (conv.User_Id != userId)
+                return Forbid();
 
             var messages = await _context.Messages
                 .Where(m => m.ConversationId == conversationId)
@@ -120,46 +142,69 @@ namespace Fermy_BackEndnadAPI.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(new { success = true, data = messages });
+            return Ok(new
+            {
+                Signal = true,
+                Message = _localizer["MessagesFetched"],
+                Data = messages
+            });
         }
 
         // Get source docs for a specific message
         [HttpGet("get-sourcedocs-for-message/{messageId:guid}")]
-        public async Task<ActionResult> GetSourceDocs(Guid messageId)
+        public async Task<IActionResult> GetSourceDocs(Guid messageId)
         {
             var message = await _context.Messages.FindAsync(messageId);
-            if (message == null) return NotFound(new { message = "Message not found" });
+            if (message == null)
+                return NotFound(new { Signal = false, Message = _localizer["MessageNotFound"], Data = (object)null });
 
             var conv = await _context.Conversations.FindAsync(message.ConversationId);
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { message = "Invalid user" });
+            if (userId == Guid.Empty)
+                return Unauthorized(new { Signal = false, Message = _localizer["InvalidUser"], Data = (object)null });
 
-            if (conv == null || conv.User_Id != userId) return Forbid();
+            if (conv == null || conv.User_Id != userId)
+                return Forbid();
 
-            if (string.IsNullOrWhiteSpace(message.SourceDocs)) return NotFound(new { message = "No source docs available" });
+            if (string.IsNullOrWhiteSpace(message.SourceDocs))
+                return NotFound(new { Signal = false, Message = _localizer["NoSourceDocs"], Data = (object)null });
 
-            return Ok(new { success = true, data = message.SourceDocs });
+            return Ok(new
+            {
+                Signal = true,
+                Message = _localizer["SourceDocsFetched"],
+                Data = message.SourceDocs
+            });
         }
 
-        // 🟢 Delete message
+        // Delete message
         [HttpDelete("delete-message-by-id/{messageId:guid}")]
         public async Task<IActionResult> DeleteMessage(Guid messageId)
         {
             var message = await _context.Messages.FindAsync(messageId);
-            if (message == null) return NotFound(new { message = "Message not found" });
+            if (message == null)
+                return NotFound(new { Signal = false, Message = _localizer["MessageNotFound"], Data = (object)null });
 
             var conv = await _context.Conversations.FindAsync(message.ConversationId);
             var userId = GetCurrentUserId();
-            if (userId == Guid.Empty) return Unauthorized(new { message = "Invalid user" });
+            if (userId == Guid.Empty)
+                return Unauthorized(new { Signal = false, Message = _localizer["InvalidUser"], Data = (object)null });
 
-            if (conv == null || conv.User_Id != userId) return Forbid();
+            if (conv == null || conv.User_Id != userId)
+                return Forbid();
 
             _context.Messages.Remove(message);
             await _context.SaveChangesAsync();
 
-            return Ok(new { success = true, message = "Message deleted successfully" });
+            return Ok(new
+            {
+                Signal = true,
+                Message = _localizer["MessageDeleted"],
+                Data = (object)null
+            });
         }
 
+        // Helper Methods
         private Guid GetCurrentUserId()
         {
             try
@@ -196,7 +241,7 @@ namespace Fermy_BackEndnadAPI.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to deserialize AI response");
-                return new AiApiResponse { response = "Invalid AI response format" };
+                return new AiApiResponse { response = _localizer["InvalidAIResponse"] };
             }
         }
     }

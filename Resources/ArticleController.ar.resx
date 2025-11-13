@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="ArticleNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المقال</value>
+  </data>
+  <data name="ArticleCreated" xml:space="preserve">
+    <value>تم إنشاء المقال بنجاح</value>
+  </data>
+  <data name="ArticleUpdated" xml:space="preserve">
+    <value>تم تحديث المقال بنجاح</value>
+  </data>
+  <data name="ArticleDeleted" xml:space="preserve">
+    <value>تم حذف المقال بنجاح</value>
+  </data>
+</root>

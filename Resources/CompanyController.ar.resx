@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="CompanyNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الشركة</value>
+  </data>
+  <data name="CompanyCreated" xml:space="preserve">
+    <value>تم إنشاء الشركة بنجاح</value>
+  </data>
+  <data name="CompanyUpdated" xml:space="preserve">
+    <value>تم تحديث بيانات الشركة بنجاح</value>
+  </data>
+  <data name="CompanyDeleted" xml:space="preserve">
+    <value>تم حذف الشركة بنجاح</value>
+  </data>
+</root>

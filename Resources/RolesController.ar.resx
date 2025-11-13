@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>الدور غير موجود</value>
+  </data>
+  <data name="RoleAdded" xml:space="preserve">
+    <value>تم إضافة الدور بنجاح</value>
+  </data>
+  <data name="RoleUpdated" xml:space="preserve">
+    <value>تم تحديث الدور بنجاح</value>
+  </data>
+  <data name="RoleDeleted" xml:space="preserve">
+    <value>تم حذف الدور بنجاح</value>
+  </data>
+  <data name="RoleAssignedToUsers" xml:space="preserve">
+    <value>لا يمكن حذف الدور المرتبط بمستخدمين</value>
+  </data>
+</root>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PermissionNotFound" xml:space="preserve">
+    <value>Permission not found</value>
+  </data>
+  <data name="PermissionAdded" xml:space="preserve">
+    <value>Permission added successfully</value>
+  </data>
+  <data name="PermissionUpdated" xml:space="preserve">
+    <value>Permission updated successfully</value>
+  </data>
+  <data name="PermissionDeleted" xml:space="preserve">
+    <value>Permission deleted successfully</value>
+  </data>
+  <data name="PermissionAssignedToRoles" xml:space="preserve">
+    <value>Cannot delete permission assigned to roles</value>
+  </data>
+</root>

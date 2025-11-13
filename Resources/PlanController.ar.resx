@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PlanNotFound" xml:space="preserve">
+    <value>الخطة غير موجودة</value>
+  </data>
+  <data name="PlanCreated" xml:space="preserve">
+    <value>تم إنشاء الخطة بنجاح</value>
+  </data>
+  <data name="PlanUpdated" xml:space="preserve">
+    <value>تم تحديث الخطة بنجاح</value>
+  </data>
+  <data name="PlanDeleted" xml:space="preserve">
+    <value>تم حذف الخطة بنجاح</value>
+  </data>
+</root>

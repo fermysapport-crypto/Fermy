@@ -108,28 +108,28 @@
     │   └── launchSettings.json
     ├── README.md
     ├── Resources
-    │   ├── ArticleController.ar.resx
-    │   ├── ArticleController.en.resx
-    │   ├── AuthController.ar.resx
-    │   ├── AuthController.en.resx
-    │   ├── CompanyController.ar.resx
-    │   ├── CompanyController.en.resx
-    │   ├── ContactController.ar.resx
-    │   ├── ContactController.en.resx
-    │   ├── ConversationController.ar.resx
-    │   ├── ConversationController.en.resx
-    │   ├── LawController.ar.resx
-    │   ├── LawController.en.resx
-    │   ├── MessagesController.ar.resx
-    │   ├── MessagesController.en.resx
-    │   ├── PermissionsController.ar.resx
-    │   ├── PermissionsController.en.resx
-    │   ├── PlanController.ar.resx
-    │   ├── PlanController.en.resx
-    │   ├── RolesController.ar.resx
-    │   ├── RolesController.en.resx
-    │   ├── UsersController.ar.resx
-    │   └── UsersController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.ArticleController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.ArticleController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.AuthController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.AuthController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.CompanyController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.CompanyController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.ContactController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.ContactController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.ConversationController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.ConversationController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.LawController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.LawController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.MessagesController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.MessagesController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.PermissionsController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.PermissionsController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.PlanController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.PlanController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.RolesController.ar.resx
+    │   ├── Fermy_BackEnd.Controllers.RolesController.en.resx
+    │   ├── Fermy_BackEnd.Controllers.UsersController.ar.resx
+    │   └── Fermy_BackEnd.Controllers.UsersController.en.resx
     ├── Services
     │   ├── CleanupExpiredTokensService.cs
     │   ├── ITokenService.cs
@@ -1259,91 +1259,91 @@
 				</tr>
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ArticleController.en.resx'>ArticleController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.LawController.ar.resx'>Fermy_BackEnd.Controllers.LawController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/CompanyController.en.resx'>CompanyController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.MessagesController.ar.resx'>Fermy_BackEnd.Controllers.MessagesController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/LawController.ar.resx'>LawController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.PlanController.en.resx'>Fermy_BackEnd.Controllers.PlanController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/PlanController.ar.resx'>PlanController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.RolesController.en.resx'>Fermy_BackEnd.Controllers.RolesController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/LawController.en.resx'>LawController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ConversationController.ar.resx'>Fermy_BackEnd.Controllers.ConversationController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ConversationController.ar.resx'>ConversationController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.RolesController.ar.resx'>Fermy_BackEnd.Controllers.RolesController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ContactController.ar.resx'>ContactController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.AuthController.en.resx'>Fermy_BackEnd.Controllers.AuthController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/MessagesController.ar.resx'>MessagesController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.CompanyController.en.resx'>Fermy_BackEnd.Controllers.CompanyController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/UsersController.ar.resx'>UsersController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.PlanController.ar.resx'>Fermy_BackEnd.Controllers.PlanController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/UsersController.en.resx'>UsersController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.MessagesController.en.resx'>Fermy_BackEnd.Controllers.MessagesController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/AuthController.en.resx'>AuthController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.PermissionsController.ar.resx'>Fermy_BackEnd.Controllers.PermissionsController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/CompanyController.ar.resx'>CompanyController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ArticleController.ar.resx'>Fermy_BackEnd.Controllers.ArticleController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/PermissionsController.ar.resx'>PermissionsController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.UsersController.ar.resx'>Fermy_BackEnd.Controllers.UsersController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/PlanController.en.resx'>PlanController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.UsersController.en.resx'>Fermy_BackEnd.Controllers.UsersController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/RolesController.ar.resx'>RolesController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ConversationController.en.resx'>Fermy_BackEnd.Controllers.ConversationController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/RolesController.en.resx'>RolesController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.CompanyController.ar.resx'>Fermy_BackEnd.Controllers.CompanyController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ContactController.en.resx'>ContactController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ContactController.en.resx'>Fermy_BackEnd.Controllers.ContactController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/AuthController.ar.resx'>AuthController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ContactController.ar.resx'>Fermy_BackEnd.Controllers.ContactController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/PermissionsController.en.resx'>PermissionsController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.ArticleController.en.resx'>Fermy_BackEnd.Controllers.ArticleController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ConversationController.en.resx'>ConversationController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.PermissionsController.en.resx'>Fermy_BackEnd.Controllers.PermissionsController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/MessagesController.en.resx'>MessagesController.en.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.AuthController.ar.resx'>Fermy_BackEnd.Controllers.AuthController.ar.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Resources/ArticleController.ar.resx'>ArticleController.ar.resx</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Resources/Fermy_BackEnd.Controllers.LawController.en.resx'>Fermy_BackEnd.Controllers.LawController.en.resx</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>

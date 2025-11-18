@@ -64,7 +64,7 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["Email already registered."]
                 });
 
-            var defaultRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "Admin");
+            var defaultRole = await _context.Roles.FirstOrDefaultAsync(r => r.Name == "User");
             if (defaultRole == null)
                 return BadRequest(new
                 {

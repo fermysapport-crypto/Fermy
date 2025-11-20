@@ -1,13 +1,13 @@
 ﻿using Fermy_BackEnd.Models.Data;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using ServiceProvider = Fermy_BackEnd.Models.Data.ServiceProvider;
 
 namespace Fermy_BackEnd.Models.Data
 {
     public class User
     {
         public Guid Id { get; set; } = Guid.NewGuid();
+        public string IdentificationNumber { get; set; }
 
         [Required]
         [StringLength(50, MinimumLength = 3)]
@@ -28,7 +28,8 @@ namespace Fermy_BackEnd.Models.Data
         public string? Address { get; set; }
 
         public Guid? PlanId { get; set; }
-        public virtual Plan? Plan { get; set; }
+        public virtual Plan Plan { get; set; }
+
         public Guid? CompanyId { get; set; }
         public virtual Company? Company { get; set; }
 

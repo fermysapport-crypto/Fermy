@@ -13,17 +13,16 @@ namespace Fermy_BackEnd.Models.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<Permission> Permissions { get; set; }
-
         public DbSet<Conversation> Conversations { get; set; }
         public DbSet<Message> Messages { get; set; }
-
         public DbSet<Law> Laws { get; set; }
         public DbSet<Article> Articles { get; set; }
-
         public DbSet<Plan> Plans { get; set; }
+        public DbSet<Feature> Features { get; set; }
         public DbSet<Company> Companies { get; set; }
-
         public DbSet<ServiceProvider> ServiceProviders { get; set; }
+        public DbSet<UsageLog> UsageLogs { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -74,7 +73,32 @@ namespace Fermy_BackEnd.Models.Data
                .HasOne(u => u.Company)       
                .WithMany(c => c.Users)      
                .HasForeignKey(u => u.CompanyId)  
-               .OnDelete(DeleteBehavior.SetNull); 
+               .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Permission>()
+                .HasMany(p => p.Features)
+                .WithOne(f => f.Permission)
+                .HasForeignKey(f => f.PermissionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PlanFeature>()
+                .HasKey(pf => new { pf.PlanId, pf.FeatureId });
+
+            
+            modelBuilder.Entity<PlanFeature>()
+                .HasOne(pf => pf.Plan)
+                .WithMany(p => p.PlanFeatures)
+                .HasForeignKey(pf => pf.PlanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            
+            modelBuilder.Entity<PlanFeature>()
+                .HasOne(pf => pf.Feature)
+                .WithMany(f => f.PlanFeatures)
+                .HasForeignKey(pf => pf.FeatureId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            base.OnModelCreating(modelBuilder);
         }
     }
 }

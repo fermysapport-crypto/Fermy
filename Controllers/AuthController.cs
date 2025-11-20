@@ -1,18 +1,12 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Models.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Localization;
-using Fermy_BackEnd.DTOs;
-using Fermy_BackEnd.Models.Data;
-using SendGrid;
-using SendGrid.Helpers.Mail;
-using System.IdentityModel.Tokens.Jwt;
+using Microsoft.Extensions.Options;
+using Fermy_BackEnd.Helpers;
 using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
-
 namespace Fermy_BackEnd.Controllers
 {
     [Route("api/[controller]")]
@@ -25,6 +19,9 @@ namespace Fermy_BackEnd.Controllers
         private readonly ILogger<AuthController> _logger;
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IStringLocalizer<AuthController> _localizer;
+        private readonly GenerateToken _tokenGenerator;
+        private readonly Email _Email;
+        private readonly GenerateIdentificationNumber _GenerateIdentificationNumber;
 
         public AuthController(
             DbEntity context,
@@ -32,7 +29,10 @@ namespace Fermy_BackEnd.Controllers
             IOptions<EmailSettings> emailSettings,
             ILogger<AuthController> logger,
             IHttpClientFactory httpClientFactory,
-            IStringLocalizer<AuthController> localizer)
+            IStringLocalizer<AuthController> localizer,
+             GenerateToken tokenGenerator,
+             Email email,
+             GenerateIdentificationNumber generateIdentificationNumber)
         {
             _context = context;
             _config = config;
@@ -40,6 +40,9 @@ namespace Fermy_BackEnd.Controllers
             _logger = logger;
             _httpClientFactory = httpClientFactory;
             _localizer = localizer;
+            _tokenGenerator = tokenGenerator;
+            _Email = email;
+            _GenerateIdentificationNumber = generateIdentificationNumber;
         }
 
         // ================================
@@ -76,37 +79,43 @@ namespace Fermy_BackEnd.Controllers
             var user = new User
             {
                 Id = Guid.NewGuid(),
+                IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
                 Name = dto.Name,
                 Email = dto.Email,
                 Address = dto.Address,
                 Phone = dto.Phone,
                 Image = dto.Image,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+                PasswordHash = PasswordHasher.HashPassword(dto.Password),
                 Role_Id = defaultRole.Id,
                 IsEmailConfirmed = false
             };
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
-            await SendVerificationEmailAsync(user);
+            await _Email.SendVerificationEmailAsync(user);
 
             return Ok(new
             {
                 signal = true,
-                data = user,
+                data = new
+                {
+                    user.Id,
+                    user.IdentificationNumber,
+                    user.Name,
+                    user.Email
+                },
                 message = _localizer["Registration successful. Verification email sent."]
             });
         }
 
-        // ================================
-        // Login
-        // ================================
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LogInDto dto)
         {
-            var user = await _context.Users.Include(u => u.Role)
-                                           .FirstOrDefaultAsync(u => u.Email == dto.Email);
-            if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
+            var user = await _context.Users
+                                     .Include(u => u.Role)
+                                     .FirstOrDefaultAsync(u => u.Email == dto.Email);
+
+            if (user == null || !PasswordHasher.VerifyPassword(dto.Password, user.PasswordHash))
                 return Unauthorized(new
                 {
                     signal = false,
@@ -124,8 +133,7 @@ namespace Fermy_BackEnd.Controllers
 
             TimeSpan tokenLifetime = dto.RememberMe ? TimeSpan.FromDays(10) : TimeSpan.FromDays(1);
             var expiresAt = DateTime.UtcNow.Add(tokenLifetime);
-
-            var token = GenerateJwtToken(user, expiresAt);
+            var token = _tokenGenerator.GenerateJwtToken(user, expiresAt);
 
             var oldTokens = _context.Tokens.Where(t => t.UserId == user.Id);
             _context.Tokens.RemoveRange(oldTokens);
@@ -259,7 +267,7 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["No account found with this email."]
                 });
 
-            var resetToken = GenerateRefreshToken();
+            var resetToken = _tokenGenerator.GenerateRefreshToken();
             var expiry = DateTime.UtcNow.AddMinutes(30);
 
             _context.Tokens.Add(new Token
@@ -272,7 +280,7 @@ namespace Fermy_BackEnd.Controllers
             await _context.SaveChangesAsync();
 
             var resetLink = $"https://Fermy_BackEnd-legal-ai.netlify.app/#/reset_password?userId={user.Id}&token={Uri.EscapeDataString(resetToken)}";
-            await SendEmailAsync(user.Email, "Reset your password",
+            await _Email.SendEmailAsync(user.Email, "Reset your password",
                 $"Click <a href='{resetLink}'>here</a> to reset your password. This link expires in 30 minutes.");
 
             return Ok(new
@@ -309,7 +317,7 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["User not found."]
                 });
 
-            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            user.PasswordHash = PasswordHasher.HashPassword(dto.NewPassword);
             storedToken.IsRevoked = true;
             await _context.SaveChangesAsync();
 
@@ -321,78 +329,5 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        // ================================
-        // Helpers
-        // ================================
-        private string GenerateRefreshToken()
-        {
-            var bytes = new byte[64];
-            using var rng = RandomNumberGenerator.Create();
-            rng.GetBytes(bytes);
-            return Convert.ToBase64String(bytes);
-        }
-
-        private string GenerateJwtToken(User user, DateTime expiresAt)
-        {
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-            var claims = new[]
-            {
-                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new Claim(ClaimTypes.Name, user.Name ?? string.Empty),
-                new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
-                new Claim(ClaimTypes.Role, user.Role?.Name ?? "User")
-            };
-
-            var token = new JwtSecurityToken(
-                issuer: _config["Jwt:Issuer"],
-                audience: _config["Jwt:Audience"],
-                claims: claims,
-                notBefore: DateTime.UtcNow,
-                expires: expiresAt,
-                signingCredentials: creds
-            );
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
-        }
-
-        private async Task SendVerificationEmailAsync(User user)
-        {
-            var token = GenerateRefreshToken();
-            var expiry = DateTime.UtcNow.AddHours(24);
-
-            _context.Tokens.Add(new Token
-            {
-                UserId = user.Id,
-                TokenValue = token,
-                TokenType = "EmailVerification",
-                ExpiryDate = expiry
-            });
-            await _context.SaveChangesAsync();
-
-            var link = $"https://Fermy_BackEnd-legal-ai.netlify.app/#/verify_email?userId={user.Id}&token={Uri.EscapeDataString(token)}";
-            await SendEmailAsync(user.Email, "Verify your Fermy account",
-                $"Please verify your email by clicking <a href='{link}'>here</a>. This link expires in 24 hours.");
-        }
-
-        private async Task SendEmailAsync(string toEmail, string subject, string htmlContent)
-        {
-            try
-            {
-                var client = new SendGridClient(_emailSettings.ApiKey);
-                var from = new EmailAddress(_emailSettings.SenderEmail, _emailSettings.SenderName);
-                var to = new EmailAddress(toEmail);
-                var msg = MailHelper.CreateSingleEmail(from, to, subject, "", htmlContent);
-                var response = await client.SendEmailAsync(msg);
-
-                if (!response.IsSuccessStatusCode)
-                    _logger.LogWarning($"Failed to send email to {toEmail}: {response.StatusCode}");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error sending email");
-            }
-        }
     }
 }

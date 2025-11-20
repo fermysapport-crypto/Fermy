@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Fermy_BackEnd.Helpers;
+using Fermy_BackEnd.Middleware;
+using Fermy_BackEnd.Models.Data;
+using Fermy_BackEnd.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Fermy_BackEnd.Middleware;
-using Fermy_BackEnd.Models.Data;
-using Fermy_BackEnd.Services;
 using System.Globalization;
 using System.Text;
 
@@ -49,6 +50,10 @@ namespace Fermy_BackEnd
             // Email settings
             builder.Services.Configure<EmailSettings>(
                 builder.Configuration.GetSection("SendGrid"));
+
+            builder.Services.AddScoped<GenerateToken>();
+            builder.Services.AddScoped<Email>();
+            builder.Services.AddScoped<GenerateIdentificationNumber>();
 
             // Localization
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");

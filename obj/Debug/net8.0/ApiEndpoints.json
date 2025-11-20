@@ -365,6 +365,115 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "FeaturesController",
+    "Method": "GetFeatures",
+    "RelativePath": "api/Features",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Feature, Fermy-BackEnd, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "FeaturesController",
+    "Method": "CreateFeature",
+    "RelativePath": "api/Features",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "feature",
+        "Type": "Feature",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Feature",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "FeaturesController",
+    "Method": "GetFeature",
+    "RelativePath": "api/Features/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Feature",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "FeaturesController",
+    "Method": "UpdateFeature",
+    "RelativePath": "api/Features/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "updated",
+        "Type": "Feature",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "FeaturesController",
+    "Method": "DeleteFeature",
+    "RelativePath": "api/Features/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Fermy_BackEnd.Controllers.LawController",
     "Method": "AddLaw",
     "RelativePath": "api/Law/add-law",
@@ -571,35 +680,55 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "PlanController",
-    "Method": "GetAll",
-    "RelativePath": "api/Plan",
+    "ContainingType": "PlansController",
+    "Method": "GetPlans",
+    "RelativePath": "api/Plans",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Fermy_BackEnd.Models.Data.Plan, Fermy-BackEnd, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
-    "ContainingType": "PlanController",
-    "Method": "Create",
-    "RelativePath": "api/Plan",
+    "ContainingType": "PlansController",
+    "Method": "CreatePlan",
+    "RelativePath": "api/Plans",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
+        "Name": "plan",
         "Type": "Fermy_BackEnd.Models.Data.Plan",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "Fermy_BackEnd.Models.Data.Plan",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
-    "ContainingType": "PlanController",
-    "Method": "GetById",
-    "RelativePath": "api/Plan/{id}",
+    "ContainingType": "PlansController",
+    "Method": "GetPlan",
+    "RelativePath": "api/Plans/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -610,12 +739,22 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "Fermy_BackEnd.Models.Data.Plan",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
-    "ContainingType": "PlanController",
-    "Method": "Update",
-    "RelativePath": "api/Plan/{id}",
+    "ContainingType": "PlansController",
+    "Method": "UpdatePlan",
+    "RelativePath": "api/Plans/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -626,7 +765,7 @@
         "IsRequired": true
       },
       {
-        "Name": "dto",
+        "Name": "updatedPlan",
         "Type": "Fermy_BackEnd.Models.Data.Plan",
         "IsRequired": true
       }
@@ -634,9 +773,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "PlanController",
-    "Method": "Delete",
-    "RelativePath": "api/Plan/{id}",
+    "ContainingType": "PlansController",
+    "Method": "DeletePlan",
+    "RelativePath": "api/Plans/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -780,8 +919,8 @@
       },
       {
         "Name": "planId",
-        "Type": "System.Nullable\u00601[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": false
+        "Type": "System.Guid",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

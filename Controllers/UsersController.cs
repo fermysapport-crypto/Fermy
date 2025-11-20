@@ -30,6 +30,7 @@ namespace Fermy_BackEnd.Controllers
                 .Include(u => u.Conversations).ThenInclude(c => c.Messages)
                 .Select(u => new UserDto
                 {
+                    Id = u.Id,
                     Name = u.Name,
                     Image = u.Image,
                     Email = u.Email,
@@ -40,14 +41,10 @@ namespace Fermy_BackEnd.Controllers
                     {
                         Id = u.Role.Id,
                         Name = u.Role.Name,
-                        Description = u.Role.Description,
-                        CreatedAt = u.Role.CreatedAt,
                         Permissions = u.Role.Permissions.Select(p => new PermissionDto
                         {
                             Id = p.Id,
                             Name = p.Name,
-                            Endpoint = p.Endpoint,
-                            Method = p.Method,
                             Description = p.Description
                         }).ToList()
                     } : null,
@@ -80,6 +77,7 @@ namespace Fermy_BackEnd.Controllers
 
             var dto = new UserDto
             {
+                Id =user.Id,
                 Name = user.Name,
                 Image = user.Image,
                 Email = user.Email,
@@ -406,7 +404,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         [HttpPost("assign-user-plan/{id:guid}")]
-        public async Task<IActionResult> AssignUserPlan(Guid id, [FromBody] Guid? planId)
+        public async Task<IActionResult> AssignUserPlan(Guid id, [FromBody] Guid planId)
         {
             var user = await _context.Users.Include(u => u.Company).FirstOrDefaultAsync(u => u.Id == id);
             if (user == null) return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
@@ -414,7 +412,8 @@ namespace Fermy_BackEnd.Controllers
             string message = "";
             if (user.Company != null)
             {
-                user.PlanId = user.IsOwner ? user.Company.PlanId : null;
+                user.PlanId = user.IsOwner ? user.Company.PlanId : Guid.Empty;
+
                 message = user.IsOwner ? "Company Owner" : "Company User";
             }
             else

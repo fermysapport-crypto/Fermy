@@ -25,16 +25,12 @@ namespace Fermy_BackEnd.Middleware
             try
             {
                 var path = context.Request.Path.Value?.ToLower();
-                if (string.IsNullOrEmpty(path) ||
-                    path.Contains("/api/auth") ||
-                    path.Contains("/swagger") ||
-                    path.Contains("/health"))
+                if (string.IsNullOrEmpty(path) || path.Contains("/api/auth") || path.Contains("/swagger") || path.Contains("/health"))
                 {
                     await _next(context);
                     return;
                 }
 
-                // ✅ Allow [AllowAnonymous]
                 var endpointMetadata = context.GetEndpoint()?.Metadata;
                 if (endpointMetadata?.GetMetadata<IAllowAnonymous>() != null)
                 {
@@ -42,7 +38,7 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // ✅ Extract userId
+                // Extract userId
                 Guid userId = Guid.Empty;
                 if (context.User.Identity?.IsAuthenticated == true)
                 {
@@ -55,74 +51,75 @@ namespace Fermy_BackEnd.Middleware
 
                 if (userId == Guid.Empty)
                 {
-                    await WriteError(context, StatusCodes.Status401Unauthorized,
-                        "Unauthorized: Missing or invalid user identifier.");
+                    await WriteError(context, StatusCodes.Status401Unauthorized, "Unauthorized: Missing or invalid user identifier.");
                     return;
                 }
 
-                // ✅ Load permissions (cached)
+                // Load user & role & permissions & plan features
                 var cacheKey = $"user_permissions_{userId}";
-                List<Permission>? permissions;
-
-                if (!_cache.TryGetValue(cacheKey, out permissions))
+                var user = _cache.GetOrCreate(cacheKey, entry =>
                 {
-                    var user = await dbContext.Users
+                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+                    return dbContext.Users
                         .Include(u => u.Role)
-                            .ThenInclude(r => r.Permissions) 
-                        .FirstOrDefaultAsync(u => u.Id == userId);
-
-                    if (user == null)
-                    {
-                        await WriteError(context, StatusCodes.Status401Unauthorized, "User not found.");
-                        return;
-                    }
-
-                    if (user.Role == null)
-                    {
-                        _logger.LogWarning("User {UserId} has no role assigned.", userId);
-                        await WriteError(context, StatusCodes.Status403Forbidden, "User has no assigned role.");
-                        return;
-                    }
-
-                    if (user.Role.Permissions == null || !user.Role.Permissions.Any())
-                    {
-                        _logger.LogWarning("User {UserId} with role {Role} has no permissions.", userId, user.Role.Name);
-                        await WriteError(context, StatusCodes.Status403Forbidden, "User role has no permissions assigned.");
-                        return;
-                    }
-
-                    permissions = user.Role.Permissions.ToList();
-                    _cache.Set(cacheKey, permissions, TimeSpan.FromMinutes(5));
-                }
-
-                // Match endpoint and method
-                var endpoint = context.Request.Path.Value!.ToLower().TrimEnd('/');
-                var method = context.Request.Method.ToUpper();
-
-                bool hasPermission = permissions.Any(p =>
-                {
-                    if (string.IsNullOrEmpty(p.Endpoint) || string.IsNullOrEmpty(p.Method))
-                        return false;
-
-                    var permEndpoint = p.Endpoint.ToLower().TrimEnd('/');
-                    return (endpoint.StartsWith(permEndpoint) || permEndpoint.StartsWith(endpoint))
-                           && p.Method.ToUpper() == method;
+                            .ThenInclude(r => r.Permissions)
+                        .Include(u => u.Plan)
+                            .ThenInclude(p => p.PlanFeatures)
+                                .ThenInclude(pf => pf.Feature)
+                        .FirstOrDefault(u => u.Id == userId);
                 });
 
-                if (!hasPermission)
+                if (user == null)
                 {
-                    _logger.LogWarning(
-                        "Permission denied for user {UserId}. Endpoint: {Endpoint}, Method: {Method}. UserPermissions: {Perms}",
-                        userId,
-                        endpoint,
-                        method,
-                        string.Join(", ", permissions.Select(p => $"{p.Endpoint} [{p.Method}]"))
-                    );
-
-                    await WriteError(context, StatusCodes.Status403Forbidden,
-                        $"Forbidden: You don't have permission to access {endpoint} [{method}].");
+                    await WriteError(context, StatusCodes.Status401Unauthorized, "User not found.");
                     return;
                 }
+
+                if (user.Role == null || user.Role.Permissions == null || !user.Role.Permissions.Any())
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "User has no permissions assigned.");
+                    return;
+                }
+
+                // Match feature by endpoint & method
+                var feature = user.Plan.PlanFeatures
+                    .Select(pf => pf.Feature)
+                    .FirstOrDefault(f => f.Endpoint.ToLower().TrimEnd('/') == path && f.Method.ToUpper() == context.Request.Method.ToUpper());
+
+                if (feature == null)
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "Feature not found or not allowed for this endpoint.");
+                    return;
+                }
+
+                // تحقق من صلاحية الدور
+                if (!user.Role.Permissions.Any(p => p.Id == feature.PermissionId))
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "User role lacks permission for this feature.");
+                    return;
+                }
+
+                // تحقق Fair Usage
+                var planFeatureUsage = user.Plan.PlanFeatures.First(pf => pf.FeatureId == feature.Id);
+                var usageCount = await dbContext.UsageLogs
+                    .CountAsync(u => u.UserId == userId && u.FeatureId == feature.Id &&
+                                     u.Timestamp.Month == DateTime.UtcNow.Month &&
+                                     u.Timestamp.Year == DateTime.UtcNow.Year);
+
+                if (usageCount >= planFeatureUsage.MaxUsagePerMonth)
+                {
+                    await WriteError(context, StatusCodes.Status429TooManyRequests, $"Feature usage limit exceeded ({planFeatureUsage.MaxUsagePerMonth}/month).");
+                    return;
+                }
+
+                // سجل الاستخدام
+                dbContext.UsageLogs.Add(new UsageLog
+                {
+                    UserId = userId,
+                    FeatureId = feature.Id,
+                    Timestamp = DateTime.UtcNow
+                });
+                await dbContext.SaveChangesAsync();
 
                 // Pass to next
                 await _next(context);
@@ -130,8 +127,7 @@ namespace Fermy_BackEnd.Middleware
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error in PermissionAuthorizationMiddleware: {Message}", ex.Message);
-                await WriteError(context, StatusCodes.Status500InternalServerError,
-                    $"Internal server error: {ex.Message}");
+                await WriteError(context, StatusCodes.Status500InternalServerError, $"Internal server error: {ex.Message}");
             }
         }
 

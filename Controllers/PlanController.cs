@@ -1,111 +1,90 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Fermy_BackEnd.Models.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Fermy_BackEnd.Models.Data;
-using Microsoft.Extensions.Localization;
+using System;
 
 [Route("api/[controller]")]
 [ApiController]
-public class PlanController : ControllerBase
+public class PlansController : ControllerBase
 {
     private readonly DbEntity _context;
-    private readonly IStringLocalizer<PlanController> _localizer;
+    public PlansController(DbEntity context) => _context = context;
 
-    public PlanController(DbEntity context, IStringLocalizer<PlanController> localizer)
-    {
-        _context = context;
-        _localizer = localizer;
-    }
-
-    // Get all plans
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    {
-        var plans = await _context.Plans.ToListAsync();
-        return Ok(new
-        {
-            Signal = true,
-            Message = _localizer["PlansFetched"],
-            Data = plans
-        });
-    }
+    public async Task<ActionResult<IEnumerable<Plan>>> GetPlans() =>
+        await _context.Plans
+            .Include(p => p.PlanFeatures)
+                .ThenInclude(pf => pf.Feature)
+            .ToListAsync();
 
-    // Get plan by ID
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(Guid id)
+    public async Task<ActionResult<Plan>> GetPlan(Guid id)
     {
         var plan = await _context.Plans
-            .Include(p => p.Companies)
+            .Include(p => p.PlanFeatures)
+                .ThenInclude(pf => pf.Feature)
             .FirstOrDefaultAsync(p => p.Id == id);
 
-        if (plan == null)
-            return NotFound(new { Signal = false, Message = _localizer["PlanNotFound"], Data = (object)null });
-
-        return Ok(new
-        {
-            Signal = true,
-            Message = _localizer["PlanFetched"],
-            Data = plan
-        });
+        return plan is not null ? Ok(plan) : NotFound();
     }
 
-    // Create new plan
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] Plan dto)
+    public async Task<ActionResult<Plan>> CreatePlan([FromBody] Plan plan)
     {
-        if (!ModelState.IsValid)
-            return BadRequest(new { Signal = false, Message = _localizer["InvalidData"], Data = (object)null });
+        if (!ModelState.IsValid) return BadRequest(ModelState);
 
-        _context.Plans.Add(dto);
+        // Validate PlanFeatures
+        if (plan.PlanFeatures != null && plan.PlanFeatures.GroupBy(pf => pf.FeatureId).Any(g => g.Count() > 1))
+            return BadRequest("Duplicate FeatureId in PlanFeatures");
+
+        _context.Plans.Add(plan);
         await _context.SaveChangesAsync();
-
-        return Ok(new
-        {
-            Signal = true,
-            Message = _localizer["PlanCreated"],
-            Data = dto
-        });
+        return CreatedAtAction(nameof(GetPlan), new { id = plan.Id }, plan);
     }
 
-    // Update plan
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update(Guid id, [FromBody] Plan dto)
+    public async Task<IActionResult> UpdatePlan(Guid id, [FromBody] Plan updatedPlan)
     {
-        var plan = await _context.Plans.FindAsync(id);
-        if (plan == null)
-            return NotFound(new { Signal = false, Message = _localizer["PlanNotFound"], Data = (object)null });
+        if (!ModelState.IsValid) return BadRequest(ModelState);
 
-        plan.Name = dto.Name;
-        plan.Description = dto.Description;
-        plan.Price = dto.Price;
-        plan.DurationInDays = dto.DurationInDays;
-        plan.IsDefault = dto.IsDefault;
+        var plan = await _context.Plans.Include(p => p.PlanFeatures).FirstOrDefaultAsync(p => p.Id == id);
+        if (plan == null) return NotFound();
+
+        plan.Name = updatedPlan.Name;
+        plan.Description = updatedPlan.Description;
+        plan.Price = updatedPlan.Price;
+        plan.DurationInDays = updatedPlan.DurationInDays;
+        plan.IsDefault = updatedPlan.IsDefault;
+
+        // Update PlanFeatures
+        plan.PlanFeatures.Clear();
+        if (updatedPlan.PlanFeatures != null)
+        {
+            foreach (var pf in updatedPlan.PlanFeatures)
+            {
+                if (pf.MaxUsagePerMonth < 1)
+                    return BadRequest("MaxUsagePerMonth must be >= 1");
+
+                plan.PlanFeatures.Add(new PlanFeature
+                {
+                    FeatureId = pf.FeatureId,
+                    MaxUsagePerMonth = pf.MaxUsagePerMonth
+                });
+            }
+        }
 
         await _context.SaveChangesAsync();
-
-        return Ok(new
-        {
-            Signal = true,
-            Message = _localizer["PlanUpdated"],
-            Data = plan
-        });
+        return Ok(plan);
     }
 
-    // Delete plan
     [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(Guid id)
+    public async Task<IActionResult> DeletePlan(Guid id)
     {
         var plan = await _context.Plans.FindAsync(id);
-        if (plan == null)
-            return NotFound(new { Signal = false, Message = _localizer["PlanNotFound"], Data = (object)null });
+        if (plan == null) return NotFound();
 
         _context.Plans.Remove(plan);
         await _context.SaveChangesAsync();
-
-        return Ok(new
-        {
-            Signal = true,
-            Message = _localizer["PlanDeleted"],
-            Data = (object)null
-        });
+        return NoContent();
     }
 }

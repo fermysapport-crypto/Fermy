@@ -17,5 +17,6 @@ namespace Fermy_BackEnd.Models.Data
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public virtual List<Role>? Roles { get; set; }
+        public virtual List<Feature>? Features { get; set; }
     }
 }

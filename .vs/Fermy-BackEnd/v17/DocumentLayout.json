@@ -3,68 +3,96 @@
   "WorkspaceRootPath": "F:\\Fermy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Fermy\\Migrations\\20251121083258_edite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Migrations\\20251121083258_edite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\verificationemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\verificationemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\generateidentificationnumber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\generateidentificationnumber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\plan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\plan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\middleware\\permissionauthorizationmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:middleware\\permissionauthorizationmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\services\\cleanupexpiredtokensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:services\\cleanupexpiredtokensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\feature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\feature.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\plan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\plan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\planfeatur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\planfeatur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\featurecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\featurecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\plancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\plancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\generateidentificationnumber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\generateidentificationnumber.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\generatetoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\generatetoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\articlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\articlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\aiapiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\aiapiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\services\\cleanupexpiredtokensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:services\\cleanupexpiredtokensservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:dtos\\authdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:dtos\\userdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\verificationemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\verificationemail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\dbentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -73,14 +101,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\usagelogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\usagelogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\plancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\plancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\featurecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\featurecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\serviceprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -93,18 +113,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\conversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\conversation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\generatetoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\generatetoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:helpers\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\articlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\articlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -121,6 +129,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\resources\\fermy_backend.controllers.articlecontroller.ar.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:resources\\fermy_backend.controllers.articlecontroller.ar.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\migrations\\20251121083258_edite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:migrations\\20251121083258_edite.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -137,334 +149,193 @@
               "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Permission.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Permission.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\Permission.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\Permission.cs",
+              "RelativeToolTip": "Models\\Data\\Permission.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAkwAwAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T15:37:25.96Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "20251121083258_edite.cs",
-              "DocumentMoniker": "F:\\Fermy\\Migrations\\20251121083258_edite.cs",
-              "RelativeDocumentMoniker": "Migrations\\20251121083258_edite.cs",
-              "ToolTip": "F:\\Fermy\\Migrations\\20251121083258_edite.cs",
-              "RelativeToolTip": "Migrations\\20251121083258_edite.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "PermissionAuthorizationMiddleware.cs",
+              "DocumentMoniker": "F:\\Fermy\\Middleware\\PermissionAuthorizationMiddleware.cs",
+              "RelativeDocumentMoniker": "Middleware\\PermissionAuthorizationMiddleware.cs",
+              "ToolTip": "F:\\Fermy\\Middleware\\PermissionAuthorizationMiddleware.cs",
+              "RelativeToolTip": "Middleware\\PermissionAuthorizationMiddleware.cs",
+              "ViewState": "AgIAALYAAAAAMzMzMzMLwLgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-21T08:32:58.557Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AuthDtos.cs",
-              "DocumentMoniker": "F:\\Fermy\\DTOs\\AuthDtos.cs",
-              "RelativeDocumentMoniker": "DTOs\\AuthDtos.cs",
-              "ToolTip": "F:\\Fermy\\DTOs\\AuthDtos.cs",
-              "RelativeToolTip": "DTOs\\AuthDtos.cs",
-              "ViewState": "AgIAAA8AAABALzMzM7MUwBQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-21T08:30:16.197Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "UserDto.cs",
-              "DocumentMoniker": "F:\\Fermy\\DTOs\\UserDto.cs",
-              "RelativeDocumentMoniker": "DTOs\\UserDto.cs",
-              "ToolTip": "F:\\Fermy\\DTOs\\UserDto.cs",
-              "RelativeToolTip": "DTOs\\UserDto.cs",
-              "ViewState": "AgIAABkAAAAAJDMzMzMPwCEAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T17:02:31.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "UsersController.cs",
-              "DocumentMoniker": "F:\\Fermy\\Controllers\\UsersController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
-              "ToolTip": "F:\\Fermy\\Controllers\\UsersController.cs",
-              "RelativeToolTip": "Controllers\\UsersController.cs",
-              "ViewState": "AgIAAHwAAAAAZWZmZuYqwJAAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T15:36:40.474Z",
+              "WhenOpened": "2025-11-20T15:21:27.016Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "User.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\User.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\User.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\User.cs",
-              "RelativeToolTip": "Models\\Data\\User.cs",
-              "ViewState": "AgIAAAMAAAAAk5mZmRkWwAsAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:51:13.461Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "F:\\Fermy\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "F:\\Fermy\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAADQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-11-20T14:06:25.486Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "F:\\Fermy\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "F:\\Fermy\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAASwDcAAABHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:23:45.139Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "GenerateIdentificationNumber.cs",
-              "DocumentMoniker": "F:\\Fermy\\Helpers\\GenerateIdentificationNumber.cs",
-              "RelativeDocumentMoniker": "Helpers\\GenerateIdentificationNumber.cs",
-              "ToolTip": "F:\\Fermy\\Helpers\\GenerateIdentificationNumber.cs",
-              "RelativeToolTip": "Helpers\\GenerateIdentificationNumber.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAYwA4AAABXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:26:22.125Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "AuthController.cs",
               "DocumentMoniker": "F:\\Fermy\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
               "ToolTip": "F:\\Fermy\\Controllers\\AuthController.cs",
               "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAAC8AAAAASDMzMzP7vzMAAAA9AAAAAAAAAA==",
+              "ViewState": "AgIAAEcAAACAU2ZmZmYXwKQAAABEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-18T20:26:47.497Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "VerificationEmail.cs",
-              "DocumentMoniker": "F:\\Fermy\\Helpers\\VerificationEmail.cs",
-              "RelativeDocumentMoniker": "Helpers\\VerificationEmail.cs",
-              "ToolTip": "F:\\Fermy\\Helpers\\VerificationEmail.cs",
-              "RelativeToolTip": "Helpers\\VerificationEmail.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAjwB4AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:19:15.297Z",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\Fermy\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "F:\\Fermy\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-20T14:06:25.486Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Permission.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Permission.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\Permission.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\Permission.cs",
-              "RelativeToolTip": "Models\\Data\\Permission.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA/AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T15:37:25.96Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "PlanFeatur.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\PlanFeatur.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\PlanFeatur.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\PlanFeatur.cs",
-              "RelativeToolTip": "Models\\Data\\PlanFeatur.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T14:22:43.956Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 8,
               "Title": "Plan.cs",
               "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Plan.cs",
               "RelativeDocumentMoniker": "Models\\Data\\Plan.cs",
               "ToolTip": "F:\\Fermy\\Models\\Data\\Plan.cs",
               "RelativeToolTip": "Models\\Data\\Plan.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAArAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAzwBcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-19T14:52:17.211Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "PermissionAuthorizationMiddleware.cs",
-              "DocumentMoniker": "F:\\Fermy\\Middleware\\PermissionAuthorizationMiddleware.cs",
-              "RelativeDocumentMoniker": "Middleware\\PermissionAuthorizationMiddleware.cs",
-              "ToolTip": "F:\\Fermy\\Middleware\\PermissionAuthorizationMiddleware.cs",
-              "RelativeToolTip": "Middleware\\PermissionAuthorizationMiddleware.cs",
-              "ViewState": "AgIAAFsAAACAMDMzMzMRwH4AAAAgAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "F:\\Fermy\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
+              "ToolTip": "F:\\Fermy\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "Controllers\\UsersController.cs",
+              "ViewState": "AgIAAB8AAADwZWZmZuYvwC8AAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T15:21:27.016Z"
+              "WhenOpened": "2025-11-20T15:36:40.474Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "CleanupExpiredTokensService.cs",
-              "DocumentMoniker": "F:\\Fermy\\Services\\CleanupExpiredTokensService.cs",
-              "RelativeDocumentMoniker": "Services\\CleanupExpiredTokensService.cs",
-              "ToolTip": "F:\\Fermy\\Services\\CleanupExpiredTokensService.cs",
-              "RelativeToolTip": "Services\\CleanupExpiredTokensService.cs",
-              "ViewState": "AgIAACMAAABANDMzM5MwwAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\Fermy\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "F:\\Fermy\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAkAAAAAZ2ZmZmYkwJgAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T15:21:52.729Z"
+              "WhenOpened": "2025-11-19T14:23:45.139Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Role.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Role.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\Role.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\Role.cs",
-              "RelativeToolTip": "Models\\Data\\Role.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA/AAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "Feature.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Feature.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\Feature.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\Feature.cs",
+              "RelativeToolTip": "Models\\Data\\Feature.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAuwAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T14:24:05.079Z"
+              "WhenOpened": "2025-11-21T12:54:53.787Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "DbEntity.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\DbEntity.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
-              "RelativeToolTip": "Models\\Data\\DbEntity.cs",
-              "ViewState": "AgIAAAsAAAAAZmZmZmYSwBgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T15:33:35.399Z"
+              "DocumentIndex": 5,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "F:\\Fermy\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "F:\\Fermy\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-21T13:06:05.409Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "UsageLogs.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\UsageLogs.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\UsageLogs.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\UsageLogs.cs",
-              "RelativeToolTip": "Models\\Data\\UsageLogs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "PlanFeatur.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\PlanFeatur.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\PlanFeatur.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\PlanFeatur.cs",
+              "RelativeToolTip": "Models\\Data\\PlanFeatur.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAkwA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-20T15:04:36.345Z"
+              "WhenOpened": "2025-11-20T14:22:43.956Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 10,
+              "Title": "User.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\User.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\User.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\User.cs",
+              "RelativeToolTip": "Models\\Data\\User.cs",
+              "ViewState": "AgIAAAIAAADQm5mZmdktwCcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T14:51:13.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "FeatureController.cs",
               "DocumentMoniker": "F:\\Fermy\\Controllers\\FeatureController.cs",
               "RelativeDocumentMoniker": "Controllers\\FeatureController.cs",
               "ToolTip": "F:\\Fermy\\Controllers\\FeatureController.cs",
               "RelativeToolTip": "Controllers\\FeatureController.cs",
-              "ViewState": "AgIAAA0AAADAMjMzMzMZwA4AAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAACwAAAAAAAAAAAAqwDwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-20T14:38:45.703Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 12,
               "Title": "PlanController.cs",
               "DocumentMoniker": "F:\\Fermy\\Controllers\\PlanController.cs",
               "RelativeDocumentMoniker": "Controllers\\PlanController.cs",
               "ToolTip": "F:\\Fermy\\Controllers\\PlanController.cs",
               "RelativeToolTip": "Controllers\\PlanController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAATAAAAAAAAAA==",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAqwFoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-20T14:30:49.969Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "Token.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Token.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\Token.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\Token.cs",
-              "RelativeToolTip": "Models\\Data\\Token.cs",
-              "ViewState": "AgIAAAUAAAAQzMzMzMwzwA0AAAAkAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "GenerateIdentificationNumber.cs",
+              "DocumentMoniker": "F:\\Fermy\\Helpers\\GenerateIdentificationNumber.cs",
+              "RelativeDocumentMoniker": "Helpers\\GenerateIdentificationNumber.cs",
+              "ToolTip": "F:\\Fermy\\Helpers\\GenerateIdentificationNumber.cs",
+              "RelativeToolTip": "Helpers\\GenerateIdentificationNumber.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAzwA4AAABXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T15:11:44.95Z"
+              "WhenOpened": "2025-11-19T14:26:22.125Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "ServiceProvider.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\ServiceProvider.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\ServiceProvider.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\ServiceProvider.cs",
-              "RelativeToolTip": "Models\\Data\\ServiceProvider.cs",
-              "ViewState": "AgIAAAAAAADqMTMzM7MiwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T15:49:46.525Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Conversation.cs",
-              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Conversation.cs",
-              "RelativeDocumentMoniker": "Models\\Data\\Conversation.cs",
-              "ToolTip": "F:\\Fermy\\Models\\Data\\Conversation.cs",
-              "RelativeToolTip": "Models\\Data\\Conversation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:53:01.651Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "PasswordHasher.cs",
-              "DocumentMoniker": "F:\\Fermy\\Helpers\\PasswordHasher.cs",
-              "RelativeDocumentMoniker": "Helpers\\PasswordHasher.cs",
-              "ToolTip": "F:\\Fermy\\Helpers\\PasswordHasher.cs",
-              "RelativeToolTip": "Helpers\\PasswordHasher.cs",
-              "ViewState": "AgIAACAAAAAAAAAAAAAgwDsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T14:31:22.906Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 14,
               "Title": "GenerateToken.cs",
               "DocumentMoniker": "F:\\Fermy\\Helpers\\GenerateToken.cs",
               "RelativeDocumentMoniker": "Helpers\\GenerateToken.cs",
               "ToolTip": "F:\\Fermy\\Helpers\\GenerateToken.cs",
               "RelativeToolTip": "Helpers\\GenerateToken.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAHDMzMzPjvycAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-19T14:22:58.46Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "CompanyController.cs",
-              "DocumentMoniker": "F:\\Fermy\\Controllers\\CompanyController.cs",
-              "RelativeDocumentMoniker": "Controllers\\CompanyController.cs",
-              "ToolTip": "F:\\Fermy\\Controllers\\CompanyController.cs",
-              "RelativeToolTip": "Controllers\\CompanyController.cs",
-              "ViewState": "AgIAADwAAAAAMzMzMzMpwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-18T20:26:46.479Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 15,
               "Title": "ArticleController.cs",
               "DocumentMoniker": "F:\\Fermy\\Controllers\\ArticleController.cs",
               "RelativeDocumentMoniker": "Controllers\\ArticleController.cs",
@@ -476,7 +347,175 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "F:\\Fermy\\Helpers\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "Helpers\\PasswordHasher.cs",
+              "ToolTip": "F:\\Fermy\\Helpers\\PasswordHasher.cs",
+              "RelativeToolTip": "Helpers\\PasswordHasher.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T14:31:22.906Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AiApiResponse.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\AiApiResponse.cs",
+              "RelativeDocumentMoniker": "Models\\AiApiResponse.cs",
+              "ToolTip": "F:\\Fermy\\Models\\AiApiResponse.cs",
+              "RelativeToolTip": "Models\\AiApiResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T09:33:58.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Role.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Role.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\Role.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\Role.cs",
+              "RelativeToolTip": "Models\\Data\\Role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T14:24:05.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CleanupExpiredTokensService.cs",
+              "DocumentMoniker": "F:\\Fermy\\Services\\CleanupExpiredTokensService.cs",
+              "RelativeDocumentMoniker": "Services\\CleanupExpiredTokensService.cs",
+              "ToolTip": "F:\\Fermy\\Services\\CleanupExpiredTokensService.cs",
+              "RelativeToolTip": "Services\\CleanupExpiredTokensService.cs",
+              "ViewState": "AgIAACMAAABANDMzM5MwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T15:21:52.729Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "UserDto.cs",
+              "DocumentMoniker": "F:\\Fermy\\DTOs\\UserDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\UserDto.cs",
+              "ToolTip": "F:\\Fermy\\DTOs\\UserDto.cs",
+              "RelativeToolTip": "DTOs\\UserDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T17:02:31.206Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AuthDtos.cs",
+              "DocumentMoniker": "F:\\Fermy\\DTOs\\AuthDtos.cs",
+              "RelativeDocumentMoniker": "DTOs\\AuthDtos.cs",
+              "ToolTip": "F:\\Fermy\\DTOs\\AuthDtos.cs",
+              "RelativeToolTip": "DTOs\\AuthDtos.cs",
+              "ViewState": "AgIAAAsAAAAwMjMzM5MxwBMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T08:30:16.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "20251121083258_edite.cs",
+              "DocumentMoniker": "F:\\Fermy\\Migrations\\20251121083258_edite.cs",
+              "RelativeDocumentMoniker": "Migrations\\20251121083258_edite.cs",
+              "ToolTip": "F:\\Fermy\\Migrations\\20251121083258_edite.cs",
+              "RelativeToolTip": "Migrations\\20251121083258_edite.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T08:32:58.557Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "VerificationEmail.cs",
+              "DocumentMoniker": "F:\\Fermy\\Helpers\\VerificationEmail.cs",
+              "RelativeDocumentMoniker": "Helpers\\VerificationEmail.cs",
+              "ToolTip": "F:\\Fermy\\Helpers\\VerificationEmail.cs",
+              "RelativeToolTip": "Helpers\\VerificationEmail.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAjwB4AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T14:19:15.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DbEntity.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\DbEntity.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
+              "RelativeToolTip": "Models\\Data\\DbEntity.cs",
+              "ViewState": "AgIAAAsAAAAAZmZmZmYSwBgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T15:33:35.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "UsageLogs.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\UsageLogs.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\UsageLogs.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\UsageLogs.cs",
+              "RelativeToolTip": "Models\\Data\\UsageLogs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-20T15:04:36.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Token.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Token.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\Token.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\Token.cs",
+              "RelativeToolTip": "Models\\Data\\Token.cs",
+              "ViewState": "AgIAAAUAAAAQzMzMzMwzwA0AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T15:11:44.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ServiceProvider.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\ServiceProvider.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\ServiceProvider.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\ServiceProvider.cs",
+              "RelativeToolTip": "Models\\Data\\ServiceProvider.cs",
+              "ViewState": "AgIAAAAAAADqMTMzM7MiwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T15:49:46.525Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 27,
+              "Title": "Conversation.cs",
+              "DocumentMoniker": "F:\\Fermy\\Models\\Data\\Conversation.cs",
+              "RelativeDocumentMoniker": "Models\\Data\\Conversation.cs",
+              "ToolTip": "F:\\Fermy\\Models\\Data\\Conversation.cs",
+              "RelativeToolTip": "Models\\Data\\Conversation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T14:53:01.651Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "CompanyController.cs",
+              "DocumentMoniker": "F:\\Fermy\\Controllers\\CompanyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CompanyController.cs",
+              "ToolTip": "F:\\Fermy\\Controllers\\CompanyController.cs",
+              "RelativeToolTip": "Controllers\\CompanyController.cs",
+              "ViewState": "AgIAADwAAAAAMzMzMzMpwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T20:26:46.479Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
               "Title": "Fermy_BackEnd.Controllers.LawController.ar.resx",
               "DocumentMoniker": "F:\\Fermy\\Resources\\Fermy_BackEnd.Controllers.LawController.ar.resx",
               "RelativeDocumentMoniker": "Resources\\Fermy_BackEnd.Controllers.LawController.ar.resx",
@@ -487,7 +526,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 30,
               "Title": "Fermy_BackEnd.Controllers.ArticleController.en.resx",
               "DocumentMoniker": "F:\\Fermy\\Resources\\Fermy_BackEnd.Controllers.ArticleController.en.resx",
               "RelativeDocumentMoniker": "Resources\\Fermy_BackEnd.Controllers.ArticleController.en.resx",
@@ -498,7 +537,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 31,
               "Title": "Fermy_BackEnd.Controllers.ArticleController.ar.resx",
               "DocumentMoniker": "F:\\Fermy\\Resources\\Fermy_BackEnd.Controllers.ArticleController.ar.resx",
               "RelativeDocumentMoniker": "Resources\\Fermy_BackEnd.Controllers.ArticleController.ar.resx",
@@ -506,6 +545,10 @@
               "RelativeToolTip": "Resources\\Fermy_BackEnd.Controllers.ArticleController.ar.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
               "WhenOpened": "2025-11-13T19:40:44.38Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
             }
           ]
         }

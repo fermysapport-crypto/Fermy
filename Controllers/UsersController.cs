@@ -36,18 +36,10 @@ namespace Fermy_BackEnd.Controllers
                     Phone = u.Phone,
                     Address = u.Address,
 
-                    Role = u.Role == null ? null : new RoleWithPermissionsDto
+                    Role = new RoleWithPermissionsDto
                     {
                         Id = u.Role.Id,
-                        Name = u.Role.Name,
-                        Permissions = u.Role.Permissions == null
-                            ? new List<PermissionDto>()
-                            : u.Role.Permissions.Select(p => new PermissionDto
-                            {
-                                Id = p.Id,
-                                Name = p.Name,
-                                Description = p.Description
-                            }).ToList()
+                        Name = u.Role.Name
                     },
 
                     ServiceProvider = u.ServiceProvider == null ? null : new ServiceProviderDto

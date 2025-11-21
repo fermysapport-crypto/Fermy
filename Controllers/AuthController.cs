@@ -48,6 +48,7 @@ namespace Fermy_BackEnd.Controllers
         // ================================
         // Register
         // ================================
+
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDTO dto)
         {
@@ -155,6 +156,25 @@ namespace Fermy_BackEnd.Controllers
                 data = new { token, expiresAt },
                 message = _localizer["Login successful."]
             });
+        }
+        [HttpGet("test-claims")]
+        public IActionResult TestClaims()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var name = User.Identity?.Name;
+            return Ok(new { userId, name, claims = User.Claims.Select(c => new { c.Type, c.Value }) });
+        }
+        [HttpGet("jwt-check")]
+        [Authorize]
+        public IActionResult JwtCheck()
+        {
+            return Ok(User.Claims.Select(c => new { c.Type, c.Value }));
+        }
+        [HttpGet("jwt-test")]
+        [Authorize]
+        public IActionResult JwtTest()
+        {
+            return Ok(User.Claims.Select(c => new { c.Type, c.Value }));
         }
 
         // ================================

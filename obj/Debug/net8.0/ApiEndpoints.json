@@ -122,6 +122,26 @@
   },
   {
     "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
+    "Method": "JwtCheck",
+    "RelativePath": "api/Auth/jwt-check",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
+    "Method": "JwtTest",
+    "RelativePath": "api/Auth/jwt-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
     "Method": "Login",
     "RelativePath": "api/Auth/login",
     "HttpMethod": "POST",
@@ -182,6 +202,16 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
+    "Method": "TestClaims",
+    "RelativePath": "api/Auth/test-claims",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

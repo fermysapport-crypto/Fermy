@@ -55,7 +55,7 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Load user & role & permissions & plan features
+                // Load user from cache/db
                 var cacheKey = $"user_permissions_{userId}";
                 var user = _cache.GetOrCreate(cacheKey, entry =>
                 {
@@ -75,16 +75,38 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
+                // 🔥🔥🔥 NEW: Admin bypass
+                if (user.Role?.Name?.ToLower() == "admin")
+                {
+                    await _next(context);
+                    return;
+                }
+
                 if (user.Role == null || user.Role.Permissions == null || !user.Role.Permissions.Any())
                 {
                     await WriteError(context, StatusCodes.Status403Forbidden, "User has no permissions assigned.");
                     return;
                 }
 
-                // Match feature by endpoint & method
+                // --- PLAN CHECKS ---
+                if (user.Plan == null)
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "User has no active plan.");
+                    return;
+                }
+
+                if (user.Plan.PlanFeatures == null || !user.Plan.PlanFeatures.Any())
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "Plan has no features assigned.");
+                    return;
+                }
+
+                // Match feature
                 var feature = user.Plan.PlanFeatures
                     .Select(pf => pf.Feature)
-                    .FirstOrDefault(f => f.Endpoint.ToLower().TrimEnd('/') == path && f.Method.ToUpper() == context.Request.Method.ToUpper());
+                    .FirstOrDefault(f => f != null &&
+                                   f.Endpoint.ToLower().TrimEnd('/') == path &&
+                                   f.Method.ToUpper() == context.Request.Method.ToUpper());
 
                 if (feature == null)
                 {
@@ -92,15 +114,24 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // تحقق من صلاحية الدور
+                // Check role permission
                 if (!user.Role.Permissions.Any(p => p.Id == feature.PermissionId))
                 {
                     await WriteError(context, StatusCodes.Status403Forbidden, "User role lacks permission for this feature.");
                     return;
                 }
 
-                // تحقق Fair Usage
-                var planFeatureUsage = user.Plan.PlanFeatures.First(pf => pf.FeatureId == feature.Id);
+                // Find plan-feature usage
+                var planFeatureUsage = user.Plan.PlanFeatures
+                    .FirstOrDefault(pf => pf.FeatureId == feature.Id);
+
+                if (planFeatureUsage == null)
+                {
+                    await WriteError(context, StatusCodes.Status403Forbidden, "Feature not included in user's plan.");
+                    return;
+                }
+
+                // Fair Usage check
                 var usageCount = await dbContext.UsageLogs
                     .CountAsync(u => u.UserId == userId && u.FeatureId == feature.Id &&
                                      u.Timestamp.Month == DateTime.UtcNow.Month &&
@@ -108,11 +139,12 @@ namespace Fermy_BackEnd.Middleware
 
                 if (usageCount >= planFeatureUsage.MaxUsagePerMonth)
                 {
-                    await WriteError(context, StatusCodes.Status429TooManyRequests, $"Feature usage limit exceeded ({planFeatureUsage.MaxUsagePerMonth}/month).");
+                    await WriteError(context, StatusCodes.Status429TooManyRequests,
+                        $"Feature usage limit exceeded ({planFeatureUsage.MaxUsagePerMonth}/month).");
                     return;
                 }
 
-                // سجل الاستخدام
+                // Log usage
                 dbContext.UsageLogs.Add(new UsageLog
                 {
                     UserId = userId,
@@ -121,7 +153,6 @@ namespace Fermy_BackEnd.Middleware
                 });
                 await dbContext.SaveChangesAsync();
 
-                // Pass to next
                 await _next(context);
             }
             catch (Exception ex)

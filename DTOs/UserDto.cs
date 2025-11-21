@@ -13,7 +13,9 @@ namespace  Fermy_BackEnd.DTOs
         public bool IsEmailConfirmed { get; set; }
         public string? Phone { get; set; }
         public string? Address { get; set; }
+        public string? JobTitle { get; set; }
 
+        public Plan? Plan { get; set; }
         public RoleWithPermissionsDto Role { get; set; }
         public ServiceProviderDto? ServiceProvider { get; set; }
 
@@ -22,10 +24,11 @@ namespace  Fermy_BackEnd.DTOs
 
     public class CreateUserDto
     {
-        public string IdentificationNumber { get; set; }
         [Required(ErrorMessage = "Password is required")]
         [StrongPassword]
         public string PasswordHash { get; set; }
+        public string? JobTitle { get; set; }
+
 
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 3, ErrorMessage = "Name must be between 3 and 50 characters")]

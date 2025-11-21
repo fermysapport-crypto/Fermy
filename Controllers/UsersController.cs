@@ -142,6 +142,7 @@ namespace Fermy_BackEnd.Controllers
                 Id = Guid.NewGuid(),
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.PasswordHash),
                 Name = dto.Name,
+                JobTitle = dto.JobTitle,
                 Email = dto.Email,
                 Phone = dto.Phone,
                 Address = dto.Address,

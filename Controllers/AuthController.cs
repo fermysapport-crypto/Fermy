@@ -81,6 +81,7 @@ namespace Fermy_BackEnd.Controllers
                 Id = Guid.NewGuid(),
                 IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
                 Name = dto.Name,
+                JobTitle = dto.JobTitle,
                 Email = dto.Email,
                 Address = dto.Address,
                 Phone = dto.Phone,

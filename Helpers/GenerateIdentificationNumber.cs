@@ -12,7 +12,7 @@ namespace Fermy_BackEnd.Helpers
         public async Task<string> IdentificationNumber()
         {
             var lastUser = await _context.Users
-                .OrderByDescending(u => u.IdentificationNumber)
+                .OrderByDescending(u => EF.Property<string>(u, "IdentificationNumber"))
                 .FirstOrDefaultAsync();
 
             int next = 1;

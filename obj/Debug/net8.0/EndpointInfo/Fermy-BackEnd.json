@@ -1961,6 +1961,10 @@
             "minLength": 1,
             "type": "string"
           },
+          "jobTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "name": {
             "maxLength": 50,
             "minLength": 3,
@@ -2140,6 +2144,10 @@
             "maxLength": 100,
             "minLength": 3,
             "type": "string"
+          },
+          "jobTitle": {
+            "type": "string",
+            "nullable": true
           },
           "email": {
             "minLength": 1,
@@ -2575,6 +2583,10 @@
             "format": "uuid"
           },
           "identificationNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobTitle": {
             "type": "string",
             "nullable": true
           },

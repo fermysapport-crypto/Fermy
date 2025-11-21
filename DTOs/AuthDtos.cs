@@ -17,6 +17,7 @@ namespace Fermy_BackEnd.DTOs
         [Required]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "Username must be between 3 and 100 characters.")]
         public string Name { get; set; }
+        public string JobTitle { get; set; }
 
         [Required]
         [EmailAddress(ErrorMessage = "Invalid email address.")]

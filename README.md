@@ -105,6 +105,8 @@
     ├── Migrations
     │   ├── 20251120162111_init.Designer.cs
     │   ├── 20251120162111_init.cs
+    │   ├── 20251121083258_edite.Designer.cs
+    │   ├── 20251121083258_edite.cs
     │   └── DbEntityModelSnapshot.cs
     ├── Models
     │   ├── AiApiResponse.cs
@@ -1059,7 +1061,15 @@
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251121083258_edite.cs'>20251121083258_edite.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Migrations/DbEntityModelSnapshot.cs'>DbEntityModelSnapshot.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251121083258_edite.Designer.cs'>20251121083258_edite.Designer.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>

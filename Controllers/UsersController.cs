@@ -25,9 +25,8 @@ namespace Fermy_BackEnd.Controllers
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await _context.Users
-                .Include(u => u.Role).ThenInclude(r => r.Permissions)
+                .Include(u => u.Role)
                 .Include(u => u.ServiceProvider)
-                .Include(u => u.Conversations).ThenInclude(c => c.Messages)
                 .Select(u => new UserDto
                 {
                     Id = u.Id,
@@ -36,18 +35,22 @@ namespace Fermy_BackEnd.Controllers
                     Email = u.Email,
                     Phone = u.Phone,
                     Address = u.Address,
-                    Role = u.Role != null ? new RoleWithPermissionsDto
+
+                    Role = u.Role == null ? null : new RoleWithPermissionsDto
                     {
                         Id = u.Role.Id,
                         Name = u.Role.Name,
-                        Permissions = u.Role.Permissions.Select(p => new PermissionDto
-                        {
-                            Id = p.Id,
-                            Name = p.Name,   
-                            Description = p.Description
-                        }).ToList()
-                    } : null,
-                    ServiceProvider = u.ServiceProvider != null ? new ServiceProviderDto
+                        Permissions = u.Role.Permissions == null
+                            ? new List<PermissionDto>()
+                            : u.Role.Permissions.Select(p => new PermissionDto
+                            {
+                                Id = p.Id,
+                                Name = p.Name,
+                                Description = p.Description
+                            }).ToList()
+                    },
+
+                    ServiceProvider = u.ServiceProvider == null ? null : new ServiceProviderDto
                     {
                         Id = u.ServiceProvider.Id,
                         BarNumber = u.ServiceProvider.BarNumber,
@@ -56,11 +59,19 @@ namespace Fermy_BackEnd.Controllers
                         Services = u.ServiceProvider.Services,
                         Specializations = u.ServiceProvider.Specializations,
                         IsActivated = u.ServiceProvider.IsActivated
-                    } : null
-                }).ToListAsync();
+                    }
+                })
+                .ToListAsync();
 
-            return Ok(new { Signal = true, Message = "Users fetched successfully", Data = users });
+            return Ok(new
+            {
+                Signal = true,
+                Message = "Users fetched successfully",
+                Data = users
+            });
         }
+
+
 
         [HttpGet("get-user-by-id/{id:guid}")]
         public async Task<IActionResult> GetUserById(Guid id)

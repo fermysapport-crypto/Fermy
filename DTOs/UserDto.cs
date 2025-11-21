@@ -6,6 +6,7 @@ namespace  Fermy_BackEnd.DTOs
     public class UserDto
     {
         public Guid Id { get; set; }
+        public string IdentificationNumber { get; set; }
         public string Name { get; set; }
         public string? Image { get; set; }
         public string Email { get; set; }
@@ -21,7 +22,7 @@ namespace  Fermy_BackEnd.DTOs
 
     public class CreateUserDto
     {
-
+        public string IdentificationNumber { get; set; }
         [Required(ErrorMessage = "Password is required")]
         [StrongPassword]
         public string PasswordHash { get; set; }

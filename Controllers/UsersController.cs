@@ -31,12 +31,11 @@ namespace Fermy_BackEnd.Controllers
                 .Select(u => new UserDto
                 {
                     Id = u.Id,
+                    IdentificationNumber = u.IdentificationNumber,
                     Name = u.Name,
-                    Image = u.Image,
                     Email = u.Email,
                     Phone = u.Phone,
                     Address = u.Address,
-                    IsEmailConfirmed = u.IsEmailConfirmed,
                     Role = u.Role != null ? new RoleWithPermissionsDto
                     {
                         Id = u.Role.Id,
@@ -44,7 +43,7 @@ namespace Fermy_BackEnd.Controllers
                         Permissions = u.Role.Permissions.Select(p => new PermissionDto
                         {
                             Id = p.Id,
-                            Name = p.Name,
+                            Name = p.Name,   
                             Description = p.Description
                         }).ToList()
                     } : null,
@@ -78,6 +77,7 @@ namespace Fermy_BackEnd.Controllers
             var dto = new UserDto
             {
                 Id =user.Id,
+                IdentificationNumber = user.IdentificationNumber,
                 Name = user.Name,
                 Image = user.Image,
                 Email = user.Email,

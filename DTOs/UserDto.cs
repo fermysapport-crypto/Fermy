@@ -44,7 +44,7 @@ namespace  Fermy_BackEnd.DTOs
 
         public string? Address { get; set; }
 
-        public Role Role { get; set; }
+        public Guid RoleId { get; set; }
 
 
         public ServiceProviderDto? ServiceProvider { get; set; }

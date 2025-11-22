@@ -122,26 +122,6 @@
   },
   {
     "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
-    "Method": "JwtCheck",
-    "RelativePath": "api/Auth/jwt-check",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
-    "Method": "JwtTest",
-    "RelativePath": "api/Auth/jwt-test",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
     "Method": "Login",
     "RelativePath": "api/Auth/login",
     "HttpMethod": "POST",
@@ -202,16 +182,6 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Fermy_BackEnd.Controllers.AuthController",
-    "Method": "TestClaims",
-    "RelativePath": "api/Auth/test-claims",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
     "ReturnTypes": []
   },
   {
@@ -402,17 +372,7 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[Feature, Fermy-BackEnd, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "FeaturesController",
@@ -428,17 +388,7 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "Feature",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "FeaturesController",
@@ -454,17 +404,7 @@
         "IsRequired": true
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "Feature",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "FeaturesController",
@@ -480,7 +420,7 @@
         "IsRequired": true
       },
       {
-        "Name": "updated",
+        "Name": "dto",
         "Type": "Feature",
         "IsRequired": true
       }
@@ -795,7 +735,7 @@
         "IsRequired": true
       },
       {
-        "Name": "updatedPlan",
+        "Name": "dto",
         "Type": "Fermy_BackEnd.Models.Data.Plan",
         "IsRequired": true
       }

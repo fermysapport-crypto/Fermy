@@ -158,33 +158,26 @@ namespace Fermy_BackEnd.Controllers
                 IsEmailConfirmed = false
             };
 
-            // Role assignment
-            if (dto.Role != null)
+            if (dto.RoleId != null)
             {
                 Role role = null;
-                if (dto.Role.Id != null)
+                if (dto.RoleId != null)
                 {
-                    role = await _context.Roles.Include(r => r.Permissions)
-                        .FirstOrDefaultAsync(r => r.Id == dto.Role.Id);
-                    if (role == null)
-                        return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+                    role = await _context.Roles
+                        .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
+                    
                 }
                 else
                 {
-                    role = new Role
-                    {
-                        Id = Guid.NewGuid(),
-                        Name = dto.Role.Name,
-                        Description = dto.Role.Description,
-                        CreatedAt = DateTime.UtcNow
-                    };
-                    _context.Roles.Add(role);
+                    role = await _context.Roles
+                        .FirstOrDefaultAsync(r => r.Name == "User");
                 }
+                if (role == null)
+                    return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
 
                 user.Role = role;
             }
 
-            // ServiceProvider assignment
             if (dto.ServiceProvider != null)
             {
                 user.ServiceProvider = new ServiceProvider
@@ -237,38 +230,25 @@ namespace Fermy_BackEnd.Controllers
             if (dto.JobTitle != null)
                 user.JobTitle = dto.JobTitle;
 
-            if (dto.Role != null)
+            if (dto.RoleId != null)
             {
                 Role role = null;
 
-                if (dto.Role.Id != null)
+                if (dto.RoleId != null)
                 {
                     role = await _context.Roles
                         .Include(r => r.Permissions)
-                        .FirstOrDefaultAsync(r => r.Id == dto.Role.Id);
+                        .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
 
-                    if (role == null)
-                        return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
-
-                    if (dto.Role.Name != null)
-                        role.Name = dto.Role.Name;
-
-                    if (dto.Role.Description != null)
-                        role.Description = dto.Role.Description;
                 }
                 else
                 {
-                    role = new Role
-                    {
-                        Id = Guid.NewGuid(),
-                        Name = dto.Role.Name ?? "New Role",
-                        Description = dto.Role.Description,
-                        CreatedAt = DateTime.UtcNow,
-                        Permissions = new List<Permission>()
-                    };
-
-                    _context.Roles.Add(role);
+                    role = await _context.Roles
+                       .FirstOrDefaultAsync(r => r.Name == "User");
                 }
+                if (role == null)
+                    return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+                
 
                 user.Role = role;
 

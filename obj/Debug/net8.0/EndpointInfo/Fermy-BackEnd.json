@@ -222,42 +222,6 @@
         }
       }
     },
-    "/api/Auth/test-claims": {
-      "get": {
-        "tags": [
-          "Auth"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Auth/jwt-check": {
-      "get": {
-        "tags": [
-          "Auth"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Auth/jwt-test": {
-      "get": {
-        "tags": [
-          "Auth"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/Auth/logout": {
       "post": {
         "tags": [
@@ -649,33 +613,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Feature"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Feature"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Feature"
-                  }
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
@@ -704,24 +642,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -744,24 +665,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Feature"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
@@ -1834,14 +1738,6 @@
             "type": "string",
             "nullable": true
           },
-          "endpoint": {
-            "type": "string",
-            "nullable": true
-          },
-          "method": {
-            "type": "string",
-            "nullable": true
-          },
           "description": {
             "type": "string",
             "nullable": true
@@ -1851,7 +1747,7 @@
             "format": "uuid"
           },
           "permission": {
-            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Permission"
+            "$ref": "#/components/schemas/Permission"
           },
           "planFeatures": {
             "type": "array",
@@ -2023,16 +1919,9 @@
             "type": "string",
             "nullable": true
           },
-          "role": {
-            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Role"
-          },
-          "permissionIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "nullable": true
+          "roleId": {
+            "type": "string",
+            "format": "uuid"
           },
           "serviceProvider": {
             "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.ServiceProviderDto"
@@ -2389,54 +2278,6 @@
         },
         "additionalProperties": false
       },
-      "Fermy_BackEnd.Models.Data.Permission": {
-        "required": [
-          "endpoint",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "endpoint": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "method": {
-            "type": "string",
-            "nullable": true
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "roles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Role"
-            },
-            "nullable": true
-          },
-          "features": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Feature"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "Fermy_BackEnd.Models.Data.Plan": {
         "required": [
           "name"
@@ -2551,7 +2392,7 @@
           "permissions": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Permission"
+              "$ref": "#/components/schemas/Permission"
             },
             "nullable": true
           }
@@ -2688,6 +2529,55 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Conversation"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Permission": {
+        "required": [
+          "endpoint",
+          "method",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "endpoint": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "method": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "featureId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "feature": {
+            "$ref": "#/components/schemas/Feature"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Role"
             },
             "nullable": true
           }

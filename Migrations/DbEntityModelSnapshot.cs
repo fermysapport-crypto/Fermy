@@ -33,14 +33,6 @@ namespace Fermy_BackEnd.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<string>("Endpoint")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Method")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -50,7 +42,8 @@ namespace Fermy_BackEnd.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PermissionId");
+                    b.HasIndex("PermissionId")
+                        .IsUnique();
 
                     b.ToTable("Features");
                 });
@@ -195,35 +188,6 @@ namespace Fermy_BackEnd.Migrations
                     b.HasIndex("ConversationId");
 
                     b.ToTable("Messages");
-                });
-
-            modelBuilder.Entity("Fermy_BackEnd.Models.Data.Permission", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Endpoint")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Method")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Permissions");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Plan", b =>
@@ -387,6 +351,10 @@ namespace Fermy_BackEnd.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FeatureId");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("UsageLogs");
                 });
 
@@ -451,6 +419,38 @@ namespace Fermy_BackEnd.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Permission", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Endpoint")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("FeatureId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Permissions");
+                });
+
             modelBuilder.Entity("PermissionRole", b =>
                 {
                     b.Property<Guid>("PermissionsId")
@@ -468,9 +468,9 @@ namespace Fermy_BackEnd.Migrations
 
             modelBuilder.Entity("Feature", b =>
                 {
-                    b.HasOne("Fermy_BackEnd.Models.Data.Permission", "Permission")
-                        .WithMany("Features")
-                        .HasForeignKey("PermissionId")
+                    b.HasOne("Permission", "Permission")
+                        .WithOne("Feature")
+                        .HasForeignKey("Feature", "PermissionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -562,6 +562,25 @@ namespace Fermy_BackEnd.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.UsageLog", b =>
+                {
+                    b.HasOne("Feature", "feature")
+                        .WithMany()
+                        .HasForeignKey("FeatureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fermy_BackEnd.Models.Data.User", "user")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("feature");
+
+                    b.Navigation("user");
+                });
+
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.User", b =>
                 {
                     b.HasOne("Fermy_BackEnd.Models.Data.Company", "Company")
@@ -588,7 +607,7 @@ namespace Fermy_BackEnd.Migrations
 
             modelBuilder.Entity("PermissionRole", b =>
                 {
-                    b.HasOne("Fermy_BackEnd.Models.Data.Permission", null)
+                    b.HasOne("Permission", null)
                         .WithMany()
                         .HasForeignKey("PermissionsId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -621,11 +640,6 @@ namespace Fermy_BackEnd.Migrations
                     b.Navigation("Articles");
                 });
 
-            modelBuilder.Entity("Fermy_BackEnd.Models.Data.Permission", b =>
-                {
-                    b.Navigation("Features");
-                });
-
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Plan", b =>
                 {
                     b.Navigation("Companies");
@@ -645,6 +659,12 @@ namespace Fermy_BackEnd.Migrations
                     b.Navigation("Conversations");
 
                     b.Navigation("ServiceProvider");
+                });
+
+            modelBuilder.Entity("Permission", b =>
+                {
+                    b.Navigation("Feature")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

@@ -76,10 +76,11 @@ namespace Fermy_BackEnd.Models.Data
                .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Permission>()
-                .HasMany(p => p.Features)
-                .WithOne(f => f.Permission)
-                .HasForeignKey(f => f.PermissionId)
+                .HasOne(p => p.Feature)            
+                .WithOne(f => f.Permission)       
+                .HasForeignKey<Feature>(f => f.PermissionId) 
                 .OnDelete(DeleteBehavior.Restrict);
+
 
             modelBuilder.Entity<PlanFeature>()
                 .HasKey(pf => new { pf.PlanId, pf.FeatureId });

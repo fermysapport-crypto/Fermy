@@ -136,10 +136,18 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["Article not found."]
                 });
 
-            article.ArticleNumber = dto.ArticleNumber;
-            article.Title = dto.Title;
-            article.FullText = dto.FullText;
-            article.LawId = dto.LawId;
+            if (dto.ArticleNumber != null)
+                article.ArticleNumber = dto.ArticleNumber;
+
+            if (dto.Title != null)
+                article.Title = dto.Title;
+
+            if (dto.FullText != null)
+                article.FullText = dto.FullText;
+
+            if (dto.LawId != null)
+                article.LawId = dto.LawId;
+
             await _context.SaveChangesAsync();
 
             return Ok(new

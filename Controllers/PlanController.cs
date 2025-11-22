@@ -43,38 +43,51 @@ public class PlansController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdatePlan(Guid id, [FromBody] Plan updatedPlan)
+    public async Task<IActionResult> UpdatePlan(Guid id, [FromBody] Plan dto)
     {
-        if (!ModelState.IsValid) return BadRequest(ModelState);
-
-        var plan = await _context.Plans.Include(p => p.PlanFeatures).FirstOrDefaultAsync(p => p.Id == id);
-        if (plan == null) return NotFound();
-
-        plan.Name = updatedPlan.Name;
-        plan.Description = updatedPlan.Description;
-        plan.Price = updatedPlan.Price;
-        plan.DurationInDays = updatedPlan.DurationInDays;
-        plan.IsDefault = updatedPlan.IsDefault;
-
-        // Update PlanFeatures
-        plan.PlanFeatures.Clear();
-        if (updatedPlan.PlanFeatures != null)
-        {
-            foreach (var pf in updatedPlan.PlanFeatures)
+        if (!ModelState.IsValid)
+            return BadRequest(new
             {
-                if (pf.MaxUsagePerMonth < 1)
-                    return BadRequest("MaxUsagePerMonth must be >= 1");
+                Signal = false,
+                Message = "Invalid data",
+                Data = ModelState
+            });
 
-                plan.PlanFeatures.Add(new PlanFeature
-                {
-                    FeatureId = pf.FeatureId,
-                    MaxUsagePerMonth = pf.MaxUsagePerMonth
-                });
-            }
-        }
+        var plan = await _context.Plans
+            .Include(p => p.PlanFeatures)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (plan == null)
+            return NotFound(new
+            {
+                Signal = false,
+                Message = "Plan not found",
+                Data = (object)null
+            });
+
+        if (dto.Name != null)
+            plan.Name = dto.Name;
+
+        if (dto.Description != null)
+            plan.Description = dto.Description;
+
+        if (dto.Price != null)
+            plan.Price = dto.Price;
+
+        if (dto.DurationInDays != null)
+            plan.DurationInDays = dto.DurationInDays;
+
+        if (dto.IsDefault != null)
+            plan.IsDefault = dto.IsDefault;
 
         await _context.SaveChangesAsync();
-        return Ok(plan);
+
+        return Ok(new
+        {
+            Signal = true,
+            Message = "Plan updated successfully",
+            Data = plan
+        });
     }
 
     [HttpDelete("{id}")]

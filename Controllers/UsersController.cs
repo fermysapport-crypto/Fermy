@@ -5,6 +5,7 @@ using Fermy_BackEnd.DTOs;
 using Fermy_BackEnd.Models.Data;
 using System.Security.Claims;
 using ServiceProvider = Fermy_BackEnd.Models.Data.ServiceProvider;
+using Fermy_BackEnd.Helpers;
 
 namespace Fermy_BackEnd.Controllers
 {
@@ -14,9 +15,12 @@ namespace Fermy_BackEnd.Controllers
     public class UsersController : ControllerBase
     {
         private readonly DbEntity _context;
-        public UsersController(DbEntity context)
+        private readonly GenerateIdentificationNumber _GenerateIdentificationNumber;
+
+        public UsersController(DbEntity context , GenerateIdentificationNumber generateIdentificationNumber)
         {
             _context = context;
+            _GenerateIdentificationNumber = generateIdentificationNumber;
         }
 
         #region GET USERS
@@ -144,6 +148,7 @@ namespace Fermy_BackEnd.Controllers
             {
                 Id = Guid.NewGuid(),
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.PasswordHash),
+                IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
                 Name = dto.Name,
                 JobTitle = dto.JobTitle,
                 Email = dto.Email,
@@ -177,15 +182,6 @@ namespace Fermy_BackEnd.Controllers
                 }
 
                 user.Role = role;
-
-                if (dto.PermissionIds != null && dto.PermissionIds.Any())
-                {
-                    var permissions = await _context.Permissions
-                        .Where(p => dto.PermissionIds.Contains(p.Id))
-                        .ToListAsync();
-
-                    role.Permissions = permissions;
-                }
             }
 
             // ServiceProvider assignment
@@ -223,55 +219,61 @@ namespace Fermy_BackEnd.Controllers
             if (user == null)
                 return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
 
-            user.Name = dto.Name;
-            user.Email = dto.Email;
-            user.Phone = dto.Phone;
-            user.Address = dto.Address;
-            user.Image = dto.Image;
+            if (dto.Name != null)
+                user.Name = dto.Name;
 
-            // Update Role
+            if (dto.Email != null)
+                user.Email = dto.Email;
+
+            if (dto.Phone != null)
+                user.Phone = dto.Phone;
+
+            if (dto.Address != null)
+                user.Address = dto.Address;
+
+            if (dto.Image != null)
+                user.Image = dto.Image;
+
+            if (dto.JobTitle != null)
+                user.JobTitle = dto.JobTitle;
+
             if (dto.Role != null)
             {
                 Role role = null;
+
                 if (dto.Role.Id != null)
                 {
-                    role = await _context.Roles.Include(r => r.Permissions)
+                    role = await _context.Roles
+                        .Include(r => r.Permissions)
                         .FirstOrDefaultAsync(r => r.Id == dto.Role.Id);
+
                     if (role == null)
                         return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
 
-                    role.Name = dto.Role.Name;
-                    role.Description = dto.Role.Description;
+                    if (dto.Role.Name != null)
+                        role.Name = dto.Role.Name;
+
+                    if (dto.Role.Description != null)
+                        role.Description = dto.Role.Description;
                 }
                 else
                 {
                     role = new Role
                     {
                         Id = Guid.NewGuid(),
-                        Name = dto.Role.Name,
+                        Name = dto.Role.Name ?? "New Role",
                         Description = dto.Role.Description,
-                        CreatedAt = DateTime.UtcNow
+                        CreatedAt = DateTime.UtcNow,
+                        Permissions = new List<Permission>()
                     };
+
                     _context.Roles.Add(role);
                 }
 
                 user.Role = role;
 
-                if (dto.PermissionIds != null && dto.PermissionIds.Any())
-                {
-                    var permissions = await _context.Permissions
-                        .Where(p => dto.PermissionIds.Contains(p.Id))
-                        .ToListAsync();
-
-                    var existingPermissionIds = user.Role.Permissions.Select(p => p.Id).ToList();
-                    var newPermissions = permissions.Where(p => !existingPermissionIds.Contains(p.Id)).ToList();
-
-                    foreach (var perm in newPermissions)
-                        user.Role.Permissions.Add(perm);
-                }
+       
             }
-
-            // Update ServiceProvider
             if (dto.ServiceProvider != null)
             {
                 if (user.ServiceProvider == null)
@@ -289,18 +291,34 @@ namespace Fermy_BackEnd.Controllers
                 }
                 else
                 {
-                    user.ServiceProvider.BarNumber = dto.ServiceProvider.BarNumber;
-                    user.ServiceProvider.License = dto.ServiceProvider.License;
-                    user.ServiceProvider.ExperienceYears = dto.ServiceProvider.ExperienceYears;
-                    user.ServiceProvider.Services = dto.ServiceProvider.Services;
-                    user.ServiceProvider.Specializations = dto.ServiceProvider.Specializations;
-                    user.ServiceProvider.IsActivated = dto.ServiceProvider.IsActivated;
+                    if (dto.ServiceProvider.BarNumber != null)
+                        user.ServiceProvider.BarNumber = dto.ServiceProvider.BarNumber;
+
+                    if (dto.ServiceProvider.License != null)
+                        user.ServiceProvider.License = dto.ServiceProvider.License;
+
+                    if (dto.ServiceProvider.ExperienceYears != null)
+                        user.ServiceProvider.ExperienceYears = dto.ServiceProvider.ExperienceYears;
+
+                    if (dto.ServiceProvider.Services != null)
+                        user.ServiceProvider.Services = dto.ServiceProvider.Services;
+
+                    if (dto.ServiceProvider.Specializations != null)
+                        user.ServiceProvider.Specializations = dto.ServiceProvider.Specializations;
+
+                    if (dto.ServiceProvider.IsActivated != null)
+                        user.ServiceProvider.IsActivated = dto.ServiceProvider.IsActivated;
                 }
             }
 
             await _context.SaveChangesAsync();
 
-            return Ok(new { Signal = true, Message = "User updated successfully", Data = new { user.Id, user.Name } });
+            return Ok(new
+            {
+                Signal = true,
+                Message = "User updated successfully",
+                Data = new { user.Id, user.Name }
+            });
         }
 
         #endregion

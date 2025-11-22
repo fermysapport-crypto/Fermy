@@ -8,10 +8,11 @@ namespace Fermy_BackEnd.Models.Data
 
         [Required]
         public Guid UserId { get; set; }
+        public virtual User user { get; set; }
 
         [Required]
         public int FeatureId { get; set; }
-
+        public virtual Feature feature { get; set; }
         public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     }
 }

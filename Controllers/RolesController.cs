@@ -100,19 +100,40 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Update Role
-        [HttpPut("update-roles/{id}")]
-        public async Task<IActionResult> UpdateRole(Guid id, RoleInputDto dto)
+        [HttpPut("update-roles/{id:guid}")]
+        public async Task<IActionResult> UpdateRole(Guid id, [FromBody] RoleInputDto dto)
         {
             var role = await _context.Roles.FindAsync(id);
-            if (role == null)
-                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
 
-            role.Name = dto.Name;
-            role.Description = dto.Description;
+            if (role == null)
+                return NotFound(new
+                {
+                    Signal = false,
+                    Message = "Role not found",
+                    Data = (object)null
+                });
+
+            if (dto.Name != null)
+                role.Name = dto.Name;
+
+            if (dto.Description != null)
+                role.Description = dto.Description;
+
             await _context.SaveChangesAsync();
 
-            return Ok(new { Signal = true, Message = "Role updated successfully", Data = role });
+            return Ok(new
+            {
+                Signal = true,
+                Message = "Role updated successfully",
+                Data = new
+                {
+                    role.Id,
+                    role.Name,
+                    role.Description
+                }
+            });
         }
+
 
         // Delete Role
         [HttpDelete("delete-role/{id}")]

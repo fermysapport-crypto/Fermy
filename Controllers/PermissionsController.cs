@@ -67,18 +67,76 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        // Update Permission
         [HttpPut("update-permission/{id:guid}")]
         public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] PermissionDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(new
+                {
+                    Signal = false,
+                    Message = _localizer["InvalidData"],
+                    Data = ModelState
+                });
+            }
+
             var permission = await _context.Permissions.FindAsync(id);
             if (permission == null)
-                return NotFound(new { Signal = false, Message = _localizer["PermissionNotFound"], Data = (object)null });
+            {
+                return NotFound(new
+                {
+                    Signal = false,
+                    Message = _localizer["PermissionNotFound"],
+                    Data = (object)null
+                });
+            }
 
-            permission.Name = dto.Name.Trim();
-            permission.Endpoint = dto.Endpoint.ToLower();
-            permission.Method = dto.Method.ToUpper();
-            permission.Description = dto.Description?.Trim();
+            var name = dto.Name?.Trim();
+            var endpoint = dto.Endpoint?.Trim().ToLower();
+            var method = dto.Method?.Trim().ToUpper();
+            var description = dto.Description?.Trim();
+
+            var validMethods = new[] { "GET", "POST", "PUT", "PATCH", "DELETE" };
+            if (!validMethods.Contains(method))
+            {
+                return BadRequest(new
+                {
+                    Signal = false,
+                    Message = _localizer["InvalidHttpMethod"],
+                    Data = method
+                });
+            }
+            var existing = await _context.Permissions
+                .Where(p => p.Id != id &&
+                            p.Endpoint.ToLower() == endpoint &&
+                            p.Method.ToUpper() == method)
+                .FirstOrDefaultAsync();
+
+            if (existing != null)
+            {
+                return Conflict(new
+                {
+                    Signal = false,
+                    Message = _localizer["PermissionAlreadyExists"],
+                    Data = new
+                    {
+                        endpoint,
+                        method
+                    }
+                });
+            }
+
+            if (dto.Name != null)
+                permission.Name = name;
+
+            if (dto.Endpoint != null)
+                permission.Endpoint = endpoint;
+
+            if (dto.Method != null)
+                permission.Method = method;
+
+            if (dto.Description != null)
+                permission.Description = description;
 
             await _context.SaveChangesAsync();
 
@@ -89,6 +147,7 @@ namespace Fermy_BackEnd.Controllers
                 Data = permission
             });
         }
+
 
         // Delete Permission
         [HttpDelete("delete-permission/{id:guid}")]

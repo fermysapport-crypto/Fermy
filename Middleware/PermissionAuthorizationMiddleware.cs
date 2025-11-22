@@ -13,7 +13,10 @@ namespace Fermy_BackEnd.Middleware
         private readonly IMemoryCache _cache;
         private readonly ILogger<PermissionAuthorizationMiddleware> _logger;
 
-        public PermissionAuthorizationMiddleware(RequestDelegate next, IMemoryCache cache, ILogger<PermissionAuthorizationMiddleware> logger)
+        public PermissionAuthorizationMiddleware(
+            RequestDelegate next,
+            IMemoryCache cache,
+            ILogger<PermissionAuthorizationMiddleware> logger)
         {
             _next = next;
             _cache = cache;
@@ -25,12 +28,20 @@ namespace Fermy_BackEnd.Middleware
             try
             {
                 var path = context.Request.Path.Value?.ToLower();
-                if (string.IsNullOrEmpty(path) || path.Contains("/api/auth") || path.Contains("/swagger") || path.Contains("/health"))
+                var method = context.Request.Method.ToUpper();
+
+                // Public endpoints
+                if (string.IsNullOrEmpty(path) ||
+                    path.Contains("/api/auth") ||
+                    path.Contains("/swagger") ||
+                    path.Contains("/health") ||
+                    path.Contains("/api/home"))
                 {
                     await _next(context);
                     return;
                 }
 
+                // Anonymous allowed
                 var endpointMetadata = context.GetEndpoint()?.Metadata;
                 if (endpointMetadata?.GetMetadata<IAllowAnonymous>() != null)
                 {
@@ -40,10 +51,12 @@ namespace Fermy_BackEnd.Middleware
 
                 // Extract userId
                 Guid userId = Guid.Empty;
+
                 if (context.User.Identity?.IsAuthenticated == true)
                 {
                     var claim = context.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
-                    if (claim != null) Guid.TryParse(claim.Value, out userId);
+                    if (claim != null)
+                        Guid.TryParse(claim.Value, out userId);
                 }
 
                 if (userId == Guid.Empty && context.Request.Headers.ContainsKey("X-UserId"))
@@ -55,17 +68,19 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Load user from cache/db
+                // Load user with cache
                 var cacheKey = $"user_permissions_{userId}";
                 var user = _cache.GetOrCreate(cacheKey, entry =>
                 {
                     entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
+
                     return dbContext.Users
                         .Include(u => u.Role)
                             .ThenInclude(r => r.Permissions)
                         .Include(u => u.Plan)
                             .ThenInclude(p => p.PlanFeatures)
                                 .ThenInclude(pf => pf.Feature)
+                                    .ThenInclude(f => f.Permission)
                         .FirstOrDefault(u => u.Id == userId);
                 });
 
@@ -75,20 +90,20 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // 🔥🔥🔥 NEW: Admin bypass
+                // Admin bypass
                 if (user.Role?.Name?.ToLower() == "admin")
                 {
                     await _next(context);
                     return;
                 }
 
-                if (user.Role == null || user.Role.Permissions == null || !user.Role.Permissions.Any())
+                if (user.Role?.Permissions == null || !user.Role.Permissions.Any())
                 {
                     await WriteError(context, StatusCodes.Status403Forbidden, "User has no permissions assigned.");
                     return;
                 }
 
-                // --- PLAN CHECKS ---
+                // Check plan
                 if (user.Plan == null)
                 {
                     await WriteError(context, StatusCodes.Status403Forbidden, "User has no active plan.");
@@ -101,46 +116,51 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Match feature
+                // Match feature by Permission.Endpoint / Permission.Method
                 var feature = user.Plan.PlanFeatures
                     .Select(pf => pf.Feature)
-                    .FirstOrDefault(f => f != null &&
-                                   f.Endpoint.ToLower().TrimEnd('/') == path &&
-                                   f.Method.ToUpper() == context.Request.Method.ToUpper());
+                    .FirstOrDefault(f => f.Permission.Endpoint.ToLower() == path &&
+                                         f.Permission.Method.ToUpper() == method);
 
                 if (feature == null)
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "Feature not found or not allowed for this endpoint.");
+                    await WriteError(context, StatusCodes.Status403Forbidden,
+                        "Feature not found or not allowed for this endpoint.");
                     return;
                 }
 
-                // Check role permission
+                // Check if Role has matching Permission
                 if (!user.Role.Permissions.Any(p => p.Id == feature.PermissionId))
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "User role lacks permission for this feature.");
+                    await WriteError(context, StatusCodes.Status403Forbidden,
+                        "User role lacks permission for this feature.");
                     return;
                 }
 
-                // Find plan-feature usage
-                var planFeatureUsage = user.Plan.PlanFeatures
+                // PlanFeature usage
+                var planFeature = user.Plan.PlanFeatures
                     .FirstOrDefault(pf => pf.FeatureId == feature.Id);
 
-                if (planFeatureUsage == null)
+                if (planFeature == null)
                 {
                     await WriteError(context, StatusCodes.Status403Forbidden, "Feature not included in user's plan.");
                     return;
                 }
 
-                // Fair Usage check
-                var usageCount = await dbContext.UsageLogs
-                    .CountAsync(u => u.UserId == userId && u.FeatureId == feature.Id &&
-                                     u.Timestamp.Month == DateTime.UtcNow.Month &&
-                                     u.Timestamp.Year == DateTime.UtcNow.Year);
+                // Fair usage
+                var currentMonth = DateTime.UtcNow.Month;
+                var currentYear = DateTime.UtcNow.Year;
 
-                if (usageCount >= planFeatureUsage.MaxUsagePerMonth)
+                var usageCount = await dbContext.UsageLogs.CountAsync(u =>
+                    u.UserId == userId &&
+                    u.FeatureId == feature.Id &&
+                    u.Timestamp.Month == currentMonth &&
+                    u.Timestamp.Year == currentYear);
+
+                if (usageCount >= planFeature.MaxUsagePerMonth)
                 {
                     await WriteError(context, StatusCodes.Status429TooManyRequests,
-                        $"Feature usage limit exceeded ({planFeatureUsage.MaxUsagePerMonth}/month).");
+                        $"Feature usage limit exceeded ({planFeature.MaxUsagePerMonth}/month).");
                     return;
                 }
 
@@ -151,14 +171,16 @@ namespace Fermy_BackEnd.Middleware
                     FeatureId = feature.Id,
                     Timestamp = DateTime.UtcNow
                 });
+
                 await dbContext.SaveChangesAsync();
 
                 await _next(context);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error in PermissionAuthorizationMiddleware: {Message}", ex.Message);
-                await WriteError(context, StatusCodes.Status500InternalServerError, $"Internal server error: {ex.Message}");
+                _logger.LogError(ex, "Error in PermissionAuthorizationMiddleware");
+                await WriteError(context, StatusCodes.Status500InternalServerError,
+                    $"Internal server error: {ex.Message}");
             }
         }
 
@@ -168,8 +190,12 @@ namespace Fermy_BackEnd.Middleware
             {
                 context.Response.StatusCode = status;
                 context.Response.ContentType = "application/json";
-                var errorResponse = new { success = false, status, message };
-                await context.Response.WriteAsync(JsonSerializer.Serialize(errorResponse));
+                await context.Response.WriteAsync(JsonSerializer.Serialize(new
+                {
+                    success = false,
+                    status,
+                    message
+                }));
             }
         }
     }

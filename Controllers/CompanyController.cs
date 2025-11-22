@@ -89,10 +89,17 @@ namespace Fermy_BackEnd.Controllers
                 });
             }
 
-            company.Name = dto.Name;
-            company.Logo = dto.Logo;
-            company.Address = dto.Address;
-            company.PlanId = dto.PlanId;
+            if (dto.Name != null)
+                company.Name = dto.Name;
+
+            if (dto.Logo != null)
+                company.Logo = dto.Logo;
+
+            if (dto.Address != null)
+                company.Address = dto.Address;
+
+            if (dto.PlanId != null)
+                company.PlanId = dto.PlanId;
 
             await _context.SaveChangesAsync();
 

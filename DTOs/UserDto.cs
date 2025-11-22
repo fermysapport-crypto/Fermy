@@ -46,7 +46,6 @@ namespace  Fermy_BackEnd.DTOs
 
         public Role Role { get; set; }
 
-        public List<Guid>? PermissionIds { get; set; }
 
         public ServiceProviderDto? ServiceProvider { get; set; }
     }

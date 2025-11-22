@@ -4,8 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using Fermy_BackEnd.DTOs;
 using Fermy_BackEnd.Models.Data;
 using Microsoft.Extensions.Localization;
-using System;
-using System.Threading.Tasks;
 
 namespace Fermy_BackEnd.Controllers
 {
@@ -106,10 +104,17 @@ namespace Fermy_BackEnd.Controllers
                     Data = (object)null
                 });
 
-            law.Title = dto.Title;
-            law.Version = dto.Version;
-            law.IsActive = dto.IsActive;
-            law.PublishedDate = dto.PublishedDate;
+            if (dto.Title != null)
+                law.Title = dto.Title;
+
+            if (dto.Version != null)
+                law.Version = dto.Version;
+
+            if (dto.IsActive != null)
+                law.IsActive = dto.IsActive;
+
+            if (dto.PublishedDate != null)
+                law.PublishedDate = dto.PublishedDate;
 
             await _context.SaveChangesAsync();
 
@@ -117,7 +122,7 @@ namespace Fermy_BackEnd.Controllers
             {
                 Signal = true,
                 Message = _localizer["LawUpdated"],
-                Data = (object)null
+                Data = law
             });
         }
 

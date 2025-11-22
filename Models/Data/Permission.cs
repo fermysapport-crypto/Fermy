@@ -1,22 +1,24 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Fermy_BackEnd.Models.Data;
+using System.ComponentModel.DataAnnotations;
 
-namespace Fermy_BackEnd.Models.Data
+public class Permission
 {
-    public class Permission
-    {
-        public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
 
-        [Required(ErrorMessage = "Display name is required")]
-        public string Name { get; set; }
+    [Required]
+    public string Name { get; set; }
 
-        [Required(ErrorMessage = "Permission key is required")]
-        public string Endpoint { get; set; }
-        public string Method { get; set; }
+    [Required]
+    public string Endpoint { get; set; }
 
-        public string? Description { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+    [Required]
+    public string Method { get; set; }
 
-        public virtual List<Role>? Roles { get; set; }
-        public virtual List<Feature>? Features { get; set; }
-    }
+    public string? Description { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public int FeatureId { get; set; }
+    public Feature Feature { get; set; }
+    public virtual List<Role> Roles { get; set; }
 }

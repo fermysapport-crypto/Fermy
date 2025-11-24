@@ -44,7 +44,7 @@
               "RelativeDocumentMoniker": "Models\\Data\\DbEntity.cs",
               "ToolTip": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
               "RelativeToolTip": "Models\\Data\\DbEntity.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGYAAAAAmZmZmdklwIgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-24T16:00:49.745Z",
               "EditorCaption": ""
@@ -59,8 +59,7 @@
               "RelativeToolTip": "Models\\PermissionSeeder.cs",
               "ViewState": "AgIAACsAAAAAAAAAAAAAwDoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-24T15:56:05.181Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-24T15:56:05.181Z"
             },
             {
               "$type": "Document",
@@ -72,8 +71,7 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAAJwAAAAAAAAAAAAAwKsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-24T15:55:57.03Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-24T15:55:57.03Z"
             },
             {
               "$type": "Document",
@@ -97,8 +95,7 @@
               "RelativeToolTip": "appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-11-24T15:49:28.343Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-24T15:49:28.343Z"
             }
           ]
         }

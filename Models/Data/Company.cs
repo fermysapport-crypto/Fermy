@@ -9,6 +9,8 @@
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public Guid PlanId { get; set; }
         public virtual Plan Plan { get; set; }
+        public DateTime? PlanStartDate { get; set; }
+        public DateTime? PlanEndDate { get; set; }
         public virtual List<User> Users { get; set; }
     }
 

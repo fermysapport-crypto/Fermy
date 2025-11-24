@@ -29,6 +29,8 @@ namespace Fermy_BackEnd.Models.Data
 
         public Guid? PlanId { get; set; }
         public virtual Plan? Plan { get; set; }
+        public DateTime? PlanStartDate { get; set; }
+        public DateTime? PlanEndDate { get; set; }
 
         public Guid? CompanyId { get; set; }
         public virtual Company? Company { get; set; }

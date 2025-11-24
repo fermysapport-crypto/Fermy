@@ -9,7 +9,7 @@ namespace Fermy_BackEnd.Models.Data
         [Required]
         [MaxLength(100)]
         public string Name { get; set; }
-
+        public string Type { get; set; }
         public string? Description { get; set; }
         public int Price { get; set; }
         public int DurationInDays { get; set; }

@@ -12,86 +12,59 @@ namespace Fermy_BackEnd.Middleware
         private readonly RequestDelegate _next;
         private readonly IMemoryCache _cache;
         private readonly ILogger<PermissionAuthorizationMiddleware> _logger;
+        private readonly PermissionAuthorizationOptions _options;
 
         public PermissionAuthorizationMiddleware(
             RequestDelegate next,
             IMemoryCache cache,
-            ILogger<PermissionAuthorizationMiddleware> logger)
+            ILogger<PermissionAuthorizationMiddleware> logger,
+            PermissionAuthorizationOptions options)
         {
             _next = next;
             _cache = cache;
             _logger = logger;
+            _options = options;
         }
 
-        public async Task InvokeAsync(HttpContext context, DbEntity dbContext)
+        public async Task InvokeAsync(HttpContext context, DbEntity db)
         {
             try
             {
                 var path = context.Request.Path.Value?.ToLower();
                 var method = context.Request.Method.ToUpper();
 
-                // Public endpoints
-                if (string.IsNullOrEmpty(path) ||
-                    path.Contains("/api/auth") ||
-                    path.Contains("/swagger") ||
-                    path.Contains("/health") ||
-                    path.Contains("/api/home"))
+                if (string.IsNullOrEmpty(path) || _options.PublicPaths.Any(p => path.StartsWith(p)))
                 {
                     await _next(context);
                     return;
                 }
 
-                // Anonymous allowed
-                var endpointMetadata = context.GetEndpoint()?.Metadata;
-                if (endpointMetadata?.GetMetadata<IAllowAnonymous>() != null)
+                var endpoint = context.GetEndpoint();
+                if (endpoint?.Metadata.GetMetadata<IAllowAnonymous>() != null)
                 {
                     await _next(context);
                     return;
                 }
 
-                // Extract userId
-                Guid userId = Guid.Empty;
-
-                if (context.User.Identity?.IsAuthenticated == true)
-                {
-                    var claim = context.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
-                    if (claim != null)
-                        Guid.TryParse(claim.Value, out userId);
-                }
-
-                if (userId == Guid.Empty && context.Request.Headers.ContainsKey("X-UserId"))
-                    Guid.TryParse(context.Request.Headers["X-UserId"], out userId);
+                var userId = ExtractUserId(context);
 
                 if (userId == Guid.Empty)
                 {
-                    await WriteError(context, StatusCodes.Status401Unauthorized, "Unauthorized: Missing or invalid user identifier.");
+                    await Error(context, 401, "Unauthorized: Missing or invalid user identifier.");
                     return;
                 }
 
-                // Load user with cache
-                var cacheKey = $"user_permissions_{userId}";
-                var user = _cache.GetOrCreate(cacheKey, entry =>
-                {
-                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5);
-
-                    return dbContext.Users
-                        .Include(u => u.Role)
-                            .ThenInclude(r => r.Permissions)
-                        .Include(u => u.Plan)
-                            .ThenInclude(p => p.PlanFeatures)
-                                .ThenInclude(pf => pf.Feature)
-                                    .ThenInclude(f => f.Permission)
-                        .FirstOrDefault(u => u.Id == userId);
-                });
+                var cacheKey = $"perm_user_{userId}";
+                var user = await LoadUserFromCache(cacheKey, userId, db);
 
                 if (user == null)
                 {
-                    await WriteError(context, StatusCodes.Status401Unauthorized, "User not found.");
+                    await Error(context, 401, "User not found.");
                     return;
                 }
 
                 // Admin bypass
-                if (user.Role?.Name?.ToLower() == "admin")
+                if (user.Role?.Name?.Equals("admin", StringComparison.OrdinalIgnoreCase) == true)
                 {
                     await _next(context);
                     return;
@@ -99,97 +72,167 @@ namespace Fermy_BackEnd.Middleware
 
                 if (user.Role?.Permissions == null || !user.Role.Permissions.Any())
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "User has no permissions assigned.");
+                    await Error(context, 403, "User has no permissions assigned.");
                     return;
                 }
 
-                // Check plan
-                if (user.Plan == null)
+                // Determine the effective plan (personal or company)
+                Plan effectivePlan = null!;
+                DateTime? planStart = null, planEnd = null;
+
+                if (user.Company != null && !user.IsOwner)
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "User has no active plan.");
-                    return;
+                    // SubUser → use company plan
+                    if (user.Company.Plan == null)
+                    {
+                        await Error(context, 403, "Company has no active plan.");
+                        return;
+                    }
+                    effectivePlan = user.Company.Plan;
+                    planStart = user.Company.PlanStartDate;
+                    planEnd = user.Company.PlanEndDate;
                 }
-
-                if (user.Plan.PlanFeatures == null || !user.Plan.PlanFeatures.Any())
+                else
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "Plan has no features assigned.");
+                    // Individual user or company owner → use personal plan
+                    if (user.Plan == null)
+                    {
+                        await Error(context, 403, "User has no active plan.");
+                        return;
+                    }
+                    effectivePlan = user.Plan;
+                    planStart = user.PlanStartDate;
+                    planEnd = user.PlanEndDate;
+                }
+
+                // Validate plan dates
+                if (!planStart.HasValue)
+                {
+                    planStart = DateTime.UtcNow;
+                    planEnd = DateTime.UtcNow.AddDays(effectivePlan.DurationInDays);
+
+                    if (user.Company != null && !user.IsOwner)
+                    {
+                        user.Company.PlanStartDate = planStart;
+                        user.Company.PlanEndDate = planEnd;
+                    }
+                    else
+                    {
+                        user.PlanStartDate = planStart;
+                        user.PlanEndDate = planEnd;
+                    }
+
+                    await db.SaveChangesAsync();
+                }
+
+                if (planEnd.HasValue && DateTime.UtcNow > planEnd.Value)
+                {
+                    await Error(context, 403, "Your subscription plan has expired. Please renew.");
                     return;
                 }
 
-                // Match feature by Permission.Endpoint / Permission.Method
-                var feature = user.Plan.PlanFeatures
+                // Match feature
+                var matchedFeature = effectivePlan.PlanFeatures
                     .Select(pf => pf.Feature)
-                    .FirstOrDefault(f => f.Permission.Endpoint.ToLower() == path &&
-                                         f.Permission.Method.ToUpper() == method);
+                    .FirstOrDefault(f =>
+                        f.Permission.Endpoint.Equals(path, StringComparison.OrdinalIgnoreCase) &&
+                        f.Permission.Method.Equals(method, StringComparison.OrdinalIgnoreCase));
 
-                if (feature == null)
+                if (matchedFeature == null)
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden,
-                        "Feature not found or not allowed for this endpoint.");
+                    await Error(context, 403, "Feature not found or not allowed for this endpoint.");
                     return;
                 }
 
-                // Check if Role has matching Permission
-                if (!user.Role.Permissions.Any(p => p.Id == feature.PermissionId))
+                // Check if Role has permission
+                if (!user.Role.Permissions.Any(p => p.Id == matchedFeature.PermissionId))
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden,
-                        "User role lacks permission for this feature.");
+                    await Error(context, 403, "User role lacks permission for this feature.");
                     return;
                 }
 
-                // PlanFeature usage
-                var planFeature = user.Plan.PlanFeatures
-                    .FirstOrDefault(pf => pf.FeatureId == feature.Id);
-
-                if (planFeature == null)
+                // Validate usage
+                if (_options.EnableUsageLogging)
                 {
-                    await WriteError(context, StatusCodes.Status403Forbidden, "Feature not included in user's plan.");
-                    return;
+                    var planFeature = effectivePlan.PlanFeatures.First(pf => pf.FeatureId == matchedFeature.Id);
+
+                    var now = DateTime.UtcNow;
+                    var count = await db.UsageLogs.CountAsync(u =>
+                        u.UserId == user.Id &&
+                        u.FeatureId == matchedFeature.Id &&
+                        u.Timestamp.Month == now.Month &&
+                        u.Timestamp.Year == now.Year);
+
+                    if (count >= planFeature.MaxUsagePerMonth)
+                    {
+                        await Error(context, 429, $"Feature usage exceeded ({planFeature.MaxUsagePerMonth}/month).");
+                        return;
+                    }
+
+                    db.UsageLogs.Add(new UsageLog
+                    {
+                        UserId = user.Id,
+                        FeatureId = matchedFeature.Id,
+                        Timestamp = now
+                    });
+
+                    await db.SaveChangesAsync();
                 }
-
-                // Fair usage
-                var currentMonth = DateTime.UtcNow.Month;
-                var currentYear = DateTime.UtcNow.Year;
-
-                var usageCount = await dbContext.UsageLogs.CountAsync(u =>
-                    u.UserId == userId &&
-                    u.FeatureId == feature.Id &&
-                    u.Timestamp.Month == currentMonth &&
-                    u.Timestamp.Year == currentYear);
-
-                if (usageCount >= planFeature.MaxUsagePerMonth)
-                {
-                    await WriteError(context, StatusCodes.Status429TooManyRequests,
-                        $"Feature usage limit exceeded ({planFeature.MaxUsagePerMonth}/month).");
-                    return;
-                }
-
-                // Log usage
-                dbContext.UsageLogs.Add(new UsageLog
-                {
-                    UserId = userId,
-                    FeatureId = feature.Id,
-                    Timestamp = DateTime.UtcNow
-                });
-
-                await dbContext.SaveChangesAsync();
 
                 await _next(context);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error in PermissionAuthorizationMiddleware");
-                await WriteError(context, StatusCodes.Status500InternalServerError,
-                    $"Internal server error: {ex.Message}");
+                _logger.LogError(ex, "Middleware Error");
+                await Error(context, 500, "Internal server error occurred.");
             }
         }
 
-        private static async Task WriteError(HttpContext context, int status, string message)
+        private Guid ExtractUserId(HttpContext context)
+        {
+            if (context.User.Identity?.IsAuthenticated == true)
+            {
+                var claim = context.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
+                if (claim != null && Guid.TryParse(claim.Value, out var id))
+                    return id;
+            }
+
+            if (context.Request.Headers.TryGetValue("X-UserId", out var header) &&
+                Guid.TryParse(header.ToString(), out var headerId))
+                return headerId;
+
+            return Guid.Empty;
+        }
+
+        private Task<User?> LoadUserFromCache(string cacheKey, Guid userId, DbEntity db)
+        {
+            return Task.FromResult(_cache.GetOrCreate(cacheKey, entry =>
+            {
+                entry.AbsoluteExpirationRelativeToNow = _options.CacheDuration;
+
+                return db.Users
+                    .Include(u => u.Role)
+                        .ThenInclude(r => r.Permissions)
+                    .Include(u => u.Plan)
+                        .ThenInclude(p => p.PlanFeatures)
+                            .ThenInclude(pf => pf.Feature)
+                                .ThenInclude(f => f.Permission)
+                    .Include(u => u.Company)
+                        .ThenInclude(c => c.Plan)
+                            .ThenInclude(p => p.PlanFeatures)
+                                .ThenInclude(pf => pf.Feature)
+                                    .ThenInclude(f => f.Permission)
+                    .FirstOrDefault(u => u.Id == userId);
+            }));
+        }
+
+        private static async Task Error(HttpContext context, int status, string message)
         {
             if (!context.Response.HasStarted)
             {
                 context.Response.StatusCode = status;
                 context.Response.ContentType = "application/json";
+
                 await context.Response.WriteAsync(JsonSerializer.Serialize(new
                 {
                     success = false,
@@ -197,14 +240,6 @@ namespace Fermy_BackEnd.Middleware
                     message
                 }));
             }
-        }
-    }
-
-    public static class PermissionAuthorizationMiddlewareExtensions
-    {
-        public static IApplicationBuilder UsePermissionAuthorization(this IApplicationBuilder builder)
-        {
-            return builder.UseMiddleware<PermissionAuthorizationMiddleware>();
         }
     }
 }

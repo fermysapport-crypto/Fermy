@@ -55,9 +55,20 @@ namespace Fermy_BackEnd.Controllers
 
         // Get all Permissions
         [HttpGet("all-permissions")]
+        
         public async Task<IActionResult> GetPermissions()
         {
-            var permissions = await _context.Permissions.ToListAsync();
+            var permissions = await _context.Permissions
+                .Select(p => new PermissionDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Endpoint = p.Endpoint,
+                    Method = p.Method,
+                    Description = p.Description,
+                    CreatedAt = p.CreatedAt
+                })
+                .ToListAsync();
 
             return Ok(new
             {
@@ -66,6 +77,39 @@ namespace Fermy_BackEnd.Controllers
                 Data = permissions
             });
         }
+
+        [HttpGet("permissions/{id:guid}")]
+        public async Task<IActionResult> GetPermissionById(Guid id)
+        {
+            var permission = await _context.Permissions
+                .Where(p => p.Id == id)
+                .Select(p => new PermissionDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Endpoint = p.Endpoint,
+                    Method = p.Method,
+                    Description = p.Description,
+                    CreatedAt = p.CreatedAt
+                })
+                .FirstOrDefaultAsync();
+
+            if (permission == null)
+                return NotFound(new
+                {
+                    Signal = false,
+                    Message = _localizer["PermissionNotFound"]
+                });
+
+            return Ok(new
+            {
+                Signal = true,
+                Message = _localizer["PermissionFetched"],
+                Data = permission
+            });
+        }
+
+
 
         [HttpPut("update-permission/{id:guid}")]
         public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] PermissionDto dto)

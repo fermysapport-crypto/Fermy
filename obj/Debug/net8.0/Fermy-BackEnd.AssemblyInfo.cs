@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Fermy-BackEnd")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+df757f1dd9fb9bfc401056bff024fca4f9eab503")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e81ff5408d0aa2008106071321eec8f8e39baadf")]
 [assembly: System.Reflection.AssemblyProductAttribute("Fermy-BackEnd")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Fermy-BackEnd")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

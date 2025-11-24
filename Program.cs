@@ -1,5 +1,6 @@
 ﻿using Fermy_BackEnd.Helpers;
 using Fermy_BackEnd.Middleware;
+using Fermy_BackEnd.Models;
 using Fermy_BackEnd.Models.Data;
 using Fermy_BackEnd.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System;
 using System.Globalization;
 using System.Text;
 
@@ -126,6 +128,13 @@ namespace Fermy_BackEnd
 
             // BUILD APP NOW
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<DbEntity>();
+                db.Database.Migrate();
+                PermissionSeeder.SeedPermissions(db);
+            }
 
             // Swagger
             app.UseSwagger();

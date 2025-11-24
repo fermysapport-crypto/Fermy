@@ -80,7 +80,7 @@ namespace Fermy_BackEnd.Controllers
                 IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
                 Name = dto.Name,
                 JobTitle = dto.JobTitle,
-                Email = dto.Email,
+                Email = dto.Email.ToLower(),
                 Address = dto.Address,
                 Phone = dto.Phone,
                 Image = dto.Image,
@@ -115,7 +115,7 @@ namespace Fermy_BackEnd.Controllers
         {
             var user = await _context.Users
                                      .Include(u => u.Role)
-                                     .FirstOrDefaultAsync(u => u.Email == dto.Email);
+                                     .FirstOrDefaultAsync(u => u.Email == dto.Email.ToLower());
 
             if (user == null || !PasswordHasher.VerifyPassword(dto.Password, user.PasswordHash))
                 return Unauthorized(new

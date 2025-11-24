@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace Fermy_BackEnd.Models.Data
 {
@@ -22,8 +23,6 @@ namespace Fermy_BackEnd.Models.Data
         public DbSet<Company> Companies { get; set; }
         public DbSet<ServiceProvider> ServiceProviders { get; set; }
         public DbSet<UsageLog> UsageLogs { get; set; }
-
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -76,10 +75,12 @@ namespace Fermy_BackEnd.Models.Data
                .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Permission>()
-                .HasOne(p => p.Feature)            
-                .WithOne(f => f.Permission)       
-                .HasForeignKey<Feature>(f => f.PermissionId) 
+                .HasOne(p => p.Feature)
+                .WithMany(f => f.Permissions)
+                .HasForeignKey(p => p.FeatureId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+
 
 
             modelBuilder.Entity<PlanFeature>()

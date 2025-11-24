@@ -11,7 +11,7 @@
         public string Address { get; set; }
         public bool IsEmailConfirmed { get; set; }
 
-        public RoleInputDto Role { get; set; }
+        public RoleDto Role { get; set; }
         public ServiceProviderDto ServiceProvider { get; set; }
         public List<ConversationDto> Conversations { get; set; }
 

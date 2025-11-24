@@ -10,6 +10,75 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Fermy_BackEnd.Controllers.AdminDashboardController",
+    "Method": "AssignUserPlan",
+    "RelativePath": "api/AdminDashboard/assign-user-or-company-plan/{userid}",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userid",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "planId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AdminDashboardController",
+    "Method": "GetUserPlan",
+    "RelativePath": "api/AdminDashboard/get-plan-type-by-user-id/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AdminDashboardController",
+    "Method": "GetPlansByType",
+    "RelativePath": "api/AdminDashboard/get-plans-with-features-by-type/{type}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "type",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.AdminDashboardController",
+    "Method": "GetServiceProviders",
+    "RelativePath": "api/AdminDashboard/get-service-providers-users-with-optional-filter-isactive",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "isActive",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Fermy_BackEnd.Controllers.ArticleController",
     "Method": "AddArticle",
     "RelativePath": "api/Article/add-article",
@@ -365,19 +434,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "FeaturesController",
-    "Method": "GetFeatures",
-    "RelativePath": "api/Features",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "FeaturesController",
+    "ContainingType": "Fermy_BackEnd.Controllers.FeaturesController",
     "Method": "CreateFeature",
-    "RelativePath": "api/Features",
+    "RelativePath": "api/Features/add-feature",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -391,10 +450,10 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "FeaturesController",
-    "Method": "GetFeature",
-    "RelativePath": "api/Features/{id}",
-    "HttpMethod": "GET",
+    "ContainingType": "Fermy_BackEnd.Controllers.FeaturesController",
+    "Method": "DeleteFeature",
+    "RelativePath": "api/Features/delete-feature-by-id/{id}",
+    "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -407,9 +466,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "FeaturesController",
+    "ContainingType": "Fermy_BackEnd.Controllers.FeaturesController",
     "Method": "UpdateFeature",
-    "RelativePath": "api/Features/{id}",
+    "RelativePath": "api/Features/edite-feature-by-id/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -421,17 +480,27 @@
       },
       {
         "Name": "dto",
-        "Type": "Feature",
+        "Type": "Fermy_BackEnd.DTOs.FeatureDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "FeaturesController",
-    "Method": "DeleteFeature",
-    "RelativePath": "api/Features/{id}",
-    "HttpMethod": "DELETE",
+    "ContainingType": "Fermy_BackEnd.Controllers.FeaturesController",
+    "Method": "GetFeatures",
+    "RelativePath": "api/Features/get-all-features",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.FeaturesController",
+    "Method": "GetFeature",
+    "RelativePath": "api/Features/get-feature-by-id/{id}",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
@@ -630,6 +699,22 @@
   },
   {
     "ContainingType": "Fermy_BackEnd.Controllers.PermissionsController",
+    "Method": "GetPermissionById",
+    "RelativePath": "api/Permissions/permissions/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.PermissionsController",
     "Method": "UpdatePermission",
     "RelativePath": "api/Permissions/update-permission/{id}",
     "HttpMethod": "PUT",
@@ -650,29 +735,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "PlansController",
-    "Method": "GetPlans",
-    "RelativePath": "api/Plans",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[Fermy_BackEnd.Models.Data.Plan, Fermy-BackEnd, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "PlansController",
+    "ContainingType": "Fermy_BackEnd.Controllers.PlansController",
     "Method": "CreatePlan",
-    "RelativePath": "api/Plans",
+    "RelativePath": "api/Plans/add-plan",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -696,9 +761,66 @@
     ]
   },
   {
-    "ContainingType": "PlansController",
+    "ContainingType": "Fermy_BackEnd.Controllers.PlansController",
+    "Method": "DeletePlan",
+    "RelativePath": "api/Plans/delete-plan-by-id/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.PlansController",
+    "Method": "UpdatePlan",
+    "RelativePath": "api/Plans/edite-plan-by-id/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Fermy_BackEnd.Models.Data.Plan",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.PlansController",
+    "Method": "GetPlans",
+    "RelativePath": "api/Plans/get-all-plans",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Fermy_BackEnd.Models.Data.Plan, Fermy-BackEnd, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Fermy_BackEnd.Controllers.PlansController",
     "Method": "GetPlan",
-    "RelativePath": "api/Plans/{id}",
+    "RelativePath": "api/Plans/get-plan-by-id/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -722,43 +844,6 @@
     ]
   },
   {
-    "ContainingType": "PlansController",
-    "Method": "UpdatePlan",
-    "RelativePath": "api/Plans/{id}",
-    "HttpMethod": "PUT",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      },
-      {
-        "Name": "dto",
-        "Type": "Fermy_BackEnd.Models.Data.Plan",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "PlansController",
-    "Method": "DeletePlan",
-    "RelativePath": "api/Plans/{id}",
-    "HttpMethod": "DELETE",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "Fermy_BackEnd.Controllers.RolesController",
     "Method": "AddRole",
     "RelativePath": "api/Roles/add-role",
@@ -777,7 +862,7 @@
   {
     "ContainingType": "Fermy_BackEnd.Controllers.RolesController",
     "Method": "GetRoles",
-    "RelativePath": "api/Roles/all-roles-with-permissions",
+    "RelativePath": "api/Roles/all-roles",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -876,27 +961,6 @@
   },
   {
     "ContainingType": "Fermy_BackEnd.Controllers.UsersController",
-    "Method": "AssignUserPlan",
-    "RelativePath": "api/Users/assign-user-plan/{id}",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      },
-      {
-        "Name": "planId",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Fermy_BackEnd.Controllers.UsersController",
     "Method": "CreateCompanyForUser",
     "RelativePath": "api/Users/create-user-company/{userId}",
     "HttpMethod": "POST",
@@ -946,22 +1010,6 @@
     "ContainingType": "Fermy_BackEnd.Controllers.UsersController",
     "Method": "GetUserById",
     "RelativePath": "api/Users/get-user-by-id/{id}",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Fermy_BackEnd.Controllers.UsersController",
-    "Method": "GetUserPlan",
-    "RelativePath": "api/Users/get-user-plan/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

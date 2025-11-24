@@ -43,27 +43,19 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Get all Roles with Permissions
-        [HttpGet("all-roles-with-permissions")]
+        [HttpGet("all-roles")]
         public async Task<IActionResult> GetRoles()
         {
             var roles = await _context.Roles
                 .Include(r => r.Permissions)
                 .ToListAsync();
 
-            var result = roles.Select(r => new
+            var result = roles.Select(r => new RoleDto
             {
-                r.Id,
-                r.Name,
-                r.Description,
-                r.CreatedAt,
-                Permissions = r.Permissions?.Select(p => new {
-                    p.Id,
-                    p.Name,
-                    p.Endpoint,
-                    p.Method,
-                    p.Description,
-                    p.CreatedAt
-                }).ToList()
+                Id = r.Id,
+                Name = r.Name,
+                Description = r.Description,
+                CreatedAt = r.CreatedAt
             });
 
             return Ok(new { Signal = true, Message = "Roles fetched successfully", Data = result });
@@ -78,25 +70,36 @@ namespace Fermy_BackEnd.Controllers
                 .FirstOrDefaultAsync(r => r.Id == id);
 
             if (role == null)
-                return NotFound(new { Signal = false, Message = "Role not found", Data = (object)null });
+                return NotFound(new
+                {
+                    Signal = false,
+                    Message = "Role not found",
+                    Data = (object)null
+                });
 
-            var result = new
+            var roleDto = new RoleDto
             {
-                role.Id,
-                role.Name,
-                role.Description,
-                role.CreatedAt,
-                Permissions = role.Permissions?.Select(p => new {
-                    p.Id,
-                    p.Name,
-                    p.Endpoint,
-                    p.Method,
-                    p.Description,
-                    p.CreatedAt
+                Id = role.Id,
+                Name = role.Name,
+                Description = role.Description,
+                CreatedAt = role.CreatedAt,
+                Permissions = role.Permissions?.Select(p => new PermissionDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Endpoint = p.Endpoint,
+                    Method = p.Method,
+                    Description = p.Description,
+                    CreatedAt = p.CreatedAt
                 }).ToList()
             };
 
-            return Ok(new { Signal = true, Message = "Role fetched successfully", Data = result });
+            return Ok(new
+            {
+                Signal = true,
+                Message = "Role fetched successfully",
+                Data = roleDto
+            });
         }
 
         // Update Role

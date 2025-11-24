@@ -47,7 +47,6 @@ namespace Fermy_BackEnd.Middleware
                 }
 
                 var userId = ExtractUserId(context);
-
                 if (userId == Guid.Empty)
                 {
                     await Error(context, 401, "Unauthorized: Missing or invalid user identifier.");
@@ -76,13 +75,12 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Determine the effective plan (personal or company)
+                // Determine effective plan
                 Plan effectivePlan = null!;
                 DateTime? planStart = null, planEnd = null;
 
                 if (user.Company != null && !user.IsOwner)
                 {
-                    // SubUser → use company plan
                     if (user.Company.Plan == null)
                     {
                         await Error(context, 403, "Company has no active plan.");
@@ -94,7 +92,6 @@ namespace Fermy_BackEnd.Middleware
                 }
                 else
                 {
-                    // Individual user or company owner → use personal plan
                     if (user.Plan == null)
                     {
                         await Error(context, 403, "User has no active plan.");
@@ -105,7 +102,6 @@ namespace Fermy_BackEnd.Middleware
                     planEnd = user.PlanEndDate;
                 }
 
-                // Validate plan dates
                 if (!planStart.HasValue)
                 {
                     planStart = DateTime.UtcNow;
@@ -131,21 +127,24 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Match feature
-                var matchedFeature = effectivePlan.PlanFeatures
-                    .Select(pf => pf.Feature)
-                    .FirstOrDefault(f =>
-                        f.Permission.Endpoint.Equals(path, StringComparison.OrdinalIgnoreCase) &&
-                        f.Permission.Method.Equals(method, StringComparison.OrdinalIgnoreCase));
+                // Match feature & permission (One-to-Many)
+                var matchedPlanFeature = effectivePlan.PlanFeatures
+                    .FirstOrDefault(pf =>
+                        pf.Feature.Permissions.Any(p =>
+                            p.Endpoint.Equals(path, StringComparison.OrdinalIgnoreCase) &&
+                            p.Method.Equals(method, StringComparison.OrdinalIgnoreCase)));
 
-                if (matchedFeature == null)
+                if (matchedPlanFeature == null)
                 {
                     await Error(context, 403, "Feature not found or not allowed for this endpoint.");
                     return;
                 }
 
-                // Check if Role has permission
-                if (!user.Role.Permissions.Any(p => p.Id == matchedFeature.PermissionId))
+                // Check if Role has at least one matching permission
+                var matchedPermission = matchedPlanFeature.Feature.Permissions
+                    .FirstOrDefault(p => user.Role.Permissions.Any(rp => rp.Id == p.Id));
+
+                if (matchedPermission == null)
                 {
                     await Error(context, 403, "User role lacks permission for this feature.");
                     return;
@@ -154,25 +153,23 @@ namespace Fermy_BackEnd.Middleware
                 // Validate usage
                 if (_options.EnableUsageLogging)
                 {
-                    var planFeature = effectivePlan.PlanFeatures.First(pf => pf.FeatureId == matchedFeature.Id);
-
                     var now = DateTime.UtcNow;
                     var count = await db.UsageLogs.CountAsync(u =>
                         u.UserId == user.Id &&
-                        u.FeatureId == matchedFeature.Id &&
+                        u.FeatureId == matchedPlanFeature.FeatureId &&
                         u.Timestamp.Month == now.Month &&
                         u.Timestamp.Year == now.Year);
 
-                    if (count >= planFeature.MaxUsagePerMonth)
+                    if (count >= matchedPlanFeature.MaxUsagePerMonth)
                     {
-                        await Error(context, 429, $"Feature usage exceeded ({planFeature.MaxUsagePerMonth}/month).");
+                        await Error(context, 429, $"Feature usage exceeded ({matchedPlanFeature.MaxUsagePerMonth}/month).");
                         return;
                     }
 
                     db.UsageLogs.Add(new UsageLog
                     {
                         UserId = user.Id,
-                        FeatureId = matchedFeature.Id,
+                        FeatureId = matchedPlanFeature.FeatureId,
                         Timestamp = now
                     });
 
@@ -216,12 +213,12 @@ namespace Fermy_BackEnd.Middleware
                     .Include(u => u.Plan)
                         .ThenInclude(p => p.PlanFeatures)
                             .ThenInclude(pf => pf.Feature)
-                                .ThenInclude(f => f.Permission)
+                                .ThenInclude(f => f.Permissions) 
                     .Include(u => u.Company)
                         .ThenInclude(c => c.Plan)
                             .ThenInclude(p => p.PlanFeatures)
                                 .ThenInclude(pf => pf.Feature)
-                                    .ThenInclude(f => f.Permission)
+                                    .ThenInclude(f => f.Permissions)
                     .FirstOrDefault(u => u.Id == userId);
             }));
         }

@@ -9,7 +9,8 @@
             "/api/auth",
             "/swagger",
             "/health",
-            "/api/home"
+            "/api/home",
+            "/api/contact"
         };
 
         public bool EnableUsageLogging { get; set; } = true;

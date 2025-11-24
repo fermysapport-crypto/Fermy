@@ -18,7 +18,7 @@ public class Permission
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    public int FeatureId { get; set; }
+    public int? FeatureId { get; set; }
     public Feature Feature { get; set; }
     public virtual List<Role> Roles { get; set; }
 }

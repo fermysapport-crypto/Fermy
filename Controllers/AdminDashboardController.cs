@@ -1,11 +1,15 @@
 ﻿using Fermy_BackEnd.DTOs;
 using Fermy_BackEnd.Helpers;
 using Fermy_BackEnd.Models.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fermy_BackEnd.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
+    [Authorize]
     public class AdminDashboardController : Controller
     {
         private readonly DbEntity _context;
@@ -46,7 +50,6 @@ namespace Fermy_BackEnd.Controllers
                 .Where(p => p.Type.ToLower() == type.ToLower())
                 .Include(p => p.PlanFeatures)
                     .ThenInclude(pf => pf.Feature)
-                        .ThenInclude(f => f.Permission)
                 .ToListAsync();
 
             if (plans == null || !plans.Any())

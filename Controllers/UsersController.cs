@@ -40,7 +40,7 @@ namespace Fermy_BackEnd.Controllers
                     Phone = u.Phone,
                     Address = u.Address,
 
-                    Role = new RoleInputDto
+                    Role = new RoleDto
                     {
                         Id = u.Role.Id,
                         Name = u.Role.Name
@@ -76,10 +76,10 @@ namespace Fermy_BackEnd.Controllers
                 .Include(u => u.ServiceProvider)
                 .Include(u => u.Conversations).ThenInclude(c => c.Messages)
                 .Include(u => u.Plan).ThenInclude(p => p.PlanFeatures)
-                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permission)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permissions)
                 .Include(u => u.Company).ThenInclude(c => c.Users)
                 .Include(u => u.Company).ThenInclude(c => c.Plan).ThenInclude(p => p.PlanFeatures)
-                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permission)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permissions)
                 .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user == null)
@@ -96,7 +96,7 @@ namespace Fermy_BackEnd.Controllers
                 Address = user.Address,
                 IsEmailConfirmed = user.IsEmailConfirmed,
 
-                Role = user.Role != null ? new RoleInputDto
+                Role = user.Role != null ? new RoleDto
                 {
                     Id = user.Role.Id,
                     Name = user.Role.Name,
@@ -126,8 +126,6 @@ namespace Fermy_BackEnd.Controllers
                         FeatureId = f.FeatureId,
                         FeatureName = f.Feature.Name,
                         FeatureDescription = f.Feature.Description,
-                        PermissionId = f.Feature.PermissionId,
-                        PermissionName = f.Feature.Permission.Name,
                         MaxUsagePerMonth = f.MaxUsagePerMonth
                     }).ToList()
                 } : null,
@@ -153,8 +151,6 @@ namespace Fermy_BackEnd.Controllers
                             FeatureId = f.FeatureId,
                             FeatureName = f.Feature.Name,
                             FeatureDescription = f.Feature.Description,
-                            PermissionId = f.Feature.PermissionId,
-                            PermissionName = f.Feature.Permission.Name,
                             MaxUsagePerMonth = f.MaxUsagePerMonth
                         }).ToList()
 

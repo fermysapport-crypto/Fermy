@@ -73,7 +73,8 @@ namespace Fermy_BackEnd.Controllers
                     FeatureId = pf.Feature.Id,
                     FeatureName = pf.Feature.Name,
                     FeatureDescription = pf.Feature.Description,
-                    MaxUsagePerMonth = pf.MaxUsagePerMonth
+                    UsageWindowInDays = pf.UsageWindowInDays,
+                    UsageLimit = pf.UsageLimit
                 }).ToList()
             }).ToList();
 

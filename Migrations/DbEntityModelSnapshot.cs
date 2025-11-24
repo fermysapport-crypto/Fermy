@@ -97,8 +97,14 @@ namespace Fermy_BackEnd.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("PlanEndDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid>("PlanId")
                         .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("PlanStartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
@@ -215,6 +221,10 @@ namespace Fermy_BackEnd.Migrations
 
                     b.Property<int>("Price")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -402,8 +412,14 @@ namespace Fermy_BackEnd.Migrations
                     b.Property<string>("Phone")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("PlanEndDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<Guid?>("PlanId")
                         .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("PlanStartDate")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<Guid>("Role_Id")
                         .HasColumnType("uuid");

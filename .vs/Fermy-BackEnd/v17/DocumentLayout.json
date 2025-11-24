@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "F:\\Fermy\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\permissionseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\permissionseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:controllers\\companycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\data\\dbentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\data\\dbentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\models\\permissionseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|solutionrelative:models\\permissionseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E4E8350C-CC66-4D9C-93BB-A781D9379C3A}|Fermy-BackEnd.csproj|f:\\fermy\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -30,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,7 +42,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "CompanyController.cs",
+              "DocumentMoniker": "F:\\Fermy\\Controllers\\CompanyController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CompanyController.cs",
+              "ToolTip": "F:\\Fermy\\Controllers\\CompanyController.cs",
+              "RelativeToolTip": "Controllers\\CompanyController.cs",
+              "ViewState": "AgIAABYAAACA/v///38owEsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-24T16:25:16.918Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "DbEntity.cs",
               "DocumentMoniker": "F:\\Fermy\\Models\\Data\\DbEntity.cs",
               "RelativeDocumentMoniker": "Models\\Data\\DbEntity.cs",
@@ -51,19 +68,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "PermissionSeeder.cs",
               "DocumentMoniker": "F:\\Fermy\\Models\\PermissionSeeder.cs",
               "RelativeDocumentMoniker": "Models\\PermissionSeeder.cs",
               "ToolTip": "F:\\Fermy\\Models\\PermissionSeeder.cs",
               "RelativeToolTip": "Models\\PermissionSeeder.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAAwDoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAABwmZmZmdkrwEoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-24T15:56:05.181Z"
+              "WhenOpened": "2025-11-24T15:56:05.181Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Program.cs",
               "DocumentMoniker": "F:\\Fermy\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -75,7 +93,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "20251124155034_init.cs",
               "DocumentMoniker": "F:\\Fermy\\Migrations\\20251124155034_init.cs",
               "RelativeDocumentMoniker": "Migrations\\20251124155034_init.cs",
@@ -87,7 +105,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "appsettings.json",
               "DocumentMoniker": "F:\\Fermy\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",

@@ -29,30 +29,46 @@ public static class PermissionSeeder
 
             foreach (var method in methods)
             {
-                string endpoint = $"/{controller.Name.Replace("Controller", "")}/{method.Name}";
+                string endpoint = null!;
                 string httpMethod = "GET";
-                if (method.GetCustomAttribute<HttpPostAttribute>() != null) httpMethod = "POST";
-                if (method.GetCustomAttribute<HttpPutAttribute>() != null) httpMethod = "PUT";
-                if (method.GetCustomAttribute<HttpDeleteAttribute>() != null) httpMethod = "DELETE";
-                if (method.GetCustomAttribute<HttpPatchAttribute>() != null) httpMethod = "PATCH";
+
+                var postAttr = method.GetCustomAttribute<HttpPostAttribute>();
+                var getAttr = method.GetCustomAttribute<HttpGetAttribute>();
+                var putAttr = method.GetCustomAttribute<HttpPutAttribute>();
+                var deleteAttr = method.GetCustomAttribute<HttpDeleteAttribute>();
+                var patchAttr = method.GetCustomAttribute<HttpPatchAttribute>();
+
+                if (postAttr != null) { httpMethod = "POST"; endpoint = postAttr.Template ?? method.Name; }
+                else if (getAttr != null) { httpMethod = "GET"; endpoint = getAttr.Template ?? method.Name; }
+                else if (putAttr != null) { httpMethod = "PUT"; endpoint = putAttr.Template ?? method.Name; }
+                else if (deleteAttr != null) { httpMethod = "DELETE"; endpoint = deleteAttr.Template ?? method.Name; }
+                else if (patchAttr != null) { httpMethod = "PATCH"; endpoint = patchAttr.Template ?? method.Name; }
 
                 if (context.Permissions.Any(p => p.Endpoint == endpoint && p.Method == httpMethod))
                     continue;
 
+                // اسم و description من الـ method name
+                var friendlyName = SplitCamelCase(method.Name);
+
                 var permission = new Permission
                 {
-                    Name = $"{controller.Name.Replace("Controller", "")}.{method.Name}",
+                    Name = friendlyName,
                     Endpoint = endpoint,
                     Method = httpMethod,
-                    Description = $"Auto generated permission for {endpoint}"
+                    Description = friendlyName,
+                    Roles = new List<Role> { adminRole }
                 };
-
-                permission.Roles = new List<Role> { adminRole };
 
                 context.Permissions.Add(permission);
             }
         }
 
         context.SaveChanges();
+    }
+
+    // تحويل "CreateNewCompany" → "Create New Company"
+    private static string SplitCamelCase(string input)
+    {
+        return System.Text.RegularExpressions.Regex.Replace(input, "([a-z])([A-Z])", "$1 $2");
     }
 }

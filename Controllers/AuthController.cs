@@ -1,11 +1,12 @@
 ﻿using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Helpers;
 using Fermy_BackEnd.Models.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
-using Fermy_BackEnd.Helpers;
+using System.Numerics;
 using System.Security.Claims;
 namespace Fermy_BackEnd.Controllers
 {
@@ -65,14 +66,14 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["Default user role not found."]
                 });
 
-            /*var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true);
+            var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true);
             if (defaultPlan == null)
                 return BadRequest(new
                 {
                     signal = false,
                     data = (object)null,
                     message = _localizer["Default user plan not found."]
-                });*/
+                });
 
             var user = new User
             {
@@ -87,7 +88,9 @@ namespace Fermy_BackEnd.Controllers
                 PasswordHash = PasswordHasher.HashPassword(dto.Password),
                 Role_Id = defaultRole.Id,
                 IsEmailConfirmed = true,
-                /*PlanId = defaultPlan.Id*/
+                PlanStartDate = DateTime.UtcNow,
+                PlanEndDate = DateTime.UtcNow.AddDays(defaultPlan.DurationInDays),
+                PlanId = defaultPlan.Id
             };
 
             _context.Users.Add(user);
@@ -99,10 +102,7 @@ namespace Fermy_BackEnd.Controllers
                 signal = true,
                 data = new
                 {
-                    user.Id,
-                    user.IdentificationNumber,
-                    user.Name,
-                    user.Email
+                    user
                 },
                 /*Verification email sent.*/
                 message = _localizer["Registration successful."]

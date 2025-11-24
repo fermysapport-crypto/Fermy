@@ -88,6 +88,7 @@
     │   ├── CreateConversationDto.cs
     │   ├── CreateMessageDto.cs
     │   ├── CreateUserDto.cs
+    │   ├── FeatureDto.cs
     │   ├── ForgetPasswordDto.cs
     │   ├── InputServiceProviderDto.cs
     │   ├── LawDto.cs
@@ -121,18 +122,13 @@
     │   ├── PermissionAuthorizationMiddleware.cs
     │   └── PermissionAuthorizationOptions.cs
     ├── Migrations
-    │   ├── 20251120162111_init.Designer.cs
-    │   ├── 20251120162111_init.cs
-    │   ├── 20251121083258_edite.Designer.cs
-    │   ├── 20251121083258_edite.cs
-    │   ├── 20251122122456_edit2.Designer.cs
-    │   ├── 20251122122456_edit2.cs
-    │   ├── 20251124105944_AddPlanDatesToUsers.Designer.cs
-    │   ├── 20251124105944_AddPlanDatesToUsers.cs
+    │   ├── 20251124155034_init.Designer.cs
+    │   ├── 20251124155034_init.cs
     │   └── DbEntityModelSnapshot.cs
     ├── Models
     │   ├── AiApiResponse.cs
-    │   └── Data
+    │   ├── Data
+    │   └── PermissionSeeder.cs
     ├── Program.cs
     ├── Properties
     │   └── launchSettings.json
@@ -882,6 +878,10 @@
 					<td style='padding: 8px;'><b><a href='/Models/AiApiResponse.cs'>AiApiResponse.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Models/PermissionSeeder.cs'>PermissionSeeder.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
 			</table>
 			<!-- Data Submodule -->
 			<details>
@@ -1091,39 +1091,15 @@
 				</tr>
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251124105944_AddPlanDatesToUsers.Designer.cs'>20251124105944_AddPlanDatesToUsers.Designer.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251124105944_AddPlanDatesToUsers.cs'>20251124105944_AddPlanDatesToUsers.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251120162111_init.cs'>20251120162111_init.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251121083258_edite.cs'>20251121083258_edite.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Migrations/DbEntityModelSnapshot.cs'>DbEntityModelSnapshot.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251122122456_edit2.cs'>20251122122456_edit2.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124155034_init.Designer.cs'>20251124155034_init.Designer.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251121083258_edite.Designer.cs'>20251121083258_edite.Designer.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251120162111_init.Designer.cs'>20251120162111_init.Designer.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Migrations/20251122122456_edit2.Designer.cs'>20251122122456_edit2.Designer.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124155034_init.cs'>20251124155034_init.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>
@@ -1540,6 +1516,10 @@
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/DTOs/ResetPasswordDto.cs'>ResetPasswordDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/FeatureDto.cs'>FeatureDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>

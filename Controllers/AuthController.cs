@@ -14,10 +14,7 @@ namespace Fermy_BackEnd.Controllers
     public class AuthController : ControllerBase
     {
         private readonly DbEntity _context;
-        private readonly IConfiguration _config;
-        private readonly EmailSettings _emailSettings;
         private readonly ILogger<AuthController> _logger;
-        private readonly IHttpClientFactory _httpClientFactory;
         private readonly IStringLocalizer<AuthController> _localizer;
         private readonly GenerateToken _tokenGenerator;
         private readonly Email _Email;
@@ -25,20 +22,14 @@ namespace Fermy_BackEnd.Controllers
 
         public AuthController(
             DbEntity context,
-            IConfiguration config,
-            IOptions<EmailSettings> emailSettings,
             ILogger<AuthController> logger,
-            IHttpClientFactory httpClientFactory,
             IStringLocalizer<AuthController> localizer,
              GenerateToken tokenGenerator,
              Email email,
              GenerateIdentificationNumber generateIdentificationNumber)
         {
             _context = context;
-            _config = config;
-            _emailSettings = emailSettings.Value;
             _logger = logger;
-            _httpClientFactory = httpClientFactory;
             _localizer = localizer;
             _tokenGenerator = tokenGenerator;
             _Email = email;
@@ -74,6 +65,15 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["Default user role not found."]
                 });
 
+            /*var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true);
+            if (defaultPlan == null)
+                return BadRequest(new
+                {
+                    signal = false,
+                    data = (object)null,
+                    message = _localizer["Default user plan not found."]
+                });*/
+
             var user = new User
             {
                 Id = Guid.NewGuid(),
@@ -86,7 +86,8 @@ namespace Fermy_BackEnd.Controllers
                 Image = dto.Image,
                 PasswordHash = PasswordHasher.HashPassword(dto.Password),
                 Role_Id = defaultRole.Id,
-                IsEmailConfirmed = false
+                IsEmailConfirmed = true,
+                /*PlanId = defaultPlan.Id*/
             };
 
             _context.Users.Add(user);
@@ -103,7 +104,8 @@ namespace Fermy_BackEnd.Controllers
                     user.Name,
                     user.Email
                 },
-                message = _localizer["Registration successful. Verification email sent."]
+                /*Verification email sent.*/
+                message = _localizer["Registration successful."]
             });
         }
 

@@ -13,5 +13,4 @@ namespace Fermy_BackEnd.DTOs
 
         public virtual List<User> Users { get; set; }
     }
-
 }

@@ -66,6 +66,7 @@
     │   ├── EmailSettings.cs
     │   └── StrongPasswordAttribute.cs
     ├── Controllers
+    │   ├── AdminDashboardController.cs
     │   ├── ArticleController.cs
     │   ├── AuthController.cs
     │   ├── CompanyController.cs
@@ -116,7 +117,9 @@
     │   ├── PasswordHasher.cs
     │   └── VerificationEmail.cs
     ├── Middleware
-    │   └── PermissionAuthorizationMiddleware.cs
+    │   ├── PermissionAuthorizationExtensions.cs
+    │   ├── PermissionAuthorizationMiddleware.cs
+    │   └── PermissionAuthorizationOptions.cs
     ├── Migrations
     │   ├── 20251120162111_init.Designer.cs
     │   ├── 20251120162111_init.cs
@@ -762,7 +765,15 @@
 				</tr>
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Middleware/PermissionAuthorizationOptions.cs'>PermissionAuthorizationOptions.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Middleware/PermissionAuthorizationMiddleware.cs'>PermissionAuthorizationMiddleware.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Middleware/PermissionAuthorizationExtensions.cs'>PermissionAuthorizationExtensions.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>
@@ -1003,6 +1014,10 @@
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Controllers/UsersController.cs'>UsersController.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Controllers/AdminDashboardController.cs'>AdminDashboardController.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>

@@ -129,13 +129,6 @@ namespace Fermy_BackEnd
             // BUILD APP NOW
             var app = builder.Build();
 
-            using (var scope = app.Services.CreateScope())
-            {
-                var db = scope.ServiceProvider.GetRequiredService<DbEntity>();
-                db.Database.Migrate();
-                PermissionSeeder.SeedPermissions(db);
-            }
-
             // Swagger
             app.UseSwagger();
             app.UseSwaggerUI();

@@ -26,9 +26,6 @@ public class DbEntity : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // ============================
-        // 🔗 العلاقات Relationships
-        // ============================
 
         modelBuilder.Entity<Role>()
             .HasMany(r => r.Permissions)
@@ -97,10 +94,6 @@ public class DbEntity : DbContext
             .WithMany(f => f.PlanFeatures)
             .HasForeignKey(pf => pf.FeatureId)
             .OnDelete(DeleteBehavior.Cascade);
-
-        // ========================================
-        // ⏱️ تحويل كل DateTime → UTC
-        // ========================================
 
         var dateTimeConverter = new ValueConverter<DateTime, DateTime>(
             v => v.ToUniversalTime(),

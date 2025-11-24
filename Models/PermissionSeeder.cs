@@ -1,6 +1,7 @@
 ﻿using Fermy_BackEnd.Models.Data;
 using Microsoft.AspNetCore.Mvc;
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 public static class PermissionSeeder
 {
@@ -24,13 +25,16 @@ public static class PermissionSeeder
 
         foreach (var controller in controllers)
         {
+            var controllerRoute = controller.GetCustomAttribute<RouteAttribute>()?.Template
+                                  ?? controller.Name.Replace("Controller", "").ToLower();
+
             var methods = controller.GetMethods(BindingFlags.Public | BindingFlags.Instance)
                 .Where(m => m.IsPublic && !m.IsDefined(typeof(NonActionAttribute)));
 
             foreach (var method in methods)
             {
-                string endpoint = null!;
                 string httpMethod = "GET";
+                string methodRoute = null!;
 
                 var postAttr = method.GetCustomAttribute<HttpPostAttribute>();
                 var getAttr = method.GetCustomAttribute<HttpGetAttribute>();
@@ -38,17 +42,20 @@ public static class PermissionSeeder
                 var deleteAttr = method.GetCustomAttribute<HttpDeleteAttribute>();
                 var patchAttr = method.GetCustomAttribute<HttpPatchAttribute>();
 
-                if (postAttr != null) { httpMethod = "POST"; endpoint = postAttr.Template ?? method.Name; }
-                else if (getAttr != null) { httpMethod = "GET"; endpoint = getAttr.Template ?? method.Name; }
-                else if (putAttr != null) { httpMethod = "PUT"; endpoint = putAttr.Template ?? method.Name; }
-                else if (deleteAttr != null) { httpMethod = "DELETE"; endpoint = deleteAttr.Template ?? method.Name; }
-                else if (patchAttr != null) { httpMethod = "PATCH"; endpoint = patchAttr.Template ?? method.Name; }
+                if (postAttr != null) { httpMethod = "POST"; methodRoute = postAttr.Template ?? method.Name; }
+                else if (getAttr != null) { httpMethod = "GET"; methodRoute = getAttr.Template ?? method.Name; }
+                else if (putAttr != null) { httpMethod = "PUT"; methodRoute = putAttr.Template ?? method.Name; }
+                else if (deleteAttr != null) { httpMethod = "DELETE"; methodRoute = deleteAttr.Template ?? method.Name; }
+                else if (patchAttr != null) { httpMethod = "PATCH"; methodRoute = patchAttr.Template ?? method.Name; }
+
+                if (methodRoute == null) continue;
+
+                var endpoint = $"/{controllerRoute}/{methodRoute}".Replace("//", "/").ToLower();
 
                 if (context.Permissions.Any(p => p.Endpoint == endpoint && p.Method == httpMethod))
                     continue;
 
-                // اسم و description من الـ method name
-                var friendlyName = SplitCamelCase(method.Name);
+                var friendlyName = ToFriendlyName(method.Name);
 
                 var permission = new Permission
                 {
@@ -66,9 +73,13 @@ public static class PermissionSeeder
         context.SaveChanges();
     }
 
-    // تحويل "CreateNewCompany" → "Create New Company"
-    private static string SplitCamelCase(string input)
+    private static string ToFriendlyName(string methodName)
     {
-        return System.Text.RegularExpressions.Regex.Replace(input, "([a-z])([A-Z])", "$1 $2");
+        var result = Regex.Replace(methodName, "([a-z])([A-Z])", "$1 $2");
+       
+        result = result.Replace("_", " ");
+        var words = result.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                          .Select(w => char.ToUpper(w[0]) + w.Substring(1));
+        return string.Join(" ", words);
     }
 }

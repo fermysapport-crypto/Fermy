@@ -127,6 +127,8 @@
     │   ├── 20251121083258_edite.cs
     │   ├── 20251122122456_edit2.Designer.cs
     │   ├── 20251122122456_edit2.cs
+    │   ├── 20251124105944_AddPlanDatesToUsers.Designer.cs
+    │   ├── 20251124105944_AddPlanDatesToUsers.cs
     │   └── DbEntityModelSnapshot.cs
     ├── Models
     │   ├── AiApiResponse.cs
@@ -1088,6 +1090,14 @@
 					<th style='text-align: left; padding: 8px;'>Summary</th>
 				</tr>
 			</thead>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124105944_AddPlanDatesToUsers.Designer.cs'>20251124105944_AddPlanDatesToUsers.Designer.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124105944_AddPlanDatesToUsers.cs'>20251124105944_AddPlanDatesToUsers.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Migrations/20251120162111_init.cs'>20251120162111_init.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>

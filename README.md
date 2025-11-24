@@ -127,8 +127,7 @@
     │   └── DbEntityModelSnapshot.cs
     ├── Models
     │   ├── AiApiResponse.cs
-    │   ├── Data
-    │   └── PermissionSeeder.cs
+    │   └── Data
     ├── Program.cs
     ├── Properties
     │   └── launchSettings.json
@@ -876,10 +875,6 @@
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Models/AiApiResponse.cs'>AiApiResponse.cs</a></b></td>
-					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
-				</tr>
-				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/Models/PermissionSeeder.cs'>PermissionSeeder.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>

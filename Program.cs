@@ -47,6 +47,13 @@ namespace Fermy_BackEnd
                     };
                 });
 
+            // Permission Middleware Options
+            builder.Services.AddPermissionAuthorization(options =>
+            {
+                options.CacheDuration = TimeSpan.FromMinutes(10);
+                options.EnableUsageLogging = true;
+            });
+
             // Email settings
             builder.Services.Configure<EmailSettings>(
                 builder.Configuration.GetSection("SendGrid"));
@@ -86,8 +93,7 @@ namespace Fermy_BackEnd
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Title = "Fermy_BackEnd API",
-                    Version = "v1",
-                    Description = "API documentation for Fermy_BackEnd"
+                    Version = "v1"
                 });
 
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -97,7 +103,7 @@ namespace Fermy_BackEnd
                     Scheme = "Bearer",
                     BearerFormat = "JWT",
                     In = ParameterLocation.Header,
-                    Description = "Enter 'Bearer' [space] and then your token"
+                    Description = "Enter 'Bearer' [space] + token"
                 });
 
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -118,21 +124,19 @@ namespace Fermy_BackEnd
                 c.CustomSchemaIds(type => type.FullName);
             });
 
+            // BUILD APP NOW
             var app = builder.Build();
 
-            // Swagger UI
+            // Swagger
             app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Fermy_BackEnd API v1");
-            });
+            app.UseSwaggerUI();
 
             app.UseCors("AllowAll");
             app.UseHttpsRedirection();
 
-            // Auth & Permission middleware
+            // Auth pipeline
             app.UseAuthentication();
-            app.UsePermissionAuthorization();
+            app.UsePermissionAuthorizationMiddleware();
             app.UseAuthorization();
 
             // Localization
@@ -141,6 +145,7 @@ namespace Fermy_BackEnd
                 new CultureInfo("en"),
                 new CultureInfo("ar")
             };
+
             app.UseRequestLocalization(new RequestLocalizationOptions
             {
                 DefaultRequestCulture = new RequestCulture("en"),

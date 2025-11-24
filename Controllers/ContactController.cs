@@ -5,7 +5,6 @@ using Microsoft.Extensions.Localization;
 using Fermy_BackEnd.DTOs;
 using SendGrid;
 using SendGrid.Helpers.Mail;
-using System.Threading.Tasks;
 
 namespace Fermy_BackEnd.Controllers
 {

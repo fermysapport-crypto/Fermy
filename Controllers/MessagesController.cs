@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Fermy_BackEnd.DTOs;
-using Fermy_BackEnd.Models;
 using Fermy_BackEnd.Models.Data;
 using Microsoft.Extensions.Localization;
 using System.Security.Claims;

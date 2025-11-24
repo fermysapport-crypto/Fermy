@@ -2,9 +2,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Fermy_BackEnd.Models.Data;
-using System;
-using System.Threading.Tasks;
-using System.Linq;
 
 namespace Fermy_BackEnd.Controllers
 {

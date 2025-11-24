@@ -11,10 +11,7 @@ public class FeaturesController : ControllerBase
     public FeaturesController(DbEntity context) => _context = context;
 
 
-    // ============================
-    // GET ALL
-    // ============================
-    [HttpGet]
+    [HttpGet("get-all-features")]
     public async Task<IActionResult> GetFeatures()
     {
         var features = await _context.Features
@@ -29,11 +26,7 @@ public class FeaturesController : ControllerBase
         });
     }
 
-
-    // ============================
-    // GET BY ID
-    // ============================
-    [HttpGet("{id:int}")]
+    [HttpGet("get-feature-by-id/{id:int}")]
     public async Task<IActionResult> GetFeature(int id)
     {
         var feature = await _context.Features
@@ -58,11 +51,7 @@ public class FeaturesController : ControllerBase
         });
     }
 
-
-    // ============================
-    // CREATE
-    // ============================
-    [HttpPost]
+    [HttpPost("add-feature")]
     public async Task<IActionResult> CreateFeature([FromBody] Feature feature)
     {
         if (!ModelState.IsValid)
@@ -87,7 +76,7 @@ public class FeaturesController : ControllerBase
     }
 
 
-    [HttpPut("{id:int}")]
+    [HttpPut("edite-feature-by-id/{id:int}")]
     public async Task<IActionResult> UpdateFeature(int id, [FromBody] Feature dto)
     {
         if (!ModelState.IsValid)
@@ -133,7 +122,7 @@ public class FeaturesController : ControllerBase
     }
 
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("delete-feature-by-id/{id:int}")]
     public async Task<IActionResult> DeleteFeature(int id)
     {
         var feature = await _context.Features.FindAsync(id);

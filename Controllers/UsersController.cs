@@ -40,7 +40,7 @@ namespace Fermy_BackEnd.Controllers
                     Phone = u.Phone,
                     Address = u.Address,
 
-                    Role = new RoleWithPermissionsDto
+                    Role = new RoleInputDto
                     {
                         Id = u.Role.Id,
                         Name = u.Role.Name
@@ -68,7 +68,6 @@ namespace Fermy_BackEnd.Controllers
         }
 
 
-
         [HttpGet("get-user-by-id/{id:guid}")]
         public async Task<IActionResult> GetUserById(Guid id)
         {
@@ -76,14 +75,19 @@ namespace Fermy_BackEnd.Controllers
                 .Include(u => u.Role).ThenInclude(r => r.Permissions)
                 .Include(u => u.ServiceProvider)
                 .Include(u => u.Conversations).ThenInclude(c => c.Messages)
+                .Include(u => u.Plan).ThenInclude(p => p.PlanFeatures)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permission)
+                .Include(u => u.Company).ThenInclude(c => c.Users)
+                .Include(u => u.Company).ThenInclude(c => c.Plan).ThenInclude(p => p.PlanFeatures)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permission)
                 .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user == null)
-                return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
+                return NotFound(new { Signal = false, Message = "User not found" });
 
             var dto = new UserDto
             {
-                Id =user.Id,
+                Id = user.Id,
                 IdentificationNumber = user.IdentificationNumber,
                 Name = user.Name,
                 Image = user.Image,
@@ -91,7 +95,8 @@ namespace Fermy_BackEnd.Controllers
                 Phone = user.Phone,
                 Address = user.Address,
                 IsEmailConfirmed = user.IsEmailConfirmed,
-                Role = user.Role != null ? new RoleWithPermissionsDto
+
+                Role = user.Role != null ? new RoleInputDto
                 {
                     Id = user.Role.Id,
                     Name = user.Role.Name,
@@ -106,16 +111,63 @@ namespace Fermy_BackEnd.Controllers
                         Description = p.Description
                     }).ToList()
                 } : null,
-                ServiceProvider = user.ServiceProvider != null ? new ServiceProviderDto
+
+                Plan = user.Plan != null ? new UserPlanDto
                 {
-                    Id = user.ServiceProvider.Id,
-                    BarNumber = user.ServiceProvider.BarNumber,
-                    License = user.ServiceProvider.License,
-                    ExperienceYears = user.ServiceProvider.ExperienceYears,
-                    Services = user.ServiceProvider.Services,
-                    Specializations = user.ServiceProvider.Specializations,
-                    IsActivated = user.ServiceProvider.IsActivated
+                    Id = user.Plan.Id,
+                    Name = user.Plan.Name,
+                    Description = user.Plan.Description,
+                    Price = user.Plan.Price,
+                    DurationInDays = user.Plan.DurationInDays,
+                    IsDefault = user.Plan.IsDefault,
+
+                    Features = user.Plan.PlanFeatures.Select(f => new UserPlanFeatureDto
+                    {
+                        FeatureId = f.FeatureId,
+                        FeatureName = f.Feature.Name,
+                        FeatureDescription = f.Feature.Description,
+                        PermissionId = f.Feature.PermissionId,
+                        PermissionName = f.Feature.Permission.Name,
+                        MaxUsagePerMonth = f.MaxUsagePerMonth
+                    }).ToList()
                 } : null,
+
+                Company = user.Company != null ? new UserCompanyDto
+                {
+                    Id = user.Company.Id,
+                    Name = user.Company.Name,
+                    Logo = user.Company.Logo,
+                    Address = user.Company.Address,
+
+                    Plan = user.Company.Plan != null ? new UserPlanDto
+                    {
+                        Id = user.Company.Plan.Id,
+                        Name = user.Company.Plan.Name,
+                        Description = user.Company.Plan.Description,
+                        Price = user.Company.Plan.Price,
+                        DurationInDays = user.Company.Plan.DurationInDays,
+                        IsDefault = user.Company.Plan.IsDefault,
+
+                        Features = user.Company.Plan.PlanFeatures.Select(f => new UserPlanFeatureDto
+                        {
+                            FeatureId = f.FeatureId,
+                            FeatureName = f.Feature.Name,
+                            FeatureDescription = f.Feature.Description,
+                            PermissionId = f.Feature.PermissionId,
+                            PermissionName = f.Feature.Permission.Name,
+                            MaxUsagePerMonth = f.MaxUsagePerMonth
+                        }).ToList()
+
+                    } : null,
+
+                    Users = user.Company.Users.Select(u => new UserBasicDto
+                    {
+                        Id = u.Id,
+                        Name = u.Name
+                    }).ToList()
+
+                } : null,
+
                 Conversations = user.Conversations.Select(c => new ConversationDto
                 {
                     Id = c.Id,
@@ -158,25 +210,23 @@ namespace Fermy_BackEnd.Controllers
                 IsEmailConfirmed = false
             };
 
+            Role role = null;
             if (dto.RoleId != null)
             {
-                Role role = null;
-                if (dto.RoleId != null)
-                {
-                    role = await _context.Roles
-                        .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
                     
-                }
-                else
-                {
-                    role = await _context.Roles
-                        .FirstOrDefaultAsync(r => r.Name == "User");
-                }
-                if (role == null)
-                    return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
-
-                user.Role = role;
             }
+            else
+            {
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Name == "User");
+            }
+            if (role == null)
+                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+
+            user.Role = role;
+            user.Role_Id = role.Id;
 
             if (dto.ServiceProvider != null)
             {
@@ -230,30 +280,27 @@ namespace Fermy_BackEnd.Controllers
             if (dto.JobTitle != null)
                 user.JobTitle = dto.JobTitle;
 
+            
+            Role role = null;
+
             if (dto.RoleId != null)
             {
-                Role role = null;
+                role = await _context.Roles
+                    .Include(r => r.Permissions)
+                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
 
-                if (dto.RoleId != null)
-                {
-                    role = await _context.Roles
-                        .Include(r => r.Permissions)
-                        .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
-
-                }
-                else
-                {
-                    role = await _context.Roles
-                       .FirstOrDefaultAsync(r => r.Name == "User");
-                }
-                if (role == null)
-                    return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
-                
-
-                user.Role = role;
-
-       
             }
+            else
+            {
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Name == "User");
+            }
+            if (role == null)
+                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+                
+            user.Role = role;
+            user.Role_Id = role.Id;
+            
             if (dto.ServiceProvider != null)
             {
                 if (user.ServiceProvider == null)
@@ -311,37 +358,94 @@ namespace Fermy_BackEnd.Controllers
             var user = await _context.Users
                 .Include(u => u.ServiceProvider)
                 .Include(u => u.Role).ThenInclude(r => r.Permissions)
+                .Include(u => u.Company).ThenInclude(c => c.Users)
                 .Include(u => u.Conversations).ThenInclude(c => c.Messages)
                 .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user == null)
                 return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
 
-            // Remove ServiceProvider
-            if (user.ServiceProvider != null)
-                _context.ServiceProviders.Remove(user.ServiceProvider);
+            var usersToDelete = new List<User>();
 
-            // Remove Role if not used by others
-            if (user.Role != null)
+            if (user.Company != null && user.IsOwner)
             {
-                bool roleUsedByOthers = await _context.Users.AnyAsync(u => u.Id != id && u.Role.Id == user.Role.Id);
-                if (!roleUsedByOthers)
-                    _context.Roles.Remove(user.Role);
+                var company = user.Company;
+
+                usersToDelete.Add(user);
+
+                var subUsers = company.Users.Where(u => !u.IsOwner).ToList();
+                usersToDelete.AddRange(subUsers);
+
+                foreach (var u in usersToDelete)
+                {
+                    if (u.ServiceProvider != null)
+                        _context.ServiceProviders.Remove(u.ServiceProvider);
+                }
+
+                foreach (var u in usersToDelete)
+                {
+                    if (u.Role != null)
+                    {
+                        bool roleUsedElsewhere = await _context.Users.AnyAsync(x =>
+                            x.Id != u.Id && x.Role.Id == u.Role.Id);
+
+                        if (!roleUsedElsewhere)
+                            _context.Roles.Remove(u.Role);
+                    }
+                }
+
+                foreach (var u in usersToDelete)
+                {
+                    var conversations = await _context.Conversations
+                        .Include(c => c.Messages)
+                        .Where(c => c.User_Id == u.Id)
+                        .ToListAsync();
+
+                    foreach (var conv in conversations)
+                        _context.Messages.RemoveRange(conv.Messages);
+
+                    _context.Conversations.RemoveRange(conversations);
+                }
+
+                _context.Companies.Remove(company);
+            }
+            else
+            {
+                usersToDelete.Add(user);
+
+                if (user.ServiceProvider != null)
+                    _context.ServiceProviders.Remove(user.ServiceProvider);
+
+                if (user.Role != null)
+                {
+                    bool usedElsewhere = await _context.Users.AnyAsync(x =>
+                        x.Id != user.Id && x.Role.Id == user.Role.Id);
+
+                    if (!usedElsewhere)
+                        _context.Roles.Remove(user.Role);
+                }
+
+                if (user.Conversations != null)
+                {
+                    foreach (var conv in user.Conversations)
+                    {
+                        if (conv.Messages != null)
+                            _context.Messages.RemoveRange(conv.Messages);
+                    }
+                    _context.Conversations.RemoveRange(user.Conversations);
+                }
             }
 
-            // Remove conversations & messages
-            if (user.Conversations != null && user.Conversations.Any())
-            {
-                foreach (var conv in user.Conversations)
-                    if (conv.Messages != null) _context.Messages.RemoveRange(conv.Messages);
+            _context.Users.RemoveRange(usersToDelete);
 
-                _context.Conversations.RemoveRange(user.Conversations);
-            }
-
-            _context.Users.Remove(user);
             await _context.SaveChangesAsync();
 
-            return Ok(new { Signal = true, Message = "User, conversations, and messages deleted successfully", Data = (object)null });
+            return Ok(new
+            {
+                Signal = true,
+                Message = "User(s), roles, service providers, conversations, and company deleted successfully",
+                Data = (object)null
+            });
         }
 
         #endregion
@@ -376,56 +480,6 @@ namespace Fermy_BackEnd.Controllers
             await _context.SaveChangesAsync();
 
             return Ok(new { Signal = true, Message = "Your request has been submitted successfully", Data = (object)null });
-        }
-
-        #endregion
-
-        #region USER PLAN MANAGEMENT
-
-        [HttpGet("get-user-plan/{id:guid}")]
-        public async Task<IActionResult> GetUserPlan(Guid id)
-        {
-            var user = await _context.Users.Include(u => u.Company).FirstOrDefaultAsync(u => u.Id == id);
-            if (user == null) return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
-
-            Guid? effectivePlanId = null;
-            string message = "";
-
-            if (user.Company != null)
-            {
-                effectivePlanId = user.IsOwner ? user.Company.PlanId : null;
-                message = user.IsOwner ? "Company Owner" : "Company User";
-            }
-            else
-            {
-                effectivePlanId = user.PlanId;
-                message = "Individual User";
-            }
-
-            return Ok(new { Signal = true, Message = message, Data = new { UserId = user.Id, EffectivePlanId = effectivePlanId } });
-        }
-
-        [HttpPost("assign-user-plan/{id:guid}")]
-        public async Task<IActionResult> AssignUserPlan(Guid id, [FromBody] Guid planId)
-        {
-            var user = await _context.Users.Include(u => u.Company).FirstOrDefaultAsync(u => u.Id == id);
-            if (user == null) return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
-
-            string message = "";
-            if (user.Company != null)
-            {
-                user.PlanId = user.IsOwner ? user.Company.PlanId : Guid.Empty;
-
-                message = user.IsOwner ? "Company Owner" : "Company User";
-            }
-            else
-            {
-                user.PlanId = planId;
-                message = "Individual User";
-            }
-
-            await _context.SaveChangesAsync();
-            return Ok(new { Signal = true, Message = message, Data = new { UserId = user.Id, AssignedPlanId = user.PlanId } });
         }
 
         #endregion

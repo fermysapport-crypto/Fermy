@@ -1,4 +1,5 @@
-﻿using Fermy_BackEnd.Models.Data;
+﻿using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Models.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -10,14 +11,14 @@ public class PlansController : ControllerBase
     private readonly DbEntity _context;
     public PlansController(DbEntity context) => _context = context;
 
-    [HttpGet]
+    [HttpGet("get-all-plans")]
     public async Task<ActionResult<IEnumerable<Plan>>> GetPlans() =>
         await _context.Plans
             .Include(p => p.PlanFeatures)
                 .ThenInclude(pf => pf.Feature)
             .ToListAsync();
 
-    [HttpGet("{id}")]
+    [HttpGet("get-plan-by-id/{id}")]
     public async Task<ActionResult<Plan>> GetPlan(Guid id)
     {
         var plan = await _context.Plans
@@ -28,7 +29,7 @@ public class PlansController : ControllerBase
         return plan is not null ? Ok(plan) : NotFound();
     }
 
-    [HttpPost]
+    [HttpPost("add-plan")]
     public async Task<ActionResult<Plan>> CreatePlan([FromBody] Plan plan)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -42,7 +43,7 @@ public class PlansController : ControllerBase
         return CreatedAtAction(nameof(GetPlan), new { id = plan.Id }, plan);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("edite-plan-by-id/{id}")]
     public async Task<IActionResult> UpdatePlan(Guid id, [FromBody] Plan dto)
     {
         if (!ModelState.IsValid)
@@ -90,7 +91,7 @@ public class PlansController : ControllerBase
         });
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete("delete-plan-by-id/{id}")]
     public async Task<IActionResult> DeletePlan(Guid id)
     {
         var plan = await _context.Plans.FindAsync(id);

@@ -80,17 +80,31 @@
     │   ├── RolesController.cs
     │   └── UsersController.cs
     ├── DTOs
-    │   ├── AuthDtos.cs
+    │   ├── ArticleDto.cs
     │   ├── CompanyDto.cs
     │   ├── ContactUsDto.cs
     │   ├── ConversatioDto.cs
-    │   ├── LawArticleDto.cs
+    │   ├── CreateConversationDto.cs
+    │   ├── CreateMessageDto.cs
+    │   ├── CreateUserDto.cs
+    │   ├── ForgetPasswordDto.cs
+    │   ├── InputServiceProviderDto.cs
+    │   ├── LawDto.cs
+    │   ├── LogInDto.cs
+    │   ├── LogoutDto.cs
     │   ├── MessageDto.cs
-    │   ├── PlanDto.cs
-    │   ├── RoleWithPermissionsDto.cs
+    │   ├── PermissionDto.cs
+    │   ├── RegisterDTO.cs
+    │   ├── ResetPasswordDto.cs
+    │   ├── RoleDto.cs
+    │   ├── RoleInputDto.cs
     │   ├── ServiceProviderDto.cs
+    │   ├── UserCompanyDto.cs
     │   ├── UserDto.cs
-    │   └── VerifyEmailDto.cs
+    │   ├── UserPlanDto.cs
+    │   ├── UserPlanFeatureDto.cs
+    │   ├── UserServiceProviderDto.cs
+    │   └── UserWithServiceProviderDto.cs
     ├── Dockerfile
     ├── Fermy-BackEnd.csproj
     ├── Fermy-BackEnd.csproj.user
@@ -1428,15 +1442,23 @@
 				</tr>
 			</thead>
 				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/InputServiceProviderDto.cs'>InputServiceProviderDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/RoleInputDto.cs'>RoleInputDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/DTOs/ContactUsDto.cs'>ContactUsDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/DTOs/LawArticleDto.cs'>LawArticleDto.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/DTOs/UserCompanyDto.cs'>UserCompanyDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/DTOs/RoleWithPermissionsDto.cs'>RoleWithPermissionsDto.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/DTOs/CreateMessageDto.cs'>CreateMessageDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
@@ -1448,11 +1470,39 @@
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/UserPlanFeatureDto.cs'>UserPlanFeatureDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/CreateUserDto.cs'>CreateUserDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/LogInDto.cs'>LogInDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/RegisterDTO.cs'>RegisterDTO.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/UserWithServiceProviderDto.cs'>UserWithServiceProviderDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/DTOs/ConversatioDto.cs'>ConversatioDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/DTOs/AuthDtos.cs'>AuthDtos.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/DTOs/UserServiceProviderDto.cs'>UserServiceProviderDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/LawDto.cs'>LawDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/ForgetPasswordDto.cs'>ForgetPasswordDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
@@ -1460,7 +1510,15 @@
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/DTOs/VerifyEmailDto.cs'>VerifyEmailDto.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/DTOs/ArticleDto.cs'>ArticleDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/ResetPasswordDto.cs'>ResetPasswordDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/LogoutDto.cs'>LogoutDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
@@ -1468,7 +1526,19 @@
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
-					<td style='padding: 8px;'><b><a href='/DTOs/PlanDto.cs'>PlanDto.cs</a></b></td>
+					<td style='padding: 8px;'><b><a href='/DTOs/CreateConversationDto.cs'>CreateConversationDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/PermissionDto.cs'>PermissionDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/RoleDto.cs'>RoleDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/UserPlanDto.cs'>UserPlanDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>

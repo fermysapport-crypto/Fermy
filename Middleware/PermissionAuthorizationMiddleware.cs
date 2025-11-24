@@ -102,6 +102,7 @@ namespace Fermy_BackEnd.Middleware
                     planEnd = user.PlanEndDate;
                 }
 
+                // Set start/end if first login or new plan
                 if (!planStart.HasValue)
                 {
                     planStart = DateTime.UtcNow;
@@ -127,7 +128,7 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Match feature & permission (One-to-Many)
+                // Match feature & permission
                 var matchedPlanFeature = effectivePlan.PlanFeatures
                     .FirstOrDefault(pf =>
                         pf.Feature.Permissions.Any(p =>
@@ -140,7 +141,7 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Check if Role has at least one matching permission
+                // Check role permission
                 var matchedPermission = matchedPlanFeature.Feature.Permissions
                     .FirstOrDefault(p => user.Role.Permissions.Any(rp => rp.Id == p.Id));
 
@@ -150,30 +151,35 @@ namespace Fermy_BackEnd.Middleware
                     return;
                 }
 
-                // Validate usage
+                // Validate usage limits dynamically (Fixed Window)
                 if (_options.EnableUsageLogging)
                 {
                     var now = DateTime.UtcNow;
-                    var count = await db.UsageLogs.CountAsync(u =>
-                        u.UserId == user.Id &&
-                        u.FeatureId == matchedPlanFeature.FeatureId &&
-                        u.Timestamp.Month == now.Month &&
-                        u.Timestamp.Year == now.Year);
 
-                    if (count >= matchedPlanFeature.MaxUsagePerMonth)
+                    if (matchedPlanFeature.UsageLimit.HasValue && matchedPlanFeature.UsageWindowInDays.HasValue)
                     {
-                        await Error(context, 429, $"Feature usage exceeded ({matchedPlanFeature.MaxUsagePerMonth}/month).");
-                        return;
+                        var windowStart = now.AddDays(-matchedPlanFeature.UsageWindowInDays.Value);
+
+                        var usageCount = await db.UsageLogs.CountAsync(u =>
+                            u.UserId == user.Id &&
+                            u.FeatureId == matchedPlanFeature.FeatureId &&
+                            u.Timestamp >= windowStart);
+
+                        if (usageCount >= matchedPlanFeature.UsageLimit.Value)
+                        {
+                            await Error(context, 429, $"Usage limit exceeded ({matchedPlanFeature.UsageLimit} per {matchedPlanFeature.UsageWindowInDays}-day window).");
+                            return;
+                        }
+
+                        db.UsageLogs.Add(new UsageLog
+                        {
+                            UserId = user.Id,
+                            FeatureId = matchedPlanFeature.FeatureId,
+                            Timestamp = now
+                        });
+
+                        await db.SaveChangesAsync();
                     }
-
-                    db.UsageLogs.Add(new UsageLog
-                    {
-                        UserId = user.Id,
-                        FeatureId = matchedPlanFeature.FeatureId,
-                        Timestamp = now
-                    });
-
-                    await db.SaveChangesAsync();
                 }
 
                 await _next(context);
@@ -213,7 +219,7 @@ namespace Fermy_BackEnd.Middleware
                     .Include(u => u.Plan)
                         .ThenInclude(p => p.PlanFeatures)
                             .ThenInclude(pf => pf.Feature)
-                                .ThenInclude(f => f.Permissions) 
+                                .ThenInclude(f => f.Permissions)
                     .Include(u => u.Company)
                         .ThenInclude(c => c.Plan)
                             .ThenInclude(p => p.PlanFeatures)

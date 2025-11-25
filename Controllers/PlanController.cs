@@ -204,7 +204,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        [HttpDelete("DeletePlanid}")]
+        [HttpDelete("DeletePlan/{id}")]
         public async Task<IActionResult> DeletePlan(Guid id)
         {
             var plan = await _context.Plans.FindAsync(id);

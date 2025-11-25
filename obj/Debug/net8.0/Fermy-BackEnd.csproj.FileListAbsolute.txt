@@ -267,10 +267,12 @@ F:\Fermy\obj\Debug\net8.0\staticwebassets.build.json
 F:\Fermy\obj\Debug\net8.0\staticwebassets.build.json.cache
 F:\Fermy\obj\Debug\net8.0\staticwebassets.development.json
 F:\Fermy\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-F:\Fermy\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 F:\Fermy\obj\Debug\net8.0\Fermy-Ba.52631C55.Up2Date
 F:\Fermy\obj\Debug\net8.0\Fermy-BackEnd.dll
 F:\Fermy\obj\Debug\net8.0\refint\Fermy-BackEnd.dll
 F:\Fermy\obj\Debug\net8.0\Fermy-BackEnd.pdb
 F:\Fermy\obj\Debug\net8.0\Fermy-BackEnd.genruntimeconfig.cache
 F:\Fermy\obj\Debug\net8.0\ref\Fermy-BackEnd.dll
+F:\Fermy\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+F:\Fermy\obj\Debug\net8.0\ar\Fermy-BackEnd.resources.cs
+F:\Fermy\obj\Debug\net8.0\en\Fermy-BackEnd.resources.cs

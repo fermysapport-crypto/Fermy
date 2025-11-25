@@ -5,22 +5,11 @@
     "version": "v1"
   },
   "paths": {
-    "/api/AdminDashboard/get-plan-type-by-user-id/{id}": {
+    "/api/AdminDashboard/dashboard/GetOverview": {
       "get": {
         "tags": [
           "AdminDashboard"
         ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -28,74 +17,7 @@
         }
       }
     },
-    "/api/AdminDashboard/get-plans-with-features-by-type/{type}": {
-      "get": {
-        "tags": [
-          "AdminDashboard"
-        ],
-        "parameters": [
-          {
-            "name": "type",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/AdminDashboard/assign-user-or-company-plan/{userid}": {
-      "post": {
-        "tags": [
-          "AdminDashboard"
-        ],
-        "parameters": [
-          {
-            "name": "userid",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "string",
-                "format": "uuid"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "type": "string",
-                "format": "uuid"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "type": "string",
-                "format": "uuid"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/AdminDashboard/get-service-providers-users-with-optional-filter-isactive": {
+    "/api/AdminDashboard/dashboard/GetServiceProviders": {
       "get": {
         "tags": [
           "AdminDashboard"
@@ -116,7 +38,167 @@
         }
       }
     },
-    "/api/Article/add-article": {
+    "/api/AdminDashboard/dashboard/UpdateServiceProviderStatus/{id}": {
+      "put": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AdminDashboard/dashboard/GetAllRequestsPlans": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AdminDashboard/dashboard/GetUserRequestsPlan/{userId}": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AdminDashboard/dashboard/GetCompanyRequestsPlans/{companyId}": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AdminDashboard/dashboard/UpdatePlanRequestStatus/{id}": {
+      "post": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int32"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AdminDashboard/dashboard/GetPlanRequestsSummary": {
+      "get": {
+        "tags": [
+          "AdminDashboard"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Article/AddArticle": {
       "post": {
         "tags": [
           "Article"
@@ -147,7 +229,7 @@
         }
       }
     },
-    "/api/Article/all-articles": {
+    "/api/Article/GetAllArticles": {
       "get": {
         "tags": [
           "Article"
@@ -159,7 +241,7 @@
         }
       }
     },
-    "/api/Article/get-article-by-id/{id}": {
+    "/api/Article/GetArticleById/{id}": {
       "get": {
         "tags": [
           "Article"
@@ -182,7 +264,7 @@
         }
       }
     },
-    "/api/Article/articles-by-law-id/{lawId}": {
+    "/api/Article/GetArticlesByLawId/{lawId}": {
       "get": {
         "tags": [
           "Article"
@@ -205,7 +287,7 @@
         }
       }
     },
-    "/api/Article/update-article/{id}": {
+    "/api/Article/UpdateArticle/{id}": {
       "put": {
         "tags": [
           "Article"
@@ -247,7 +329,7 @@
         }
       }
     },
-    "/api/Article/delete-article/{id}": {
+    "/api/Article/DeleteArticle/{id}": {
       "delete": {
         "tags": [
           "Article"
@@ -454,7 +536,80 @@
         }
       }
     },
-    "/api/Companie/get-all-companies": {
+    "/api/Companie/CreateCompany": {
+      "post": {
+        "tags": [
+          "Companie"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Companie/CreateCompanyForUser/{userId}": {
+      "post": {
+        "tags": [
+          "Companie"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Companie/GetAllCompanies": {
       "get": {
         "tags": [
           "Companie"
@@ -466,7 +621,7 @@
         }
       }
     },
-    "/api/Companie/get-company-by-id/{id}": {
+    "/api/Companie/GetCompanyById/{id}": {
       "get": {
         "tags": [
           "Companie"
@@ -489,30 +644,22 @@
         }
       }
     },
-    "/api/Companie/create-new-company": {
-      "post": {
+    "/api/Companie/GetCompanySubUsers/{userId}": {
+      "get": {
         "tags": [
           "Companie"
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
-              }
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -520,7 +667,30 @@
         }
       }
     },
-    "/api/Companie/edit-company-by-id/{id}": {
+    "/api/Companie/GetCompanyPlanRequests/{companyId}": {
+      "get": {
+        "tags": [
+          "Companie"
+        ],
+        "parameters": [
+          {
+            "name": "companyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Companie/UpdateCompany/{id}": {
       "put": {
         "tags": [
           "Companie"
@@ -540,17 +710,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
               }
             }
           }
@@ -562,7 +732,7 @@
         }
       }
     },
-    "/api/Companie/delete-company-by-id/{id}": {
+    "/api/Companie/DeleteCompany/{id}": {
       "delete": {
         "tags": [
           "Companie"
@@ -585,7 +755,7 @@
         }
       }
     },
-    "/api/Contact/contact-us": {
+    "/api/Contact/ContactUs": {
       "post": {
         "tags": [
           "Contact"
@@ -616,7 +786,7 @@
         }
       }
     },
-    "/api/Conversations/add-conversation": {
+    "/api/Conversations/CreateConversation": {
       "post": {
         "tags": [
           "Conversations"
@@ -647,7 +817,7 @@
         }
       }
     },
-    "/api/Conversations/get-conversation-by-id/{id}": {
+    "/api/Conversations/GetConversation/{id}": {
       "get": {
         "tags": [
           "Conversations"
@@ -670,7 +840,7 @@
         }
       }
     },
-    "/api/Conversations/get-user-conversations/{userId}": {
+    "/api/Conversations/GetUserConversations/{userId}": {
       "get": {
         "tags": [
           "Conversations"
@@ -693,7 +863,7 @@
         }
       }
     },
-    "/api/Conversations/delete-conversation/{id}": {
+    "/api/Conversations/DeleteConversation/{id}": {
       "delete": {
         "tags": [
           "Conversations"
@@ -716,7 +886,7 @@
         }
       }
     },
-    "/api/Features/get-all-features": {
+    "/api/Features/dashboard/GetFeatures": {
       "get": {
         "tags": [
           "Features"
@@ -728,7 +898,7 @@
         }
       }
     },
-    "/api/Features/get-feature-by-id/{id}": {
+    "/api/Features/dashboard/GetFeature/{id}": {
       "get": {
         "tags": [
           "Features"
@@ -751,7 +921,7 @@
         }
       }
     },
-    "/api/Features/add-feature": {
+    "/api/Features/dashboard/CreateFeature": {
       "post": {
         "tags": [
           "Features"
@@ -760,17 +930,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Feature"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.FeatureDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Feature"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.FeatureDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Feature"
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.FeatureDto"
               }
             }
           }
@@ -782,7 +952,7 @@
         }
       }
     },
-    "/api/Features/edite-feature-by-id/{id}": {
+    "/api/Features/dashboard/UpdateFeature/{id}": {
       "put": {
         "tags": [
           "Features"
@@ -824,7 +994,7 @@
         }
       }
     },
-    "/api/Features/delete-feature-by-id/{id}": {
+    "/api/Features/dashboard/DeleteFeature/{id}": {
       "delete": {
         "tags": [
           "Features"
@@ -859,7 +1029,7 @@
         }
       }
     },
-    "/api/Law/all-laws": {
+    "/api/Law/GetAllLaws": {
       "get": {
         "tags": [
           "Law"
@@ -871,7 +1041,7 @@
         }
       }
     },
-    "/api/Law/law-by-id/{id}": {
+    "/api/Law/GetLawById/{id}": {
       "get": {
         "tags": [
           "Law"
@@ -894,7 +1064,7 @@
         }
       }
     },
-    "/api/Law/add-law": {
+    "/api/Law/AddLaw": {
       "post": {
         "tags": [
           "Law"
@@ -925,7 +1095,7 @@
         }
       }
     },
-    "/api/Law/update-law/{id}": {
+    "/api/Law/UpdateLaw/{id}": {
       "put": {
         "tags": [
           "Law"
@@ -967,7 +1137,7 @@
         }
       }
     },
-    "/api/Law/delete-law/{id}": {
+    "/api/Law/DeleteLaw/{id}": {
       "delete": {
         "tags": [
           "Law"
@@ -990,7 +1160,7 @@
         }
       }
     },
-    "/api/Messages/add-message-to-conversation": {
+    "/api/Messages/CreateConversationMessage": {
       "post": {
         "tags": [
           "Messages"
@@ -1021,7 +1191,7 @@
         }
       }
     },
-    "/api/Messages/get-message-by-conversationId/{conversationId}": {
+    "/api/Messages/GetConversationMessages/{conversationId}": {
       "get": {
         "tags": [
           "Messages"
@@ -1044,7 +1214,7 @@
         }
       }
     },
-    "/api/Messages/get-sourcedocs-for-message/{messageId}": {
+    "/api/Messages/GetSourceDocs/{messageId}": {
       "get": {
         "tags": [
           "Messages"
@@ -1067,7 +1237,7 @@
         }
       }
     },
-    "/api/Messages/delete-message-by-id/{messageId}": {
+    "/api/Messages/DeleteMessage/{messageId}": {
       "delete": {
         "tags": [
           "Messages"
@@ -1090,7 +1260,7 @@
         }
       }
     },
-    "/api/Permissions/add-permission": {
+    "/api/Permissions/dashboard/AddPermission": {
       "post": {
         "tags": [
           "Permissions"
@@ -1121,7 +1291,7 @@
         }
       }
     },
-    "/api/Permissions/all-permissions": {
+    "/api/Permissions/dashboard/GetPermissions": {
       "get": {
         "tags": [
           "Permissions"
@@ -1133,7 +1303,7 @@
         }
       }
     },
-    "/api/Permissions/permissions/{id}": {
+    "/api/Permissions/dashboard/GetPermissionById/{id}": {
       "get": {
         "tags": [
           "Permissions"
@@ -1156,7 +1326,7 @@
         }
       }
     },
-    "/api/Permissions/update-permission/{id}": {
+    "/api/Permissions/dashboard/UpdatePermission/{id}": {
       "put": {
         "tags": [
           "Permissions"
@@ -1198,7 +1368,7 @@
         }
       }
     },
-    "/api/Permissions/delete-permission/{id}": {
+    "/api/Permissions/dashboard/DeletePermission/{id}": {
       "delete": {
         "tags": [
           "Permissions"
@@ -1221,85 +1391,7 @@
         }
       }
     },
-    "/api/Plans/get-all-plans": {
-      "get": {
-        "tags": [
-          "Plans"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Plans/get-plan-by-id/{id}": {
-      "get": {
-        "tags": [
-          "Plans"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Plans/add-plan": {
+    "/api/Plans/CreatePlan": {
       "post": {
         "tags": [
           "Plans"
@@ -1347,7 +1439,7 @@
         }
       }
     },
-    "/api/Plans/edite-plan-by-id/{id}": {
+    "/api/Plans/UpdatePlan/{id}": {
       "put": {
         "tags": [
           "Plans"
@@ -1389,7 +1481,139 @@
         }
       }
     },
-    "/api/Plans/delete-plan-by-id/{id}": {
+    "/api/Plans/GetPlans": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Plans/GetPlan/{id}": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Plans/GetUserAvailablePlans/{id}": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Plans/RequestPlan": {
+      "post": {
+        "tags": [
+          "Plans"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CreateRequestPlanDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CreateRequestPlanDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CreateRequestPlanDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Plans/DeletePlan/{id}": {
       "delete": {
         "tags": [
           "Plans"
@@ -1412,7 +1636,7 @@
         }
       }
     },
-    "/api/Roles/add-role": {
+    "/api/Roles/AddRole": {
       "post": {
         "tags": [
           "Roles"
@@ -1443,7 +1667,7 @@
         }
       }
     },
-    "/api/Roles/all-roles": {
+    "/api/Roles/GetRoles": {
       "get": {
         "tags": [
           "Roles"
@@ -1455,7 +1679,7 @@
         }
       }
     },
-    "/api/Roles/role-by-id-with-permissions/{id}": {
+    "/api/Roles/GetRole/{id}": {
       "get": {
         "tags": [
           "Roles"
@@ -1478,7 +1702,7 @@
         }
       }
     },
-    "/api/Roles/update-roles/{id}": {
+    "/api/Roles/UpdateRole/{id}": {
       "put": {
         "tags": [
           "Roles"
@@ -1520,7 +1744,7 @@
         }
       }
     },
-    "/api/Roles/delete-role/{id}": {
+    "/api/Roles/DeleteRole/{id}": {
       "delete": {
         "tags": [
           "Roles"
@@ -1597,42 +1821,7 @@
         }
       }
     },
-    "/api/Users/get-all-users": {
-      "get": {
-        "tags": [
-          "Users"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Users/get-user-by-id/{id}": {
-      "get": {
-        "tags": [
-          "Users"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Users/add-user": {
+    "/api/Users/AddUser": {
       "post": {
         "tags": [
           "Users"
@@ -1663,7 +1852,7 @@
         }
       }
     },
-    "/api/Users/update-user/{id}": {
+    "/api/Users/UpdateUser/{id}": {
       "put": {
         "tags": [
           "Users"
@@ -1705,7 +1894,42 @@
         }
       }
     },
-    "/api/Users/delete-user/{id}": {
+    "/api/Users/dashboard/GetUserById/{id}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Users/dashboard/GetAllUsers": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Users/DeleteUser/{id}": {
       "delete": {
         "tags": [
           "Users"
@@ -1728,7 +1952,7 @@
         }
       }
     },
-    "/api/Users/request-service-provider": {
+    "/api/Users/RequestServiceProvider": {
       "post": {
         "tags": [
           "Users"
@@ -1759,8 +1983,8 @@
         }
       }
     },
-    "/api/Users/create-user-company/{userId}": {
-      "post": {
+    "/api/Users/GetUserPlanRequests/{userId}": {
+      "get": {
         "tags": [
           "Users"
         ],
@@ -1775,25 +1999,6 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Fermy_BackEnd.DTOs.CompanyDto"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "OK"
@@ -1947,6 +2152,32 @@
           "conversationId": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Fermy_BackEnd.DTOs.CreateRequestPlanDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "requestType": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2293,6 +2524,13 @@
               "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.User"
             },
             "nullable": true
+          },
+          "requestPlans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.RequestPlan"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2372,6 +2610,39 @@
         },
         "additionalProperties": false
       },
+      "Fermy_BackEnd.Models.Data.Notification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "isRead": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user": {
+            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.User"
+          }
+        },
+        "additionalProperties": false
+      },
       "Fermy_BackEnd.Models.Data.Plan": {
         "required": [
           "name"
@@ -2430,6 +2701,13 @@
               "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.User"
             },
             "nullable": true
+          },
+          "requestPlans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.RequestPlan"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2451,9 +2729,68 @@
           "feature": {
             "$ref": "#/components/schemas/Feature"
           },
-          "maxUsagePerMonth": {
+          "usageLimit": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "nullable": true
+          },
+          "usageWindowInDays": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Fermy_BackEnd.Models.Data.RequestPlan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "user": {
+            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.User"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "company": {
+            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Company"
+          },
+          "planId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Plan"
+          },
+          "requestType": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -2594,6 +2931,10 @@
             "type": "string",
             "nullable": true
           },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
           "planId": {
             "type": "string",
             "format": "uuid",
@@ -2637,6 +2978,20 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Conversation"
+            },
+            "nullable": true
+          },
+          "requestPlans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.RequestPlan"
+            },
+            "nullable": true
+          },
+          "notifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fermy_BackEnd.Models.Data.Notification"
             },
             "nullable": true
           }

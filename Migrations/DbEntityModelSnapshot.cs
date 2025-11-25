@@ -21,6 +21,21 @@ namespace Fermy_BackEnd.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("DashBoardPermissionDashBordRole", b =>
+                {
+                    b.Property<Guid>("DashBoardPermissionsId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("DashBordRolesId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("DashBoardPermissionsId", "DashBordRolesId");
+
+                    b.HasIndex("DashBordRolesId");
+
+                    b.ToTable("DashboardRolePermissions", (string)null);
+                });
+
             modelBuilder.Entity("Feature", b =>
                 {
                     b.Property<int>("Id")
@@ -39,6 +54,43 @@ namespace Fermy_BackEnd.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Features");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.ActivityLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Details")
+                        .HasColumnType("text");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IpAddress")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("RelatedEntityId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventType", "CreatedAt");
+
+                    b.HasIndex("UserId", "CreatedAt");
+
+                    b.ToTable("ActivityLogs");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Article", b =>
@@ -132,6 +184,104 @@ namespace Fermy_BackEnd.Migrations
                     b.ToTable("Conversations");
                 });
 
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.DashBoardPermission", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Endpoint")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Method")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DashBoardPermissions");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.DashBordRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DashBordRoles");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.DashbordUsers", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("DashBordRole_id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IdentificationNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Image")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsEmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("JobTitle")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DashBordRole_id");
+
+                    b.ToTable("DashbordUsers");
+                });
+
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Law", b =>
                 {
                     b.Property<Guid>("Id")
@@ -189,6 +339,36 @@ namespace Fermy_BackEnd.Migrations
                     b.ToTable("Messages");
                 });
 
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.Notification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Plan", b =>
                 {
                     b.Property<Guid>("Id")
@@ -243,6 +423,49 @@ namespace Fermy_BackEnd.Migrations
                     b.HasIndex("FeatureId");
 
                     b.ToTable("PlanFeature");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.RequestPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RequestType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("companyId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("companyId");
+
+                    b.ToTable("RequestPlans");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Role", b =>
@@ -376,6 +599,9 @@ namespace Fermy_BackEnd.Migrations
                     b.Property<Guid?>("CompanyId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("text");
@@ -480,6 +706,30 @@ namespace Fermy_BackEnd.Migrations
                     b.ToTable("RolePermissions", (string)null);
                 });
 
+            modelBuilder.Entity("DashBoardPermissionDashBordRole", b =>
+                {
+                    b.HasOne("Fermy_BackEnd.Models.Data.DashBoardPermission", null)
+                        .WithMany()
+                        .HasForeignKey("DashBoardPermissionsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fermy_BackEnd.Models.Data.DashBordRole", null)
+                        .WithMany()
+                        .HasForeignKey("DashBordRolesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.ActivityLog", b =>
+                {
+                    b.HasOne("Fermy_BackEnd.Models.Data.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Article", b =>
                 {
                     b.HasOne("Fermy_BackEnd.Models.Data.Law", "Law")
@@ -513,6 +763,17 @@ namespace Fermy_BackEnd.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.DashbordUsers", b =>
+                {
+                    b.HasOne("Fermy_BackEnd.Models.Data.DashBordRole", "DashBordRole")
+                        .WithMany("DashbordUsers")
+                        .HasForeignKey("DashBordRole_id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DashBordRole");
+                });
+
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Message", b =>
                 {
                     b.HasOne("Fermy_BackEnd.Models.Data.Conversation", "Conversation")
@@ -522,6 +783,15 @@ namespace Fermy_BackEnd.Migrations
                         .IsRequired();
 
                     b.Navigation("Conversation");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.Notification", b =>
+                {
+                    b.HasOne("Fermy_BackEnd.Models.Data.User", "User")
+                        .WithMany("Notifications")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.PlanFeature", b =>
@@ -541,6 +811,31 @@ namespace Fermy_BackEnd.Migrations
                     b.Navigation("Feature");
 
                     b.Navigation("Plan");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.RequestPlan", b =>
+                {
+                    b.HasOne("Fermy_BackEnd.Models.Data.Plan", "Plan")
+                        .WithMany("RequestPlans")
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Fermy_BackEnd.Models.Data.User", "User")
+                        .WithMany("RequestPlans")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Fermy_BackEnd.Models.Data.Company", "company")
+                        .WithMany("RequestPlans")
+                        .HasForeignKey("companyId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Plan");
+
+                    b.Navigation("User");
+
+                    b.Navigation("company");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.ServiceProvider", b =>
@@ -642,12 +937,19 @@ namespace Fermy_BackEnd.Migrations
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Company", b =>
                 {
+                    b.Navigation("RequestPlans");
+
                     b.Navigation("Users");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Conversation", b =>
                 {
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("Fermy_BackEnd.Models.Data.DashBordRole", b =>
+                {
+                    b.Navigation("DashbordUsers");
                 });
 
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.Law", b =>
@@ -661,6 +963,8 @@ namespace Fermy_BackEnd.Migrations
 
                     b.Navigation("PlanFeatures");
 
+                    b.Navigation("RequestPlans");
+
                     b.Navigation("Users");
                 });
 
@@ -672,6 +976,10 @@ namespace Fermy_BackEnd.Migrations
             modelBuilder.Entity("Fermy_BackEnd.Models.Data.User", b =>
                 {
                     b.Navigation("Conversations");
+
+                    b.Navigation("Notifications");
+
+                    b.Navigation("RequestPlans");
 
                     b.Navigation("ServiceProvider");
                 });

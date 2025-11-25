@@ -1,11 +1,13 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Fermy_BackEnd.DTOs;
+using Fermy_BackEnd.Helpers;
+using Fermy_BackEnd.Models.Data;
+using Fermy_BackEnd.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Fermy_BackEnd.DTOs;
-using Fermy_BackEnd.Models.Data;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 using ServiceProvider = Fermy_BackEnd.Models.Data.ServiceProvider;
-using Fermy_BackEnd.Helpers;
 
 namespace Fermy_BackEnd.Controllers
 {
@@ -16,59 +18,192 @@ namespace Fermy_BackEnd.Controllers
     {
         private readonly DbEntity _context;
         private readonly GenerateIdentificationNumber _GenerateIdentificationNumber;
+        private readonly ActivityLogger _activityLogger;
+        private readonly NotificationService _notification;
+        private readonly IStringLocalizer<UsersController> _localizer;
 
-        public UsersController(DbEntity context , GenerateIdentificationNumber generateIdentificationNumber)
+        public UsersController(DbEntity context,IStringLocalizer<UsersController> localizer,ActivityLogger activityLogger,NotificationService notification , GenerateIdentificationNumber generateIdentificationNumber)
         {
             _context = context;
             _GenerateIdentificationNumber = generateIdentificationNumber;
+            _activityLogger = activityLogger;
+            _localizer = localizer;
+            _notification = notification;
         }
 
-        #region GET USERS
 
-        [HttpGet("get-all-users")]
-        public async Task<IActionResult> GetAllUsers()
+
+        [HttpPost("AddUser")]
+        public async Task<IActionResult> AddUser([FromBody] CreateUserDto dto)
         {
-            var users = await _context.Users
-                .Include(u => u.Role)
-                .Include(u => u.ServiceProvider)
-                .Select(u => new UserDto
+            if (!ModelState.IsValid)
+                return BadRequest(new { Signal = false, Message = "Invalid input data", Data = (object)null });
+
+            var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true);
+            if (defaultPlan == null)
+                return BadRequest(new
                 {
-                    Id = u.Id,
-                    IdentificationNumber = u.IdentificationNumber,
-                    Name = u.Name,
-                    Email = u.Email,
-                    Phone = u.Phone,
-                    Address = u.Address,
+                    signal = false,
+                    data = (object)null,
+                    message = _localizer["Default user plan not found."]
+                });
 
-                    Role = new RoleDto
-                    {
-                        Id = u.Role.Id,
-                        Name = u.Role.Name
-                    },
+            var user = new User
+            {
+                Id = Guid.NewGuid(),
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.PasswordHash),
+                IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
+                Name = dto.Name,
+                JobTitle = dto.JobTitle,
+                Email = dto.Email,
+                Phone = dto.Phone,
+                Address = dto.Address,
+                Image = dto.Image,
+                IsEmailConfirmed = false,
+                PlanId = defaultPlan.Id,
+                PlanStartDate = DateTime.UtcNow,
+                PlanEndDate = DateTime.UtcNow.AddDays(defaultPlan.DurationInDays),
+            };
 
-                    ServiceProvider = u.ServiceProvider == null ? null : new ServiceProviderDto
+            Role role = null;
+            if (dto.RoleId != null)
+            {
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
+                    
+            }
+            else
+            {
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Name == "User");
+            }
+            if (role == null)
+                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+
+            user.Role = role;
+            user.Role_Id = role.Id;
+
+            if (dto.ServiceProvider != null)
+            {
+                user.ServiceProvider = new ServiceProvider
+                {
+                    Id = Guid.NewGuid(),
+                    BarNumber = dto.ServiceProvider.BarNumber,
+                    License = dto.ServiceProvider.License,
+                    ExperienceYears = dto.ServiceProvider.ExperienceYears,
+                    Services = dto.ServiceProvider.Services,
+                    Specializations = dto.ServiceProvider.Specializations,
+                    IsActivated = dto.ServiceProvider.IsActivated
+                };
+            }
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { Signal = true, Message = "User created successfully and assign defult plan", Data = new { user.Id, user.Name, user.Email } });
+        }
+
+        [HttpPut("UpdateUser/{id:guid}")]
+        public async Task<IActionResult> UpdateUser(Guid id, [FromBody] CreateUserDto dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(new { Signal = false, Message = "Invalid input data", Data = (object)null });
+
+            var user = await _context.Users
+                .Include(u => u.ServiceProvider)
+                .Include(u => u.Role).ThenInclude(r => r.Permissions)
+                .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (user == null)
+                return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
+
+            if (dto.Name != null)
+                user.Name = dto.Name;
+
+            if (dto.Email != null)
+                user.Email = dto.Email;
+
+            if (dto.Phone != null)
+                user.Phone = dto.Phone;
+
+            if (dto.Address != null)
+                user.Address = dto.Address;
+
+            if (dto.Image != null)
+                user.Image = dto.Image;
+
+            if (dto.JobTitle != null)
+                user.JobTitle = dto.JobTitle;
+
+            
+            Role role = null;
+
+            if (dto.RoleId != null)
+            {
+                role = await _context.Roles
+                    .Include(r => r.Permissions)
+                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
+
+            }
+            else
+            {
+                role = await _context.Roles
+                    .FirstOrDefaultAsync(r => r.Name == "User");
+            }
+            if (role == null)
+                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
+                
+            user.Role = role;
+            user.Role_Id = role.Id;
+            
+            if (dto.ServiceProvider != null)
+            {
+                if (user.ServiceProvider == null)
+                {
+                    user.ServiceProvider = new ServiceProvider
                     {
-                        Id = u.ServiceProvider.Id,
-                        BarNumber = u.ServiceProvider.BarNumber,
-                        License = u.ServiceProvider.License,
-                        ExperienceYears = u.ServiceProvider.ExperienceYears,
-                        Services = u.ServiceProvider.Services,
-                        Specializations = u.ServiceProvider.Specializations,
-                        IsActivated = u.ServiceProvider.IsActivated
-                    }
-                })
-                .ToListAsync();
+                        Id = Guid.NewGuid(),
+                        BarNumber = dto.ServiceProvider.BarNumber,
+                        License = dto.ServiceProvider.License,
+                        ExperienceYears = dto.ServiceProvider.ExperienceYears,
+                        Services = dto.ServiceProvider.Services,
+                        Specializations = dto.ServiceProvider.Specializations,
+                        IsActivated = dto.ServiceProvider.IsActivated
+                    };
+                }
+                else
+                {
+                    if (dto.ServiceProvider.BarNumber != null)
+                        user.ServiceProvider.BarNumber = dto.ServiceProvider.BarNumber;
+
+                    if (dto.ServiceProvider.License != null)
+                        user.ServiceProvider.License = dto.ServiceProvider.License;
+
+                    if (dto.ServiceProvider.ExperienceYears != null)
+                        user.ServiceProvider.ExperienceYears = dto.ServiceProvider.ExperienceYears;
+
+                    if (dto.ServiceProvider.Services != null)
+                        user.ServiceProvider.Services = dto.ServiceProvider.Services;
+
+                    if (dto.ServiceProvider.Specializations != null)
+                        user.ServiceProvider.Specializations = dto.ServiceProvider.Specializations;
+
+                    if (dto.ServiceProvider.IsActivated != null)
+                        user.ServiceProvider.IsActivated = dto.ServiceProvider.IsActivated;
+                }
+            }
+
+            await _context.SaveChangesAsync();
 
             return Ok(new
             {
                 Signal = true,
-                Message = "Users fetched successfully",
-                Data = users
+                Message = "User updated successfully",
+                Data = new { user.Id, user.Name }
             });
         }
 
-
-        [HttpGet("get-user-by-id/{id:guid}")]
+        [HttpGet("dashboard/GetUserById/{id:guid}")]
         public async Task<IActionResult> GetUserById(Guid id)
         {
             var user = await _context.Users
@@ -184,173 +319,47 @@ namespace Fermy_BackEnd.Controllers
             return Ok(new { Signal = true, Message = "User fetched successfully", Data = dto });
         }
 
-        #endregion
-
-        #region ADD/UPDATE USER
-
-        [HttpPost("add-user")]
-        public async Task<IActionResult> AddUser([FromBody] CreateUserDto dto)
+        [HttpGet("dashboard/GetAllUsers")]
+        public async Task<IActionResult> GetAllUsers()
         {
-            if (!ModelState.IsValid)
-                return BadRequest(new { Signal = false, Message = "Invalid input data", Data = (object)null });
-
-            var user = new User
-            {
-                Id = Guid.NewGuid(),
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.PasswordHash),
-                IdentificationNumber = await _GenerateIdentificationNumber.IdentificationNumber(),
-                Name = dto.Name,
-                JobTitle = dto.JobTitle,
-                Email = dto.Email,
-                Phone = dto.Phone,
-                Address = dto.Address,
-                Image = dto.Image,
-                IsEmailConfirmed = false
-            };
-
-            Role role = null;
-            if (dto.RoleId != null)
-            {
-                role = await _context.Roles
-                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
-                    
-            }
-            else
-            {
-                role = await _context.Roles
-                    .FirstOrDefaultAsync(r => r.Name == "User");
-            }
-            if (role == null)
-                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
-
-            user.Role = role;
-            user.Role_Id = role.Id;
-
-            if (dto.ServiceProvider != null)
-            {
-                user.ServiceProvider = new ServiceProvider
-                {
-                    Id = Guid.NewGuid(),
-                    BarNumber = dto.ServiceProvider.BarNumber,
-                    License = dto.ServiceProvider.License,
-                    ExperienceYears = dto.ServiceProvider.ExperienceYears,
-                    Services = dto.ServiceProvider.Services,
-                    Specializations = dto.ServiceProvider.Specializations,
-                    IsActivated = dto.ServiceProvider.IsActivated
-                };
-            }
-
-            _context.Users.Add(user);
-            await _context.SaveChangesAsync();
-
-            return Ok(new { Signal = true, Message = "User created successfully", Data = new { user.Id, user.Name, user.Email } });
-        }
-
-        [HttpPut("update-user/{id:guid}")]
-        public async Task<IActionResult> UpdateUser(Guid id, [FromBody] CreateUserDto dto)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(new { Signal = false, Message = "Invalid input data", Data = (object)null });
-
-            var user = await _context.Users
+            var users = await _context.Users
+                .Include(u => u.Role)
                 .Include(u => u.ServiceProvider)
-                .Include(u => u.Role).ThenInclude(r => r.Permissions)
-                .FirstOrDefaultAsync(u => u.Id == id);
-
-            if (user == null)
-                return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
-
-            if (dto.Name != null)
-                user.Name = dto.Name;
-
-            if (dto.Email != null)
-                user.Email = dto.Email;
-
-            if (dto.Phone != null)
-                user.Phone = dto.Phone;
-
-            if (dto.Address != null)
-                user.Address = dto.Address;
-
-            if (dto.Image != null)
-                user.Image = dto.Image;
-
-            if (dto.JobTitle != null)
-                user.JobTitle = dto.JobTitle;
-
-            
-            Role role = null;
-
-            if (dto.RoleId != null)
-            {
-                role = await _context.Roles
-                    .Include(r => r.Permissions)
-                    .FirstOrDefaultAsync(r => r.Id == dto.RoleId);
-
-            }
-            else
-            {
-                role = await _context.Roles
-                    .FirstOrDefaultAsync(r => r.Name == "User");
-            }
-            if (role == null)
-                return BadRequest(new { Signal = false, Message = "Invalid RoleId", Data = (object)null });
-                
-            user.Role = role;
-            user.Role_Id = role.Id;
-            
-            if (dto.ServiceProvider != null)
-            {
-                if (user.ServiceProvider == null)
+                .Select(u => new UserDto
                 {
-                    user.ServiceProvider = new ServiceProvider
+                    Id = u.Id,
+                    IdentificationNumber = u.IdentificationNumber,
+                    Name = u.Name,
+                    Email = u.Email,
+
+                    Role = new RoleDto
                     {
-                        Id = Guid.NewGuid(),
-                        BarNumber = dto.ServiceProvider.BarNumber,
-                        License = dto.ServiceProvider.License,
-                        ExperienceYears = dto.ServiceProvider.ExperienceYears,
-                        Services = dto.ServiceProvider.Services,
-                        Specializations = dto.ServiceProvider.Specializations,
-                        IsActivated = dto.ServiceProvider.IsActivated
-                    };
-                }
-                else
-                {
-                    if (dto.ServiceProvider.BarNumber != null)
-                        user.ServiceProvider.BarNumber = dto.ServiceProvider.BarNumber;
+                        Id = u.Role.Id,
+                        Name = u.Role.Name
+                    },
 
-                    if (dto.ServiceProvider.License != null)
-                        user.ServiceProvider.License = dto.ServiceProvider.License;
-
-                    if (dto.ServiceProvider.ExperienceYears != null)
-                        user.ServiceProvider.ExperienceYears = dto.ServiceProvider.ExperienceYears;
-
-                    if (dto.ServiceProvider.Services != null)
-                        user.ServiceProvider.Services = dto.ServiceProvider.Services;
-
-                    if (dto.ServiceProvider.Specializations != null)
-                        user.ServiceProvider.Specializations = dto.ServiceProvider.Specializations;
-
-                    if (dto.ServiceProvider.IsActivated != null)
-                        user.ServiceProvider.IsActivated = dto.ServiceProvider.IsActivated;
-                }
-            }
-
-            await _context.SaveChangesAsync();
+                    ServiceProvider = u.ServiceProvider == null ? null : new ServiceProviderDto
+                    {
+                        Id = u.ServiceProvider.Id,
+                        BarNumber = u.ServiceProvider.BarNumber,
+                        License = u.ServiceProvider.License,
+                        ExperienceYears = u.ServiceProvider.ExperienceYears,
+                        Services = u.ServiceProvider.Services,
+                        Specializations = u.ServiceProvider.Specializations,
+                        IsActivated = u.ServiceProvider.IsActivated
+                    }
+                })
+                .ToListAsync();
 
             return Ok(new
             {
                 Signal = true,
-                Message = "User updated successfully",
-                Data = new { user.Id, user.Name }
+                Message = "Users fetched successfully",
+                Data = users
             });
         }
 
-        #endregion
-
-        #region DELETE USER
-
-        [HttpDelete("delete-user/{id:guid}")]
+        [HttpDelete("DeleteUser/{id:guid}")]
         public async Task<IActionResult> DeleteUser(Guid id)
         {
             var user = await _context.Users
@@ -446,11 +455,8 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        #endregion
 
-        #region SERVICE PROVIDER REQUEST
-
-        [HttpPost("request-service-provider")]
+        [HttpPost("RequestServiceProvider")]
         public async Task<IActionResult> RequestServiceProvider([FromBody] InputServiceProviderDto dto)
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -476,40 +482,34 @@ namespace Fermy_BackEnd.Controllers
 
             _context.ServiceProviders.Add(request);
             await _context.SaveChangesAsync();
+            await _notification.PushAsync(request.UserId,
+               "Service Provider Request Submitted",
+               $"Your request for Service provider {request.Id} has been submitted.");
+
+
+            await _activityLogger.LogAsync(ActivityEventType.ServiceProviderRequest, request.UserId, request.Id, dto);
 
             return Ok(new { Signal = true, Message = "Your request has been submitted successfully", Data = (object)null });
         }
 
-        #endregion
-
-        #region COMPANY MANAGEMENT
-
-        [HttpPost("create-user-company/{userId:guid}")]
-        public async Task<IActionResult> CreateCompanyForUser(Guid userId, [FromBody] CompanyDto dto)
+        [HttpGet("GetUserPlanRequests/{userId:guid}")]
+        public async Task<IActionResult> GetUserRequests(Guid userId)
         {
-            var user = await _context.Users.FindAsync(userId);
-            if (user == null)
-                return NotFound(new { Signal = false, Message = "User not found", Data = (object)null });
+            var requests = await _context.RequestPlans
+                .Where(r => r.UserId == userId)
+                .Include(r => r.Plan)
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
 
-            if (user.CompanyId != null)
-                return BadRequest(new { Signal = false, Message = "User already has a company", Data = (object)null });
-
-            var company = new Company
+            return Ok(new
             {
-                Name = dto.Name,
-                Address = dto.Address,
-                Logo = dto.Logo
-            };
-
-            user.Company = company;
-            user.IsOwner = true;
-
-            _context.Companies.Add(company);
-            await _context.SaveChangesAsync();
-
-            return Ok(new { Signal = true, Message = "Company created and user set as owner", Data = new { UserId = user.Id, CompanyId = company.Id, CompanyName = company.Name } });
+                Signal = true,
+                Message = "User requests fetched",
+                Data = requests
+            });
         }
 
-        #endregion
+       
+
     }
 }

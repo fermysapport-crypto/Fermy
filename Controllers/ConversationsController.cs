@@ -24,7 +24,7 @@ namespace Fermy_BackEnd.Controllers
             _localizer = localizer;
         }
 
-        [HttpPost("add-conversation")]
+        [HttpPost("CreateConversation")]
         public async Task<IActionResult> CreateConversation([FromBody] CreateConversationDto dto)
         {
             if (!ModelState.IsValid)
@@ -56,7 +56,7 @@ namespace Fermy_BackEnd.Controllers
                 new { signal = true, data = result, message = _localizer["ConversationCreated"] });
         }
 
-        [HttpGet("get-conversation-by-id/{id:int}")]
+        [HttpGet("GetConversation/{id:int}")]
         public async Task<IActionResult> GetConversation(int id)
         {
             var conv = await _context.Conversations
@@ -91,7 +91,7 @@ namespace Fermy_BackEnd.Controllers
             return Ok(new { signal = true, data = dto, message = _localizer["ConversationFetched"] });
         }
 
-        [HttpGet("get-user-conversations/{userId:guid}")]
+        [HttpGet("GetUserConversations/{userId:guid}")]
         public async Task<IActionResult> GetUserConversations(Guid userId)
         {
             var currentUser = GetCurrentUserId();
@@ -128,7 +128,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        [HttpDelete("delete-conversation/{id:int}")]
+        [HttpDelete("DeleteConversation/{id:int}")]
         public async Task<IActionResult> DeleteConversation(int id)
         {
             var conv = await _context.Conversations

@@ -21,7 +21,7 @@ namespace Fermy_BackEnd.Controllers
             _localizer = localizer;
         }
 
-        [HttpPost("contact-us")]
+        [HttpPost("ContactUs")]
         [AllowAnonymous]
         public async Task<IActionResult> ContactUs([FromBody] ContactUsDto dto)
         {

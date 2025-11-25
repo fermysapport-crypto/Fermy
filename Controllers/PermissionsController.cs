@@ -21,8 +21,7 @@ namespace Fermy_BackEnd.Controllers
             _localizer = localizer;
         }
 
-        // Add new Permission
-        [HttpPost("add-permission")]
+        [HttpPost("dashboard/AddPermission")]
         public async Task<IActionResult> AddPermission([FromBody] PermissionDto dto)
         {
             if (!ModelState.IsValid)
@@ -53,9 +52,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        // Get all Permissions
-        [HttpGet("all-permissions")]
-        
+        [HttpGet("dashboard/GetPermissions")]
         public async Task<IActionResult> GetPermissions()
         {
             var permissions = await _context.Permissions
@@ -78,7 +75,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        [HttpGet("permissions/{id:guid}")]
+        [HttpGet("dashboard/GetPermissionById/{id:guid}")]
         public async Task<IActionResult> GetPermissionById(Guid id)
         {
             var permission = await _context.Permissions
@@ -109,9 +106,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-
-
-        [HttpPut("update-permission/{id:guid}")]
+        [HttpPut("dashboard/UpdatePermission/{id:guid}")]
         public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] PermissionDto dto)
         {
             if (!ModelState.IsValid)
@@ -192,9 +187,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-
-        // Delete Permission
-        [HttpDelete("delete-permission/{id:guid}")]
+        [HttpDelete("dashboard/DeletePermission/{id:guid}")]
         public async Task<IActionResult> DeletePermission(Guid id)
         {
             var permission = await _context.Permissions

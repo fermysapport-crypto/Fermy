@@ -1,6 +1,7 @@
 ﻿using Fermy_BackEnd.DTOs;
 using Fermy_BackEnd.Helpers;
 using Fermy_BackEnd.Models.Data;
+using Fermy_BackEnd.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -20,6 +21,7 @@ namespace Fermy_BackEnd.Controllers
         private readonly GenerateToken _tokenGenerator;
         private readonly Email _Email;
         private readonly GenerateIdentificationNumber _GenerateIdentificationNumber;
+        private readonly ActivityLogger _activityLogger;
 
         public AuthController(
             DbEntity context,
@@ -27,7 +29,8 @@ namespace Fermy_BackEnd.Controllers
             IStringLocalizer<AuthController> localizer,
              GenerateToken tokenGenerator,
              Email email,
-             GenerateIdentificationNumber generateIdentificationNumber)
+             GenerateIdentificationNumber generateIdentificationNumber,
+             ActivityLogger activityLogger)
         {
             _context = context;
             _logger = logger;
@@ -35,6 +38,7 @@ namespace Fermy_BackEnd.Controllers
             _tokenGenerator = tokenGenerator;
             _Email = email;
             _GenerateIdentificationNumber = generateIdentificationNumber;
+            _activityLogger = activityLogger;
         }
 
 
@@ -66,7 +70,7 @@ namespace Fermy_BackEnd.Controllers
                     message = _localizer["Default user role not found."]
                 });
 
-            var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true);
+            var defaultPlan = await _context.Plans.FirstOrDefaultAsync(p => p.IsDefault == true && p.Type == "User");
             if (defaultPlan == null)
                 return BadRequest(new
                 {
@@ -96,6 +100,12 @@ namespace Fermy_BackEnd.Controllers
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
             await _Email.SendVerificationEmailAsync(user);
+            await _activityLogger.LogAsync(
+                ActivityEventType.Register,
+                userId: user.Id,
+                detailsObj: new { user.Email, user.Name }
+            );
+
 
             return Ok(new
             {
@@ -114,15 +124,21 @@ namespace Fermy_BackEnd.Controllers
         public async Task<IActionResult> Login([FromBody] LogInDto dto)
         {
             var user = await _context.Users
-                                     .Include(u => u.Role)
-                                     .FirstOrDefaultAsync(u => u.Email == dto.Email.ToLower());
+                .Include(u => u.Role).ThenInclude(r => r.Permissions)
+                .Include(u => u.ServiceProvider)
+                .Include(u => u.Plan).ThenInclude(p => p.PlanFeatures)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permissions)
+                .Include(u => u.Company).ThenInclude(c => c.Users)
+                .Include(u => u.Company).ThenInclude(c => c.Plan).ThenInclude(p => p.PlanFeatures)
+                    .ThenInclude(pf => pf.Feature).ThenInclude(f => f.Permissions)
+                .FirstOrDefaultAsync(u => u.Email == dto.Email.ToLower());
 
             if (user == null || !PasswordHasher.VerifyPassword(dto.Password, user.PasswordHash))
                 return Unauthorized(new
                 {
                     signal = false,
                     data = (object)null,
-                    message = _localizer["Invalid email or password."]
+                    message = "Invalid email or password."
                 });
 
             if (!user.IsEmailConfirmed)
@@ -130,13 +146,15 @@ namespace Fermy_BackEnd.Controllers
                 {
                     signal = false,
                     data = (object)null,
-                    message = _localizer["Please verify your email first."]
+                    message = "Please verify your email first."
                 });
 
+            // Token lifespan
             TimeSpan tokenLifetime = dto.RememberMe ? TimeSpan.FromDays(10) : TimeSpan.FromDays(1);
             var expiresAt = DateTime.UtcNow.Add(tokenLifetime);
             var token = _tokenGenerator.GenerateJwtToken(user, expiresAt);
 
+            // Remove old tokens
             var oldTokens = _context.Tokens.Where(t => t.UserId == user.Id);
             _context.Tokens.RemoveRange(oldTokens);
 
@@ -150,11 +168,82 @@ namespace Fermy_BackEnd.Controllers
 
             await _context.SaveChangesAsync();
 
+            var dtoResponse = new UserDto
+            {
+                IdentificationNumber = user.IdentificationNumber,
+                Name = user.Name,
+                Image = user.Image,
+                Email = user.Email,
+                Phone = user.Phone,
+                Address = user.Address,
+
+                Role = user.Role != null ? new RoleDto
+                {
+                    Id = user.Role.Id,
+                    Name = user.Role.Name,
+                    Description = user.Role.Description,
+                    Permissions = user.Role.Permissions.Select(p => new PermissionDto
+                    {
+                        Id = p.Id,
+                        Name = p.Name,
+                        Description = p.Description
+                    }).ToList()
+                } : null,
+
+                Plan = user.Plan != null ? new UserPlanDto
+                {
+                    Id = user.Plan.Id,
+                    Name = user.Plan.Name,
+                    Description = user.Plan.Description,
+
+                    Features = user.Plan.PlanFeatures.Select(f => new UserPlanFeatureDto
+                    {
+                        FeatureId = f.FeatureId,
+                        FeatureName = f.Feature.Name,
+                        FeatureDescription = f.Feature.Description
+                    }).ToList()
+                } : null,
+
+                Company = user.Company != null ? new UserCompanyDto
+                {
+                    Id = user.Company.Id,
+                    Name = user.Company.Name,
+                    Logo = user.Company.Logo,
+
+                    Plan = user.Company.Plan != null ? new UserPlanDto
+                    {
+                        Id = user.Company.Plan.Id,
+                        Name = user.Company.Plan.Name,
+                        Description = user.Company.Plan.Description,
+
+                        Features = user.Company.Plan.PlanFeatures.Select(f => new UserPlanFeatureDto
+                        {
+                            FeatureId = f.FeatureId,
+                            FeatureName = f.Feature.Name,
+                            FeatureDescription = f.Feature.Description
+                        }).ToList()
+
+                    } : null,
+
+                    Users = user.Company.Users.Select(u => new UserBasicDto
+                    {
+                        Id = u.Id,
+                        Name = u.Name
+                    }).ToList()
+
+                } : null
+            };
+
             return Ok(new
             {
                 signal = true,
-                data = new { token, expiresAt },
-                message = _localizer["Login successful."]
+                message = "Login successful.",
+                data = new
+                {
+                    token,
+                    expiresAt,
+                    user = dtoResponse
+                }
             });
         }
 
@@ -208,7 +297,6 @@ namespace Fermy_BackEnd.Controllers
                 });
             }
         }
-        
 
 
         [HttpGet("verify-email")]

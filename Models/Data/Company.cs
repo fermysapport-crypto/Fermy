@@ -12,6 +12,8 @@
         public DateTime? PlanStartDate { get; set; }
         public DateTime? PlanEndDate { get; set; }
         public virtual List<User> Users { get; set; }
+        public virtual List<RequestPlan> RequestPlans { get; set; } = new();
+
     }
 
 }

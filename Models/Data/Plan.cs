@@ -19,5 +19,7 @@ namespace Fermy_BackEnd.Models.Data
         public virtual List<PlanFeature> PlanFeatures { get; set; } = new();
         public List<Company>? Companies { get; set; }
         public List<User>? Users { get; set; }
+        public virtual List<RequestPlan>? RequestPlans { get; set; } = new();
+
     }
 }

@@ -33,8 +33,8 @@ namespace Fermy_BackEnd.API.Controllers
         }
 
         // Add message to a conversation (User -> AI)
-        [HttpPost("add-message-to-conversation")]
-        public async Task<IActionResult> CreateMessage([FromBody] CreateMessageDto dto)
+        [HttpPost("CreateConversationMessage")]
+        public async Task<IActionResult> CreateConversationMessage([FromBody] CreateMessageDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(new { Signal = false, Message = _localizer["InvalidData"], Data = (object)null });
@@ -114,7 +114,7 @@ namespace Fermy_BackEnd.API.Controllers
         }
 
         // Get messages for a conversation
-        [HttpGet("get-message-by-conversationId/{conversationId:int}")]
+        [HttpGet("GetConversationMessages/{conversationId:int}")]
         public async Task<IActionResult> GetConversationMessages(int conversationId)
         {
             var conv = await _context.Conversations.FindAsync(conversationId);
@@ -150,7 +150,7 @@ namespace Fermy_BackEnd.API.Controllers
         }
 
         // Get source docs for a specific message
-        [HttpGet("get-sourcedocs-for-message/{messageId:guid}")]
+        [HttpGet("GetSourceDocs/{messageId:guid}")]
         public async Task<IActionResult> GetSourceDocs(Guid messageId)
         {
             var message = await _context.Messages.FindAsync(messageId);
@@ -177,7 +177,7 @@ namespace Fermy_BackEnd.API.Controllers
         }
 
         // Delete message
-        [HttpDelete("delete-message-by-id/{messageId:guid}")]
+        [HttpDelete("DeleteMessage/{messageId:guid}")]
         public async Task<IActionResult> DeleteMessage(Guid messageId)
         {
             var message = await _context.Messages.FindAsync(messageId);

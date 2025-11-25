@@ -63,6 +63,9 @@ namespace Fermy_BackEnd
             builder.Services.AddScoped<GenerateToken>();
             builder.Services.AddScoped<Email>();
             builder.Services.AddScoped<GenerateIdentificationNumber>();
+            builder.Services.AddScoped<ActivityLogger>();
+            builder.Services.AddScoped<NotificationService>();
+
 
             // Localization
             builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
@@ -76,6 +79,8 @@ namespace Fermy_BackEnd
             // HttpClient & Hosted services
             builder.Services.AddHttpClient();
             builder.Services.AddHostedService<CleanupExpiredTokensService>();
+
+            builder.Services.AddHttpContextAccessor();
 
             // CORS
             builder.Services.AddCors(options =>

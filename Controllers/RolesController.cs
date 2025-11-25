@@ -18,8 +18,8 @@ namespace Fermy_BackEnd.Controllers
             _context = context;
         }
 
-        // Add Role
-        [HttpPost("add-role")]
+        
+        [HttpPost("AddRole")]
         public async Task<IActionResult> AddRole(RoleInputDto dto)
         {
             if (!ModelState.IsValid)
@@ -42,8 +42,7 @@ namespace Fermy_BackEnd.Controllers
             return Ok(new { Signal = true, Message = "Role added successfully", Data = role });
         }
 
-        // Get all Roles with Permissions
-        [HttpGet("all-roles")]
+        [HttpGet("GetRoles")]
         public async Task<IActionResult> GetRoles()
         {
             var roles = await _context.Roles
@@ -61,8 +60,7 @@ namespace Fermy_BackEnd.Controllers
             return Ok(new { Signal = true, Message = "Roles fetched successfully", Data = result });
         }
 
-        // Get Role by Id with Permissions
-        [HttpGet("role-by-id-with-permissions/{id}")]
+        [HttpGet("GetRole/{id}")]
         public async Task<IActionResult> GetRole(Guid id)
         {
             var role = await _context.Roles
@@ -102,8 +100,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        // Update Role
-        [HttpPut("update-roles/{id:guid}")]
+        [HttpPut("UpdateRole/{id:guid}")]
         public async Task<IActionResult> UpdateRole(Guid id, [FromBody] RoleInputDto dto)
         {
             var role = await _context.Roles.FindAsync(id);
@@ -138,8 +135,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
 
-        // Delete Role
-        [HttpDelete("delete-role/{id}")]
+        [HttpDelete("DeleteRole/{id}")]
         public async Task<IActionResult> DeleteRole(Guid id)
         {
             var role = await _context.Roles
@@ -160,10 +156,25 @@ namespace Fermy_BackEnd.Controllers
             return Ok(new { Signal = true, Message = "Role deleted successfully", Data = (object)null });
         }
 
-        // Manage Role Permissions
+
         [HttpPost("manage-role-permissions/{roleId}")]
         public async Task<IActionResult> UpdateRolePermissions(Guid roleId, [FromBody] List<Guid> permissionIds)
         {
+            Guid userId = Guid.Parse(User.FindFirst("id")?.Value);
+            var user = await _context.Users
+                .Include(u => u.Role)
+                    .ThenInclude(r => r.Permissions)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+                return Unauthorized(new { Signal = false, Message = "User not found", Data = (object)null });
+
+            var userPermissions = user.Role.Permissions.Select(p => p.Id).ToList();
+
+            permissionIds = permissionIds
+                .Where(pid => userPermissions.Contains(pid))
+                .ToList();
+
             var role = await _context.Roles
                 .Include(r => r.Permissions)
                 .FirstOrDefaultAsync(r => r.Id == roleId);
@@ -173,7 +184,7 @@ namespace Fermy_BackEnd.Controllers
 
             role.Permissions.Clear();
 
-            if (permissionIds != null && permissionIds.Any())
+            if (permissionIds.Any())
             {
                 var permissions = await _context.Permissions
                     .Where(p => permissionIds.Contains(p.Id))
@@ -184,7 +195,14 @@ namespace Fermy_BackEnd.Controllers
             }
 
             await _context.SaveChangesAsync();
-            return Ok(new { Signal = true, Message = "Role permissions updated successfully", Data = (object)null });
+
+            return Ok(new
+            {
+                Signal = true,
+                Message = "Role permissions updated successfully",
+                Data = new { AllowedPermissionsAdded = permissionIds }
+            });
         }
+
     }
 }

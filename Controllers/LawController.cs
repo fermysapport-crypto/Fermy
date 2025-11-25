@@ -22,7 +22,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         //  Get all laws
-        [HttpGet("all-laws")]
+        [HttpGet("GetAllLaws")]
         public async Task<IActionResult> GetAllLaws()
         {
             var laws = await _context.Laws.Include(l => l.Articles).ToListAsync();
@@ -36,7 +36,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Get law by ID
-        [HttpGet("law-by-id/{id:guid}")]
+        [HttpGet("GetLawById/{id:guid}")]
         public async Task<IActionResult> GetLawById(Guid id)
         {
             var law = await _context.Laws
@@ -60,7 +60,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Add new law
-        [HttpPost("add-law")]
+        [HttpPost("AddLaw")]
         public async Task<IActionResult> AddLaw([FromBody] LawDto dto)
         {
             if (!ModelState.IsValid)
@@ -92,7 +92,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Update law
-        [HttpPut("update-law/{id:guid}")]
+        [HttpPut("UpdateLaw/{id:guid}")]
         public async Task<IActionResult> UpdateLaw(Guid id, [FromBody] LawDto dto)
         {
             var law = await _context.Laws.FindAsync(id);
@@ -127,7 +127,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Delete law
-        [HttpDelete("delete-law/{id:guid}")]
+        [HttpDelete("DeleteLaw/{id:guid}")]
         public async Task<IActionResult> DeleteLaw(Guid id)
         {
             var law = await _context.Laws.FindAsync(id);

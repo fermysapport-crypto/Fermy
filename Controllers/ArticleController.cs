@@ -22,7 +22,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Add new article
-        [HttpPost("add-article")]
+        [HttpPost("AddArticle")]
         public async Task<IActionResult> AddArticle(ArticleDto dto)
         {
             if (!ModelState.IsValid)
@@ -63,7 +63,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Get all articles
-        [HttpGet("all-articles")]
+        [HttpGet("GetAllArticles")]
         public async Task<IActionResult> GetAllArticles()
         {
             var articles = await _context.Articles.Include(a => a.Law).ToListAsync();
@@ -77,7 +77,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Get article by ID
-        [HttpGet("get-article-by-id/{id:guid}")]
+        [HttpGet("GetArticleById/{id:guid}")]
         public async Task<IActionResult> GetArticleById(Guid id)
         {
             var article = await _context.Articles.Include(a => a.Law).FirstOrDefaultAsync(a => a.Id == id);
@@ -98,7 +98,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Get articles by law ID
-        [HttpGet("articles-by-law-id/{lawId:guid}")]
+        [HttpGet("GetArticlesByLawId/{lawId:guid}")]
         public async Task<IActionResult> GetArticlesByLawId(Guid lawId)
         {
             var lawExists = await _context.Laws.AnyAsync(l => l.Id == lawId);
@@ -121,7 +121,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Update article
-        [HttpPut("update-article/{id:guid}")]
+        [HttpPut("UpdateArticle/{id:guid}")]
         public async Task<IActionResult> UpdateArticle(Guid id, ArticleDto dto)
         {
             var article = await _context.Articles.FindAsync(id);
@@ -156,7 +156,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
         // Delete article
-        [HttpDelete("delete-article/{id:guid}")]
+        [HttpDelete("DeleteArticle/{id:guid}")]
         public async Task<IActionResult> DeleteArticle(Guid id)
         {
             var article = await _context.Articles.FindAsync(id);

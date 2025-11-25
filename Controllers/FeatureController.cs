@@ -16,7 +16,7 @@ namespace Fermy_BackEnd.Controllers
         public FeaturesController(DbEntity context) => _context = context;
 
 
-        [HttpGet("get-all-features")]
+        [HttpGet("dashboard/GetFeatures")]
         public async Task<IActionResult> GetFeatures()
         {
             var features = await _context.Features
@@ -30,7 +30,7 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        [HttpGet("get-feature-by-id/{id:int}")]
+        [HttpGet("dashboard/GetFeature/{id:int}")]
         public async Task<IActionResult> GetFeature(int id)
         {
             var feature = await _context.Features
@@ -54,8 +54,8 @@ namespace Fermy_BackEnd.Controllers
             });
         }
 
-        [HttpPost("add-feature")]
-        public async Task<IActionResult> CreateFeature([FromBody] Feature feature)
+        [HttpPost("dashboard/CreateFeature")]
+        public async Task<IActionResult> CreateFeature([FromBody] FeatureDto dto)
         {
             if (!ModelState.IsValid)
             {
@@ -66,7 +66,11 @@ namespace Fermy_BackEnd.Controllers
                     Data = ModelState
                 });
             }
-
+            var feature = new Feature
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
             _context.Features.Add(feature);
             await _context.SaveChangesAsync();
 
@@ -79,7 +83,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
 
-        [HttpPut("edite-feature-by-id/{id:int}")]
+        [HttpPut("dashboard/UpdateFeature/{id:int}")]
         public async Task<IActionResult> UpdateFeature(int id, [FromBody] FeatureDto dto)
         {
             if (!ModelState.IsValid)
@@ -122,7 +126,7 @@ namespace Fermy_BackEnd.Controllers
         }
 
 
-        [HttpDelete("delete-feature-by-id/{id:int}")]
+        [HttpDelete("dashboard/DeleteFeature/{id:int}")]
         public async Task<IActionResult> DeleteFeature(int id)
         {
             var feature = await _context.Features.FindAsync(id);

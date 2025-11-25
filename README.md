@@ -579,6 +579,46 @@
 									</table>
 								</blockquote>
 							</details>
+							<!-- en Submodule -->
+							<details>
+								<summary><b>en</b></summary>
+								<blockquote>
+									<div class='directory-path' style='padding: 8px 0; color: #666;'>
+										<code><b>⦿ obj.Debug.net8.0.en</b></code>
+									<table style='width: 100%; border-collapse: collapse;'>
+									<thead>
+										<tr style='background-color: #f8f9fa;'>
+											<th style='width: 30%; text-align: left; padding: 8px;'>File Name</th>
+											<th style='text-align: left; padding: 8px;'>Summary</th>
+										</tr>
+									</thead>
+										<tr style='border-bottom: 1px solid #eee;'>
+											<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/en/Fermy-BackEnd.resources.cs'>Fermy-BackEnd.resources.cs</a></b></td>
+											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+										</tr>
+									</table>
+								</blockquote>
+							</details>
+							<!-- ar Submodule -->
+							<details>
+								<summary><b>ar</b></summary>
+								<blockquote>
+									<div class='directory-path' style='padding: 8px 0; color: #666;'>
+										<code><b>⦿ obj.Debug.net8.0.ar</b></code>
+									<table style='width: 100%; border-collapse: collapse;'>
+									<thead>
+										<tr style='background-color: #f8f9fa;'>
+											<th style='width: 30%; text-align: left; padding: 8px;'>File Name</th>
+											<th style='text-align: left; padding: 8px;'>Summary</th>
+										</tr>
+									</thead>
+										<tr style='border-bottom: 1px solid #eee;'>
+											<td style='padding: 8px;'><b><a href='/obj/Debug/net8.0/ar/Fermy-BackEnd.resources.cs'>Fermy-BackEnd.resources.cs</a></b></td>
+											<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+										</tr>
+									</table>
+								</blockquote>
+							</details>
 						</blockquote>
 					</details>
 				</blockquote>

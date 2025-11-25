@@ -97,6 +97,7 @@
     │   ├── MessageDto.cs
     │   ├── PermissionDto.cs
     │   ├── RegisterDTO.cs
+    │   ├── RequestPlanDto.cs
     │   ├── ResetPasswordDto.cs
     │   ├── RoleDto.cs
     │   ├── RoleInputDto.cs
@@ -126,6 +127,10 @@
     │   ├── 20251124155034_init.cs
     │   ├── 20251124192809_FixedWindowAlgorithm.Designer.cs
     │   ├── 20251124192809_FixedWindowAlgorithm.cs
+    │   ├── 20251124221530_AdminDashboard.Designer.cs
+    │   ├── 20251124221530_AdminDashboard.cs
+    │   ├── 20251125160815_NotificationAndLogs.Designer.cs
+    │   ├── 20251125160815_NotificationAndLogs.cs
     │   └── DbEntityModelSnapshot.cs
     ├── Models
     │   ├── AiApiResponse.cs
@@ -158,7 +163,9 @@
     │   ├── Fermy_BackEnd.Controllers.UsersController.ar.resx
     │   └── Fermy_BackEnd.Controllers.UsersController.en.resx
     ├── Services
-    │   └── CleanupExpiredTokensService.cs
+    │   ├── ActivityLogger.cs
+    │   ├── CleanupExpiredTokensService.cs
+    │   └── NotificationService.cs
     ├── appsettings.Development.json
     ├── appsettings.json
     ├── bin
@@ -747,6 +754,14 @@
 					<td style='padding: 8px;'><b><a href='/Services/CleanupExpiredTokensService.cs'>CleanupExpiredTokensService.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Services/ActivityLogger.cs'>ActivityLogger.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Services/NotificationService.cs'>NotificationService.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
 			</table>
 		</blockquote>
 	</details>
@@ -914,11 +929,23 @@
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/ActivityLog.cs'>ActivityLog.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
 							<td style='padding: 8px;'><b><a href='/Models/Data/Plan.cs'>Plan.cs</a></b></td>
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 						<tr style='border-bottom: 1px solid #eee;'>
 							<td style='padding: 8px;'><b><a href='/Models/Data/Role.cs'>Role.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/Notification.cs'>Notification.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/RequestPlan.cs'>RequestPlan.cs</a></b></td>
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 						<tr style='border-bottom: 1px solid #eee;'>
@@ -946,11 +973,23 @@
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/DashbordUsers.cs'>DashbordUsers.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
 							<td style='padding: 8px;'><b><a href='/Models/Data/Conversation.cs'>Conversation.cs</a></b></td>
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/DashboardPermission.cs'>DashboardPermission.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
 							<td style='padding: 8px;'><b><a href='/Models/Data/Message.cs'>Message.cs</a></b></td>
+							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+						</tr>
+						<tr style='border-bottom: 1px solid #eee;'>
+							<td style='padding: 8px;'><b><a href='/Models/Data/DashbordRole.cs'>DashbordRole.cs</a></b></td>
 							<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 						</tr>
 					</table>
@@ -1092,7 +1131,15 @@
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124221530_AdminDashboard.cs'>20251124221530_AdminDashboard.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Migrations/20251124192809_FixedWindowAlgorithm.cs'>20251124192809_FixedWindowAlgorithm.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251125160815_NotificationAndLogs.cs'>20251125160815_NotificationAndLogs.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
@@ -1105,6 +1152,14 @@
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/Migrations/20251124155034_init.cs'>20251124155034_init.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251125160815_NotificationAndLogs.Designer.cs'>20251125160815_NotificationAndLogs.Designer.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/Migrations/20251124221530_AdminDashboard.Designer.cs'>20251124221530_AdminDashboard.Designer.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 			</table>
@@ -1517,6 +1572,10 @@
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
 					<td style='padding: 8px;'><b><a href='/DTOs/ArticleDto.cs'>ArticleDto.cs</a></b></td>
+					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
+				</tr>
+				<tr style='border-bottom: 1px solid #eee;'>
+					<td style='padding: 8px;'><b><a href='/DTOs/RequestPlanDto.cs'>RequestPlanDto.cs</a></b></td>
 					<td style='padding: 8px;'>Code>❯ REPLACE-ME</code></td>
 				</tr>
 				<tr style='border-bottom: 1px solid #eee;'>
